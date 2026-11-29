@@ -40,3 +40,21 @@ describe("Progress", () => {
     expect(screen.getByText("75%")).toBeInTheDocument();
   });
 });
+
+// Caso real (facturador-rcel): el pie muestra "Emitiendo: 2 de 5…" al lado de la barra; la
+// etiqueta visible repetiría el mismo texto, pero la barra tiene que seguir teniendo nombre.
+describe("Progress con hideLabel", () => {
+  it("no muestra la etiqueta pero la barra conserva su nombre accesible", () => {
+    render(<Progress label="Avance del lote" value={2} max={5} hideLabel />);
+    expect(screen.queryByText("Avance del lote")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("progressbar", { name: "Avance del lote" }),
+    ).toHaveAttribute("aria-valuenow", "2");
+  });
+
+  it("con showValue sigue mostrando el porcentaje", () => {
+    render(<Progress label="Avance" value={1} max={4} hideLabel showValue />);
+    expect(screen.getByText("25%")).toBeInTheDocument();
+    expect(screen.queryByText("Avance")).not.toBeInTheDocument();
+  });
+});

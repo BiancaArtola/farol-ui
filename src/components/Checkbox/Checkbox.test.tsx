@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -62,5 +63,25 @@ describe("Checkbox con la etiqueta oculta", () => {
     expect(screen.getByText("Seleccionar a Juan Pérez").className).toMatch(
       /visuallyHidden/,
     );
+  });
+});
+
+// Caso real: "seleccionar todo" en una tabla con solo algunas filas marcadas. Se veía como
+// destildado y cada app tenía que poner `indeterminate` a mano con un efecto.
+describe("Checkbox indeterminado", () => {
+  it("aplica y quita el estado mixto según la prop", () => {
+    const { rerender } = render(
+      <Checkbox label="Seleccionar todo" indeterminate />,
+    );
+    const checkbox = screen.getByRole<HTMLInputElement>("checkbox");
+    expect(checkbox.indeterminate).toBe(true);
+    rerender(<Checkbox label="Seleccionar todo" indeterminate={false} />);
+    expect(checkbox.indeterminate).toBe(false);
+  });
+
+  it("sigue entregando el input al ref de quien lo usa", () => {
+    const ref = createRef<HTMLInputElement>();
+    render(<Checkbox label="Seleccionar todo" ref={ref} indeterminate />);
+    expect(ref.current?.indeterminate).toBe(true);
   });
 });

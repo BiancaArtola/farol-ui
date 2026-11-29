@@ -1,6 +1,6 @@
 /*
  * Estilos de texto compartidos con `composes` por Card, EmptyState, Modal, Field,
- * ChoiceField, RadioGroup y StatCard. Un cambio de tipografía se hace una sola vez acá.
+ * ChoiceField, RadioGroup, StatCard y PageHeader. Un cambio de tipografía se hace una sola vez acá.
  */
 .title {
   margin: 0;

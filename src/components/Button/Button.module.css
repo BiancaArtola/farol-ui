@@ -97,6 +97,19 @@
   filter: brightness(1.1);
 }
 
+/* Va después de los tamaños: sin relleno ni borde, se alinea con el texto que lo rodea. */
+.link {
+  padding: 0;
+  background-color: transparent;
+  color: var(--farol-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover:not(:disabled) {
+  color: var(--farol-color-primary-hover);
+}
+
 .spinner {
   width: 1em;
   height: 1em;

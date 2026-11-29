@@ -1,0 +1,39 @@
+.pageHeader {
+  font-family: var(--farol-font-family, inherit);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--farol-space-4);
+  padding-bottom: var(--farol-space-4);
+  color: var(--farol-color-text);
+}
+
+.eyebrow {
+  margin: 0 0 var(--farol-space-1);
+  font-size: 0.6875rem;
+  font-weight: var(--farol-font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--farol-color-primary);
+}
+
+/* La tipografía de títulos compartida, más grande: es el título de la pantalla. */
+.title {
+  composes: title from "../../styles/text.module.css";
+  font-size: var(--farol-font-size-xl, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  margin: var(--farol-space-1) 0 0;
+  font-size: var(--farol-font-size-sm);
+  color: var(--farol-color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--farol-space-2);
+}

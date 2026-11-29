@@ -125,3 +125,68 @@ describe("Modal", () => {
     expect(screen.getByRole("dialog")).toHaveClass("dialog-right");
   });
 });
+
+const PanelConConfirmacion = ({
+  onClosePanel,
+}: {
+  onClosePanel: () => void;
+}) => {
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  return (
+    <Modal
+      open
+      onClose={onClosePanel}
+      title="Detalle del cobro"
+      placement="right"
+    >
+      <button onClick={() => setIsConfirmOpen(true)}>Quitar</button>
+      <Modal
+        open={isConfirmOpen}
+        onClose={() => setIsConfirmOpen(false)}
+        title="Confirmar"
+      >
+        <button>Sí, quitar</button>
+        <button>Cancelar</button>
+      </Modal>
+    </Modal>
+  );
+};
+
+// Caso real (facturador-rcel): una confirmación abierta sobre un panel lateral. Escape cerraba
+// los dos, porque el panel recibía el evento primero; la app tenía que comparar a mano cuál
+// diálogo estaba arriba de todo.
+describe("Modal apilado", () => {
+  it("Escape cierra solo el de arriba; el siguiente Escape cierra el de abajo", async () => {
+    const onClosePanel = vi.fn();
+    render(<PanelConConfirmacion onClosePanel={onClosePanel} />);
+    await userEvent.click(screen.getByText("Quitar"));
+    expect(
+      screen.getByRole("dialog", { name: "Confirmar" }),
+    ).toBeInTheDocument();
+
+    await userEvent.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: "Confirmar" }),
+    ).not.toBeInTheDocument();
+    expect(onClosePanel).not.toHaveBeenCalled();
+
+    await userEvent.keyboard("{Escape}");
+    expect(onClosePanel).toHaveBeenCalledTimes(1);
+  });
+
+  it("Tab y Shift+Tab quedan dentro del de arriba", async () => {
+    render(<PanelConConfirmacion onClosePanel={vi.fn()} />);
+    await userEvent.click(screen.getByText("Quitar"));
+    const confirmacion = screen.getByRole("dialog", { name: "Confirmar" });
+    expect(confirmacion.contains(document.activeElement)).toBe(true);
+    // Más vueltas que enfocables tiene (cerrar, sí, cancelar): tiene que dar la vuelta adentro.
+    for (let i = 0; i < 5; i++) {
+      await userEvent.tab();
+      expect(confirmacion.contains(document.activeElement)).toBe(true);
+    }
+    for (let i = 0; i < 5; i++) {
+      await userEvent.tab({ shift: true });
+      expect(confirmacion.contains(document.activeElement)).toBe(true);
+    }
+  });
+});

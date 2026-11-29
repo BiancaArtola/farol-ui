@@ -58,19 +58,20 @@ import { getThemeInitScript } from "farol-ui";
 
 | Componente                     | Para qué sirve                                                                                                                          |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`                       | Acciones. Variantes `primary`, `secondary`, `ghost`, `danger`; tamaños; `isLoading`.                                                    |
+| `Button`                       | Acciones. Variantes `primary`, `secondary`, `ghost`, `danger`, `link`; tamaños; `isLoading`.                                            |
 | `Input`                        | Campo de texto con etiqueta obligatoria, ayuda y error conectados con `aria-describedby`.                                               |
 | `Select`                       | Selector nativo con la misma etiqueta, ayuda y error.                                                                                   |
 | `Checkbox`                     | Casilla nativa con etiqueta y ayuda.                                                                                                    |
 | `Card`                         | Contenedor con título opcional (se elige el nivel del encabezado), descripción, ícono de color y pie.                                   |
 | `Badge`                        | Etiqueta de estado. Tonos `neutral`, `info`, `success`, `warning`, `danger`.                                                            |
-| `Modal`                        | Diálogo o panel lateral (`placement="right"`). Escape, foco atrapado, devuelve el foco, scroll bloqueado.                               |
+| `Modal`                        | Diálogo o panel lateral (`placement="right"`). Escape (solo el de arriba), foco atrapado, devuelve el foco, scroll bloqueado.           |
 | `Tabs`                         | Pestañas con flechas, Inicio y Fin, saltando las deshabilitadas.                                                                        |
 | `Table`                        | Tabla de datos accesible: columnas numéricas, cabeceras ordenables (`aria-sort`), estado vacío. Se combina con `sortRows` y `nextSort`. |
 | `TableToolbar`                 | Buscador, filtros y contador para poner sobre una `Table`.                                                                              |
 | `LoadMore`                     | Cierre "Mostrando 100 de 250" con botón; no dibuja nada cuando ya se ve todo.                                                           |
 | `Alert`                        | Aviso con tonos `info`, `success`, `warning`, `danger` (rol `alert` en los graves).                                                     |
 | `EmptyState`                   | Título (opcionalmente un encabezado), ícono, descripción y una acción para listas sin datos.                                            |
+| `PageHeader`                   | Encabezado de una pantalla: el título `h1`, una línea de contexto, una descripción y acciones a la derecha.                             |
 | `Textarea`                     | Campo multilínea con la misma etiqueta, ayuda y error que `Input`.                                                                      |
 | `Switch`                       | Casilla nativa con `role="switch"`.                                                                                                     |
 | `RadioGroup`                   | Fieldset con leyenda y radios nativos (funcionan las flechas).                                                                          |
@@ -81,7 +82,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ToastProvider` / `useToast`   | Avisos temporales: `showToast({ message, tone })`. Los errores usan `role="alert"`, el resto `status`; se cierran solos.                |
 | `Spinner`                      | Indicador de carga para una zona (se anuncia como `status`). Los botones ya traen `isLoading`.                                          |
 | `Skeleton`                     | Marcador gris mientras llega el contenido. Es decorativo: marcar el contenedor con `aria-busy`.                                         |
-| `Progress`                     | Barra de progreso con tonos; indeterminada si no hay `value`.                                                                           |
+| `Progress`                     | Barra de progreso con tonos; indeterminada si no hay `value`; `hideLabel` cuando el texto de al lado ya lo dice.                        |
 | `Accordion`                    | Secciones que se abren y cierran; una a la vez o varias (`allowMultiple`).                                                              |
 | `Stepper`                      | Pasos con estado (completo, actual, pendiente) que también se anuncia a lectores de pantalla.                                           |
 | `Timeline`                     | Lista ordenada de eventos con un marcador de color según el tono.                                                                       |

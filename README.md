@@ -58,13 +58,13 @@ import { getThemeInitScript } from "farol-ui";
 
 | Component                      | What it is for                                                                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Button`                       | Actions. Variants `primary`, `secondary`, `ghost`, `danger`; sizes; `isLoading`.                                                                 |
+| `Button`                       | Actions. Variants `primary`, `secondary`, `ghost`, `danger`, `link`; sizes; `isLoading`.                                                         |
 | `Input`                        | Text field with required label, hint and error wired with `aria-describedby`.                                                                    |
 | `Select`                       | Native select with the same label, hint and error.                                                                                               |
 | `Checkbox`                     | Native checkbox with label and hint.                                                                                                             |
 | `Card`                         | Container with optional title (choose the heading level), description, tinted icon and footer.                                                   |
 | `Badge`                        | Status label. Tones `neutral`, `info`, `success`, `warning`, `danger`.                                                                           |
-| `Modal`                        | Dialog or side panel (`placement="right"`). Escape, focus trap, focus return, scroll lock.                                                       |
+| `Modal`                        | Dialog or side panel (`placement="right"`). Escape (only the topmost one), focus trap, focus return, scroll lock.                                |
 | `Tabs`                         | Tabs with arrow keys, Home and End, skipping disabled tabs.                                                                                      |
 | `Table`                        | Accessible data table: numeric columns, sortable headers (`aria-sort`), empty state. Pair it with `sortRows` and `nextSort`.                     |
 | `DateRangePicker`              | Calendar to pick a date range (two clicks, keyboard, shortcuts like "This month"). Also the filter of a `Table` column with `filterType="date"`. |
@@ -72,6 +72,7 @@ import { getThemeInitScript } from "farol-ui";
 | `LoadMore`                     | "Showing 100 of 250" footer with a button; renders nothing once everything is visible.                                                           |
 | `Alert`                        | Message with tones `info`, `success`, `warning`, `danger` (`alert` role for the serious ones).                                                   |
 | `EmptyState`                   | Title (optionally a heading), icon, description and an action for lists without data.                                                            |
+| `PageHeader`                   | Screen header: the `h1` title, an eyebrow line, a description and actions on the right.                                                          |
 | `Textarea`                     | Multi-line field with the same label, hint and error as `Input`.                                                                                 |
 | `Switch`                       | Native checkbox with `role="switch"`.                                                                                                            |
 | `RadioGroup`                   | Fieldset with legend and native radios (arrow keys work).                                                                                        |
@@ -82,7 +83,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ToastProvider` / `useToast`   | Temporary messages: `showToast({ message, tone })`. Errors use `role="alert"`, the rest `status`; they close on their own.                       |
 | `Spinner`                      | Loading indicator for a zone (announced as `status`). Buttons already have `isLoading`.                                                          |
 | `Skeleton`                     | Gray placeholder while content arrives. Decorative: mark the container with `aria-busy`.                                                         |
-| `Progress`                     | Progress bar with tones; indeterminate when there is no `value`.                                                                                 |
+| `Progress`                     | Progress bar with tones; indeterminate when there is no `value`; `hideLabel` when the text next to it already says it.                           |
 | `Accordion`                    | Sections that open and close; one at a time or several (`allowMultiple`).                                                                        |
 | `Stepper`                      | Steps with state (done, current, pending) also announced to screen readers.                                                                      |
 | `Timeline`                     | Ordered list of events with a colored marker per tone.                                                                                           |

@@ -31,13 +31,13 @@ Rules that apply to every component:
 
 ## Buttons and display
 
-- `Button` (`variant`: primary | secondary | ghost | danger; `size`: sm | md | lg; `isLoading`) and `ButtonLink` (same look, renders a link).
+- `Button` (`variant`: primary | secondary | ghost | danger | link — `link` is an action that reads like an inline link; `size`: sm | md | lg; `isLoading`) and `ButtonLink` (same look, renders a link).
 - `Badge` (`tone`: neutral | info | success | warning | danger), `Alert` (`tone`, `title`), `Avatar` (`name` required, shows initials; `size`), `Card` (`title`, `headingLevel`, `description`, `icon`, `iconTone`, `footer`), `EmptyState` (`title`, `headingLevel` to render the title as a heading, `description`, `icon`, `action`), `StatCard` (`label`, `value`, `icon`, `hint`, `tone`: neutral | info | success | warning | danger, `onClick`, `isActive` to mark the applied filter with `aria-pressed`).
 
 ## Forms
 
 - `Input`, `Textarea`, `Select` take the native attributes plus `label` (required; text or content such as text + "(optional)" + a help icon), `hint` (text or content), `error`, `hideLabel`. `Select` children are `<option>`.
-- `Checkbox`, `Switch` and `Radio` (one radio on its own, e.g. one per table row): `label` required, optional `hint` and `hideLabel` (visually hidden, e.g. in a table cell). `RadioGroup`: `legend`, `options` (`{ value, label, disabled? }`), controlled `value` and `onChange(value)`.
+- `Checkbox`, `Switch` and `Radio` (one radio on its own, e.g. one per table row): `label` required, optional `hint` and `hideLabel` (visually hidden, e.g. in a table cell). `Checkbox` also takes `indeterminate` (mixed state, e.g. "select all" with some rows checked). `RadioGroup`: `legend`, `options` (`{ value, label, disabled? }`), controlled `value` and `onChange(value)`.
 - `Slider`: native range with `label`, `min`, `max`, `step`, `showValue`; controlled with `value` or uncontrolled with `defaultValue`.
 - `Combobox`: `options` (`{ value, label, disabled? }`), `value: string | null`, `onChange(value)`, `emptyMessage`. Filtering ignores accents and case. It is not a date picker: use `<Input type="date">`.
 - `FileUpload`: `accept`, `multiple`, `maxSizeBytes`, `onChange(files)`, `onReject(rejected)`. It validates type and size and explains rejections. Pure helpers: `validateFiles`, `matchesAccept`, `formatFileSize`.
@@ -53,7 +53,7 @@ Rules that apply to every component:
 ## Feedback
 
 - `ToastProvider` (wrap the app once; `maxToasts`) and `useToast()` which returns `{ showToast, dismissToast }`; `showToast({ message, tone?, duration? })` returns the toast id.
-- `Spinner` (`size`, `label`), `Skeleton` (`shape`: text | rect | circle, `width`, `height`; decorative, mark the container with `aria-busy`), `Progress` (`label` required, `value`, `max`, `tone`, `showValue`; without `value` it is indeterminate).
+- `Spinner` (`size`, `label`), `Skeleton` (`shape`: text | rect | circle, `width`, `height`; decorative, mark the container with `aria-busy`), `Progress` (`label` required, `value`, `max`, `tone`, `showValue`, `hideLabel` to keep the label only as the accessible name; without `value` it is indeterminate). `PageHeader` (`title` rendered as the page `h1`, `eyebrow`, `description`, `actions`; a `<div>`, not a `<header>`).
 
 ## Navigation
 
@@ -69,7 +69,7 @@ Rules that apply to every component:
 - `Tooltip`: `content` (short text), one child element. It adds to the child's existing `aria-describedby`. Do not put interactive content in it: use `Popover`.
 - `DialogProvider` (wrap the app once; `labels` to translate) and `useDialog()` which returns `{ confirm, prompt }`: `await confirm({ message, title?, confirmLabel?, isDanger? })` resolves a boolean and `await prompt({ message, initialValue?, placeholder? })` resolves the text or `null`. They replace the native `confirm()` and `prompt()`. Without a provider they resolve as cancelled.
 - `CommandPalette`: `open`, `onClose`, `commands` of `{ id, label, hint?, onSelect, disabled? }`. It is built on `Modal`.
-- Escape closes only the topmost layer: a Popover or Tooltip inside a Modal closes first, a second Escape closes the Modal.
+- Escape closes only the topmost layer: a Popover or Tooltip inside a Modal closes first, a second Escape closes the Modal; with two Modals open (a confirmation over a side panel) only the top one closes.
 
 ## Common mistakes
 
