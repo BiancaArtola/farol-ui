@@ -23,6 +23,11 @@ export interface ProgressProps extends Omit<
   tone?: ProgressTone;
   /** Muestra el porcentaje a la derecha de la etiqueta. */
   showValue?: boolean;
+  /**
+   * Oculta la etiqueta visible cuando ya hay un texto al lado que dice lo mismo (por ejemplo
+   * "Emitiendo: 2 de 5"). Sigue siendo el nombre accesible de la barra.
+   */
+  hideLabel?: boolean;
 }
 
 export const Progress = ({
@@ -31,6 +36,7 @@ export const Progress = ({
   max = 100,
   tone = "primary",
   showValue = false,
+  hideLabel = false,
   className,
   ...rest
 }: ProgressProps) => {
@@ -39,10 +45,12 @@ export const Progress = ({
 
   return (
     <div {...rest} className={cx(styles.progress, className)}>
-      <div className={styles.header}>
-        <span>{label}</span>
-        {showValue && !isIndeterminate && <span>{percent}%</span>}
-      </div>
+      {(!hideLabel || (showValue && !isIndeterminate)) && (
+        <div className={styles.header}>
+          {!hideLabel && <span>{label}</span>}
+          {showValue && !isIndeterminate && <span>{percent}%</span>}
+        </div>
+      )}
       <div
         role="progressbar"
         aria-label={label}

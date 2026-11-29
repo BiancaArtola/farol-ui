@@ -10,6 +10,7 @@ import { cx } from "../../utils/classNames";
 import { CloseButton } from "../CloseButton/CloseButton";
 import { getFocusableElements, trapTabKey } from "../../utils/focus";
 import { lockScroll } from "../../utils/scrollLock";
+import { pushModal } from "../../utils/modalStack";
 import styles from "./Modal.module.css";
 
 export const MODAL_PLACEMENTS = ["center", "right"] as const;
@@ -48,7 +49,8 @@ export const Modal = ({
   });
 
   // Al abrir: guarda quién tenía el foco, lo mueve adentro, bloquea el scroll de fondo (lockScroll) y
-  // escucha Escape y Tab a nivel de documento (el diálogo no es un elemento interactivo).
+  // escucha Escape y Tab a nivel de documento (el diálogo no es un elemento interactivo). Con
+  // varios abiertos, solo el de arriba de la pila responde (ver modalStack).
   // Al cerrar: devuelve el foco y restaura todo.
   useEffect(() => {
     if (!open || !dialogRef.current) {
@@ -57,6 +59,7 @@ export const Modal = ({
     const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const unlockScroll = lockScroll();
+    const stackEntry = pushModal();
     // Un elemento con data-autofocus (por ejemplo el buscador de una paleta) tiene prioridad;
     // si no hay, el primero enfocable.
     (
@@ -66,6 +69,9 @@ export const Modal = ({
     ).focus();
 
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (!stackEntry.isTop()) {
+        return;
+      }
       if (event.key === "Escape") {
         event.stopPropagation();
         onCloseRef.current();
@@ -77,6 +83,7 @@ export const Modal = ({
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      stackEntry.release();
       unlockScroll();
       previouslyFocused?.focus();
     };

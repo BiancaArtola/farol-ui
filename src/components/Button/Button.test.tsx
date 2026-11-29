@@ -111,3 +111,20 @@ describe("Button: gancho para estilos", () => {
     );
   });
 });
+
+// Caso real (facturador-rcel): "Ir a Emisores" o "Revertir" dentro de un texto se veían como
+// un enlace con CSS propio de la app sobre un <button> nativo.
+describe("Button variante link", () => {
+  it("es un botón (ejecuta una acción) con la clase de enlace", async () => {
+    const onClick = vi.fn();
+    render(
+      <Button variant="link" size="sm" onClick={onClick}>
+        Ir a Emisores
+      </Button>,
+    );
+    const boton = screen.getByRole("button", { name: "Ir a Emisores" });
+    expect(boton.className).toMatch(/link/);
+    await userEvent.click(boton);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+});

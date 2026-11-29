@@ -6,11 +6,14 @@ import {
 import { cx } from "../../utils/classNames";
 import styles from "./Button.module.css";
 
+// "link": una acción que se lee como enlace dentro de un texto ("Ir a Emisores"). Sigue siendo un
+// <button> (ejecuta algo); para navegar está ButtonLink.
 export const BUTTON_VARIANTS = [
   "primary",
   "secondary",
   "ghost",
   "danger",
+  "link",
 ] as const;
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
 

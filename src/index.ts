@@ -9,6 +9,8 @@ export type { AvatarProps, AvatarSize } from "./components/Avatar/Avatar";
 export { getInitials } from "./components/Avatar/initials";
 
 export { EmptyState } from "./components/EmptyState/EmptyState";
+export { PageHeader } from "./components/PageHeader/PageHeader";
+export type { PageHeaderProps } from "./components/PageHeader/PageHeader";
 export type { EmptyStateProps } from "./components/EmptyState/EmptyState";
 
 export { CommandPalette } from "./components/CommandPalette/CommandPalette";
