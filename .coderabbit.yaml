@@ -5,6 +5,9 @@ reviews:
   profile: chill
   high_level_summary: true
   poem: false
+  # Pide cambios ante hallazgos bloqueantes y aprueba cuando quedan resueltos.
+  auto_approvals:
+    enabled: true
   auto_review:
     enabled: true
     drafts: false
