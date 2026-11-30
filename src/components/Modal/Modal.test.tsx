@@ -190,3 +190,33 @@ describe("Modal apilado", () => {
     }
   });
 });
+
+// Caso real: un Modal escrito dentro de otro y abiertos a la vez (por ejemplo un panel que se
+// abre ya mostrando una captura). React monta primero el de adentro; igual tiene que quedar arriba.
+describe("Modal anidado abierto en el mismo render", () => {
+  it("Escape cierra primero el de adentro", async () => {
+    const onClosePanel = vi.fn();
+    const Anidados = () => {
+      const [isInnerOpen, setIsInnerOpen] = useState(true);
+      return (
+        <Modal open onClose={onClosePanel} title="Panel" placement="right">
+          <Modal
+            open={isInnerOpen}
+            onClose={() => setIsInnerOpen(false)}
+            title="Captura"
+          >
+            <p>imagen</p>
+          </Modal>
+        </Modal>
+      );
+    };
+    render(<Anidados />);
+    await userEvent.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: "Captura" }),
+    ).not.toBeInTheDocument();
+    expect(onClosePanel).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Escape}");
+    expect(onClosePanel).toHaveBeenCalledTimes(1);
+  });
+});

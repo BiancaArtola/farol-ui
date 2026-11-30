@@ -1,7 +1,10 @@
 import {
+  createContext,
+  useContext,
   useEffect,
   useId,
   useRef,
+  useState,
   type MouseEvent,
   type ReactNode,
 } from "react";
@@ -12,6 +15,9 @@ import { getFocusableElements, trapTabKey } from "../../utils/focus";
 import { lockScroll } from "../../utils/scrollLock";
 import { pushModal } from "../../utils/modalStack";
 import styles from "./Modal.module.css";
+
+// El Modal que contiene a otro: así la pila sabe que el de adentro va encima (ver modalStack).
+const ParentModalContext = createContext<symbol | null>(null);
 
 export const MODAL_PLACEMENTS = ["center", "right"] as const;
 export type ModalPlacement = (typeof MODAL_PLACEMENTS)[number];
@@ -41,6 +47,8 @@ export const Modal = ({
 }: ModalProps) => {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const [stackToken] = useState(() => Symbol("modal"));
+  const parentToken = useContext(ParentModalContext);
   // Se guarda en un ref para que cambiar onClose en cada render no reinicie el efecto
   // (reiniciarlo volvería a mover el foco).
   const onCloseRef = useRef(onClose);
@@ -59,7 +67,7 @@ export const Modal = ({
     const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const unlockScroll = lockScroll();
-    const stackEntry = pushModal();
+    const stackEntry = pushModal(stackToken, parentToken);
     // Un elemento con data-autofocus (por ejemplo el buscador de una paleta) tiene prioridad;
     // si no hay, el primero enfocable.
     (
@@ -87,6 +95,8 @@ export const Modal = ({
       unlockScroll();
       previouslyFocused?.focus();
     };
+    // El token y el padre no cambian mientras el Modal está montado.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   if (!open || typeof document === "undefined") {
@@ -121,7 +131,11 @@ export const Modal = ({
           </h2>
           <CloseButton label={closeLabel} onClick={onClose} />
         </header>
-        <div className={styles.body}>{children}</div>
+        <div className={styles.body}>
+          <ParentModalContext.Provider value={stackToken}>
+            {children}
+          </ParentModalContext.Provider>
+        </div>
         {footer && <footer className={styles.footer}>{footer}</footer>}
       </div>
     </div>,
