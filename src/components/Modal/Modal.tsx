@@ -13,7 +13,7 @@ import { cx } from "../../utils/classNames";
 import { CloseButton } from "../CloseButton/CloseButton";
 import { getFocusableElements, trapTabKey } from "../../utils/focus";
 import { lockScroll } from "../../utils/scrollLock";
-import { pushModal } from "../../utils/modalStack";
+import { focusTopModal, pushModal } from "../../utils/modalStack";
 import styles from "./Modal.module.css";
 
 // El Modal que contiene a otro: así la pila sabe que el de adentro va encima (ver modalStack).
@@ -67,14 +67,23 @@ export const Modal = ({
     const dialog = dialogRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const unlockScroll = lockScroll();
-    const stackEntry = pushModal(stackToken, parentToken);
     // Un elemento con data-autofocus (por ejemplo el buscador de una paleta) tiene prioridad;
     // si no hay, el primero enfocable.
-    (
-      dialog.querySelector<HTMLElement>("[data-autofocus]") ??
-      getFocusableElements(dialog)[0] ??
-      dialog
-    ).focus();
+    const focusInitialElement = () =>
+      (
+        dialog.querySelector<HTMLElement>("[data-autofocus]") ??
+        getFocusableElements(dialog)[0] ??
+        dialog
+      ).focus();
+    const stackEntry = pushModal(stackToken, parentToken, () => {
+      if (!dialog.contains(document.activeElement)) {
+        focusInitialElement();
+      }
+    });
+    // Si un hijo se abrió en el mismo render, ya está arriba y el foco es suyo.
+    if (stackEntry.isTop()) {
+      focusInitialElement();
+    }
 
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (!stackEntry.isTop()) {
@@ -94,6 +103,8 @@ export const Modal = ({
       stackEntry.release();
       unlockScroll();
       previouslyFocused?.focus();
+      // Quien tenía el foco puede haber quedado fuera del diálogo que ahora está arriba.
+      focusTopModal();
     };
     // El token y el padre no cambian mientras el Modal está montado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,12 +142,10 @@ export const Modal = ({
           </h2>
           <CloseButton label={closeLabel} onClick={onClose} />
         </header>
-        <div className={styles.body}>
-          <ParentModalContext.Provider value={stackToken}>
-            {children}
-          </ParentModalContext.Provider>
-        </div>
-        {footer && <footer className={styles.footer}>{footer}</footer>}
+        <ParentModalContext.Provider value={stackToken}>
+          <div className={styles.body}>{children}</div>
+          {footer && <footer className={styles.footer}>{footer}</footer>}
+        </ParentModalContext.Provider>
       </div>
     </div>,
     document.body,

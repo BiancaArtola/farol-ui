@@ -8,6 +8,7 @@
 // render, React corre primero el efecto del hijo y el padre se apilaría después.
 const openModals: symbol[] = [];
 const parentOf = new Map<symbol, symbol | null>();
+const focusRecoveryOf = new Map<symbol, () => void>();
 
 const isDescendant = (token: symbol, ancestor: symbol): boolean => {
   let parent = parentOf.get(token) ?? null;
@@ -20,15 +21,25 @@ const isDescendant = (token: symbol, ancestor: symbol): boolean => {
   return false;
 };
 
+/** Le pide al diálogo que quedó arriba que recupere el foco, si lo perdió. */
+export const focusTopModal = (): void => {
+  const top = openModals[openModals.length - 1];
+  if (top) {
+    focusRecoveryOf.get(top)?.();
+  }
+};
+
 /**
  * Suma un diálogo a la pila. `token` lo identifica (estable entre renders) y `parent` es el del
- * Modal que lo contiene, si hay. Devuelve si está arriba y la función que lo saca.
+ * Modal que lo contiene, si hay. `recoverFocus` lo usa focusTopModal. Devuelve si está arriba y la función que lo saca.
  */
 export const pushModal = (
   token: symbol,
   parent: symbol | null = null,
+  recoverFocus: () => void = () => {},
 ): { isTop: () => boolean; release: () => void } => {
   parentOf.set(token, parent);
+  focusRecoveryOf.set(token, recoverFocus);
   // Si ya hay hijos suyos abiertos, va debajo del primero de ellos.
   const firstChild = openModals.findIndex((open) => isDescendant(open, token));
   if (firstChild >= 0) {
@@ -44,6 +55,7 @@ export const pushModal = (
         openModals.splice(index, 1);
       }
       parentOf.delete(token);
+      focusRecoveryOf.delete(token);
     },
   };
 };

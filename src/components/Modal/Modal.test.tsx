@@ -192,31 +192,65 @@ describe("Modal apilado", () => {
 });
 
 // Caso real: un Modal escrito dentro de otro y abiertos a la vez (por ejemplo un panel que se
-// abre ya mostrando una captura). React monta primero el de adentro; igual tiene que quedar arriba.
+// abre ya mostrando una captura). React monta primero el de adentro; igual tiene que quedar arriba
+// y quedarse con el foco, esté escrito en el cuerpo o en el pie.
+const AbiertosALaVez = ({
+  onClosePanel,
+  slot = "body",
+}: {
+  onClosePanel: () => void;
+  slot?: "body" | "footer";
+}) => {
+  const [isInnerOpen, setIsInnerOpen] = useState(true);
+  const captura = (
+    <Modal
+      open={isInnerOpen}
+      onClose={() => setIsInnerOpen(false)}
+      title="Captura"
+    >
+      <p>imagen</p>
+    </Modal>
+  );
+  return (
+    <Modal
+      open
+      onClose={onClosePanel}
+      title="Panel"
+      placement="right"
+      footer={slot === "footer" ? captura : undefined}
+    >
+      <button>Descargar</button>
+      {slot === "body" && captura}
+    </Modal>
+  );
+};
+
 describe("Modal anidado abierto en el mismo render", () => {
-  it("Escape cierra primero el de adentro", async () => {
-    const onClosePanel = vi.fn();
-    const Anidados = () => {
-      const [isInnerOpen, setIsInnerOpen] = useState(true);
-      return (
-        <Modal open onClose={onClosePanel} title="Panel" placement="right">
-          <Modal
-            open={isInnerOpen}
-            onClose={() => setIsInnerOpen(false)}
-            title="Captura"
-          >
-            <p>imagen</p>
-          </Modal>
-        </Modal>
-      );
-    };
-    render(<Anidados />);
+  it.each(["body", "footer"] as const)(
+    "escrito en %s, Escape cierra primero el de adentro",
+    async (slot) => {
+      const onClosePanel = vi.fn();
+      render(<AbiertosALaVez onClosePanel={onClosePanel} slot={slot} />);
+      await userEvent.keyboard("{Escape}");
+      expect(
+        screen.queryByRole("dialog", { name: "Captura" }),
+      ).not.toBeInTheDocument();
+      expect(onClosePanel).not.toHaveBeenCalled();
+      await userEvent.keyboard("{Escape}");
+      expect(onClosePanel).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("el foco inicial queda en el de adentro", () => {
+    render(<AbiertosALaVez onClosePanel={vi.fn()} />);
+    const captura = screen.getByRole("dialog", { name: "Captura" });
+    expect(captura.contains(document.activeElement)).toBe(true);
+  });
+
+  it("al cerrar el de adentro, el foco pasa al de abajo", async () => {
+    render(<AbiertosALaVez onClosePanel={vi.fn()} />);
     await userEvent.keyboard("{Escape}");
-    expect(
-      screen.queryByRole("dialog", { name: "Captura" }),
-    ).not.toBeInTheDocument();
-    expect(onClosePanel).not.toHaveBeenCalled();
-    await userEvent.keyboard("{Escape}");
-    expect(onClosePanel).toHaveBeenCalledTimes(1);
+    const panel = screen.getByRole("dialog", { name: "Panel" });
+    expect(panel.contains(document.activeElement)).toBe(true);
   });
 });

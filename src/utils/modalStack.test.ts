@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { pushModal } from "./modalStack";
+import { describe, expect, it, vi } from "vitest";
+import { focusTopModal, pushModal } from "./modalStack";
 
 const nuevo = (nombre: string) => Symbol(nombre);
 
@@ -65,5 +65,25 @@ describe("pushModal con modales anidados", () => {
     entradaPadre.release();
     expect(entradaAbuelo.isTop()).toBe(true);
     entradaAbuelo.release();
+  });
+});
+
+// Caso real: al cerrar el modal de arriba, quien tenía el foco antes puede estar fuera del que
+// queda debajo; solo ese tiene que recuperar el foco.
+describe("focusTopModal", () => {
+  it("avisa solo al de arriba, y a ninguno si no hay abiertos", () => {
+    const recoverPanel = vi.fn();
+    const recoverVisor = vi.fn();
+    const panel = pushModal(nuevo("panel"), null, recoverPanel);
+    const visor = pushModal(nuevo("visor"), null, recoverVisor);
+    focusTopModal();
+    expect(recoverVisor).toHaveBeenCalledTimes(1);
+    expect(recoverPanel).not.toHaveBeenCalled();
+    visor.release();
+    focusTopModal();
+    expect(recoverPanel).toHaveBeenCalledTimes(1);
+    panel.release();
+    focusTopModal();
+    expect(recoverPanel).toHaveBeenCalledTimes(1);
   });
 });
