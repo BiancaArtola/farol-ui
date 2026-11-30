@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-AR
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  # Pide cambios ante hallazgos bloqueantes y aprueba cuando quedan resueltos.
+  auto_approvals:
+    enabled: true
+  auto_review:
+    enabled: true
+    drafts: false
+    # Dependabot ya se fusiona solo cuando el CI pasa: no gastar reviews ahí.
+    ignore_usernames:
+      - "dependabot[bot]"
+  path_filters:
+    - "!package-lock.json"
+    - "!dist/**"
+    - "!storybook-static/**"
+  path_instructions:
+    - path: "src/**/*.{ts,tsx}"
+      instructions: |
+        Sin `any` ni `@ts-ignore`. Nombres descriptivos (mínimo 3 letras; excepciones: i, x, y, _, id, cx).
+        La lógica pura va en módulos aparte, con tests. No repetir código.
+        Si cambia la API pública, tienen que actualizarse `llms.txt`, `README.md` y `README.es.md`.
+        La librería no tiene dependencias en runtime y soporta React >= 18.
+    - path: "src/components/**/*.tsx"
+      instructions: |
+        Revisar accesibilidad: nombres accesibles, teclado, manejo del foco y ARIA.
+        Escape cierra solo la capa superior.
+        Reusar los componentes existentes. Sin `confirm()` ni `prompt()` nativos.
+    - path: "src/**/*.css"
+      instructions: |
+        Usar las variables `--farol-*`. Tiene que verse bien en modo claro y oscuro, con contraste AA.
+    - path: "src/**/*.test.{ts,tsx}"
+      instructions: |
+        Cada `describe` lleva arriba un comentario con el caso real que lo motiva. Fixtures inventados.
