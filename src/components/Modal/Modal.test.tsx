@@ -293,3 +293,52 @@ describe("Modal anidado abierto en el mismo render", () => {
     expect(panel.contains(document.activeElement)).toBe(true);
   });
 });
+
+// Caso real: un botón abre a la vez un panel y su captura. Al cerrar todo, quien navega con
+// teclado tiene que volver a ese botón, no quedar con el foco perdido.
+describe("Modal anidado abierto desde un botón", () => {
+  const AbrirAmbos = () => {
+    const [isPanelOpen, setIsPanelOpen] = useState(false);
+    return (
+      <>
+        <button onClick={() => setIsPanelOpen(true)}>Ver captura</button>
+        {isPanelOpen && (
+          <AbiertosALaVez onClosePanel={() => setIsPanelOpen(false)} />
+        )}
+      </>
+    );
+  };
+
+  const PanelControlado = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <>
+        <button onClick={() => setIsOpen(true)}>Ver captura</button>
+        <Modal open={isOpen} onClose={() => setIsOpen(false)} title="Panel">
+          <Modal open onClose={vi.fn()} title="Captura">
+            <button onClick={() => setIsOpen(false)}>Cerrar todo</button>
+          </Modal>
+        </Modal>
+      </>
+    );
+  };
+
+  it("cerrando de a uno, el foco vuelve al botón", async () => {
+    render(<AbrirAmbos />);
+    const trigger = screen.getByText("Ver captura");
+    await userEvent.click(trigger);
+    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("cerrando los dos juntos, el foco vuelve al botón", async () => {
+    render(<PanelControlado />);
+    const trigger = screen.getByText("Ver captura");
+    await userEvent.click(trigger);
+    await userEvent.click(screen.getByText("Cerrar todo"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+});

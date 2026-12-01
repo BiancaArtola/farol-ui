@@ -65,7 +65,6 @@ export const Modal = ({
       return;
     }
     const dialog = dialogRef.current;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
     const unlockScroll = lockScroll();
     // Un elemento con data-autofocus (por ejemplo el buscador de una paleta) tiene prioridad;
     // si no hay, el primero enfocable.
@@ -77,6 +76,7 @@ export const Modal = ({
       ).focus();
     const backdrop = dialog.parentElement as HTMLElement;
     const stackEntry = pushModal(stackToken, parentToken, {
+      opener: document.activeElement as HTMLElement | null,
       recoverFocus: () => {
         if (!dialog.contains(document.activeElement)) {
           focusInitialElement();
@@ -108,7 +108,7 @@ export const Modal = ({
       document.removeEventListener("keydown", handleKeyDown);
       stackEntry.release();
       unlockScroll();
-      previouslyFocused?.focus();
+      stackEntry.opener?.focus();
       // Quien tenía el foco puede haber quedado fuera del diálogo que ahora está arriba.
       focusTopModal();
     };
