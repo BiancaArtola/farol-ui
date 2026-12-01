@@ -127,3 +127,38 @@ describe("claim", () => {
     panel.release();
   });
 });
+
+// Caso real: panel y captura abiertos a la vez desde un botón. Al cerrar el panel, el foco tiene
+// que volver al botón y no a un elemento de la captura que ya no existe.
+describe("opener", () => {
+  it("el padre que se apila debajo hereda el de su hijo, también con nietos", () => {
+    const boton = {} as HTMLElement;
+    const adentro = {} as HTMLElement;
+    const abuelo = crearToken("abuelo");
+    const padre = crearToken("padre");
+    const nieto = pushModal(crearToken("nieto"), padre, { opener: boton });
+    const medio = pushModal(padre, abuelo, { opener: adentro });
+    const base = pushModal(abuelo, null, { opener: adentro });
+    expect([nieto.opener, medio.opener, base.opener]).toEqual([
+      boton,
+      boton,
+      boton,
+    ]);
+    nieto.release();
+    medio.release();
+    base.release();
+  });
+
+  it("uno abierto después conserva el suyo", () => {
+    const afuera = {} as HTMLElement;
+    const enElPanel = {} as HTMLElement;
+    const tokenPanel = crearToken("panel");
+    const panel = pushModal(tokenPanel, null, { opener: afuera });
+    const confirmacion = pushModal(crearToken("confirmación"), tokenPanel, {
+      opener: enElPanel,
+    });
+    expect(confirmacion.opener).toBe(enElPanel);
+    confirmacion.release();
+    panel.release();
+  });
+});
