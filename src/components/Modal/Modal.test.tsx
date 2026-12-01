@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { describe, expect, it, vi } from "vitest";
 import { Modal, type ModalProps } from "./Modal";
 
@@ -240,6 +241,44 @@ describe("Modal anidado abierto en el mismo render", () => {
       expect(onClosePanel).toHaveBeenCalledTimes(1);
     },
   );
+
+  // El padre queda después en el DOM: sin una capa mayor, el hijo se pintaría tapado.
+  it.each(["body", "footer"] as const)(
+    "escrito en %s, el de adentro se pinta encima",
+    (slot) => {
+      render(<AbiertosALaVez onClosePanel={vi.fn()} slot={slot} />);
+      const layerOf = (name: string) =>
+        screen.getByRole("dialog", { name }).parentElement?.style.zIndex;
+      expect(layerOf("Panel")).toBe("calc(var(--farol-z-modal) + 0)");
+      expect(layerOf("Captura")).toBe("calc(var(--farol-z-modal) + 1)");
+    },
+  );
+
+  // Con una tecla real, React aplica el cierre del de adentro antes de que corra el listener del
+  // padre, que ya se ve arriba. jsdom no intercala nada entre listeners: flushSync lo reproduce.
+  it("un mismo Escape no cierra también al padre", async () => {
+    const onClosePanel = vi.fn();
+    const Anidados = () => {
+      const [isInnerOpen, setIsInnerOpen] = useState(true);
+      return (
+        <Modal open onClose={onClosePanel} title="Panel">
+          <Modal
+            open={isInnerOpen}
+            onClose={() => flushSync(() => setIsInnerOpen(false))}
+            title="Captura"
+          >
+            <p>imagen</p>
+          </Modal>
+        </Modal>
+      );
+    };
+    render(<Anidados />);
+    await userEvent.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: "Captura" }),
+    ).not.toBeInTheDocument();
+    expect(onClosePanel).not.toHaveBeenCalled();
+  });
 
   it("el foco inicial queda en el de adentro", () => {
     render(<AbiertosALaVez onClosePanel={vi.fn()} />);

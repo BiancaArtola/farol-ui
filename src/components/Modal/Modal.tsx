@@ -75,10 +75,16 @@ export const Modal = ({
         getFocusableElements(dialog)[0] ??
         dialog
       ).focus();
-    const stackEntry = pushModal(stackToken, parentToken, () => {
-      if (!dialog.contains(document.activeElement)) {
-        focusInitialElement();
-      }
+    const backdrop = dialog.parentElement as HTMLElement;
+    const stackEntry = pushModal(stackToken, parentToken, {
+      recoverFocus: () => {
+        if (!dialog.contains(document.activeElement)) {
+          focusInitialElement();
+        }
+      },
+      setLayer: (layer) => {
+        backdrop.style.zIndex = `calc(var(--farol-z-modal) + ${layer})`;
+      },
     });
     // Si un hijo se abrió en el mismo render, ya está arriba y el foco es suyo.
     if (stackEntry.isTop()) {
@@ -86,7 +92,7 @@ export const Modal = ({
     }
 
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (!stackEntry.isTop()) {
+      if (!stackEntry.claim(event)) {
         return;
       }
       if (event.key === "Escape") {
