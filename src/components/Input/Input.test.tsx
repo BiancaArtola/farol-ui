@@ -91,3 +91,13 @@ describe("Input con etiqueta y ayuda con contenido", () => {
     expect(input).toHaveAccessibleDescription("Se completa sola.");
   });
 });
+
+// Caso real: formularios con campos opcionales marcados siempre igual.
+describe("Input opcional", () => {
+  it("suma la marca al nombre accesible", () => {
+    render(<Input label="Nombre" optionalText="(opcional)" />);
+    expect(
+      screen.getByRole("textbox", { name: "Nombre (opcional)" }),
+    ).toBeInTheDocument();
+  });
+});

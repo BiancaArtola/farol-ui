@@ -15,6 +15,8 @@ export interface FieldOwnProps {
   error?: string;
   /** Oculta la etiqueta visualmente pero la mantiene para lectores de pantalla. */
   hideLabel?: boolean;
+  /** Marca el campo como opcional con ese texto ("(opcional)") junto a la etiqueta. */
+  optionalText?: string;
 }
 
 /**
@@ -24,6 +26,10 @@ export interface FieldOwnProps {
 export const splitFieldProps = <Props extends FieldOwnProps & { id?: string }>(
   props: Props,
 ) => {
-  const { label, hint, error, hideLabel, id, ...controlProps } = props;
-  return { fieldProps: { label, hint, error, hideLabel, id }, controlProps };
+  const { label, hint, error, hideLabel, optionalText, id, ...controlProps } =
+    props;
+  return {
+    fieldProps: { label, hint, error, hideLabel, optionalText, id },
+    controlProps,
+  };
 };

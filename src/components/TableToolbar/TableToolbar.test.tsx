@@ -82,3 +82,13 @@ describe("TableToolbar con placeholder", () => {
     ).toHaveAttribute("placeholder", "Buscar comprobante");
   });
 });
+
+// Caso real: una tabla que solo se filtra con chips no tiene qué buscar.
+describe("TableToolbar sin buscador", () => {
+  it("sin onSearchChange muestra solo filtros y contador", () => {
+    render(<TableToolbar filters={<button>Todos</button>} summary="3 filas" />);
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Todos" })).toBeInTheDocument();
+    expect(screen.getByText("3 filas")).toBeInTheDocument();
+  });
+});

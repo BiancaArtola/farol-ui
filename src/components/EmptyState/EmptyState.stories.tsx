@@ -20,6 +20,11 @@ export const WithAction: Story = {
   },
 };
 
+// Página de error o "no encontrado": el estado vacío es lo único de la pantalla, así que es el h1.
+export const PageTitle: Story = {
+  args: { headingLevel: 1, title: "No encontramos esa página" },
+};
+
 export const FullScreen: Story = {
   args: {
     headingLevel: 2,

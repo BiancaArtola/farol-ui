@@ -26,3 +26,6 @@ export const VariosArchivos: Story = {
 };
 
 export const Deshabilitado: Story = { args: { disabled: true } };
+
+// Quita el ocultamiento del texto nativo del selector.
+export const ConTextoNativo: Story = { args: { hideFileName: false } };

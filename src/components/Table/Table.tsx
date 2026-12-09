@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { cx } from "../../utils/classNames";
+import { getDefaultCellContent } from "./cellValue";
 import { ColumnFilter } from "./ColumnFilter";
 import type { ColumnFilters } from "./filterRows";
 import { FILTER_TYPES, type TableFilterType } from "./filterTypes";
@@ -13,7 +14,10 @@ export interface TableColumn<Row> {
   header: ReactNode;
   /** Clase extra para la cabecera y las celdas de la columna (ancho, alineación puntual). */
   className?: string;
-  /** Cómo se dibuja la celda de esta columna. Se puede omitir si la tabla usa `renderRow`. */
+  /**
+   * Cómo se dibuja la celda de esta columna. Sin esto la celda muestra `row[key]`; se puede
+   * omitir también si la tabla usa `renderRow`.
+   */
   render?: (row: Row) => ReactNode;
   /** Importes y cantidades: se alinean a la derecha. */
   numeric?: boolean;
@@ -64,6 +68,12 @@ export interface TableProps<Row> {
    * `onRowClick`; las celdas deben llevar las mismas clases de columna si se las quiere iguales.
    */
   renderRow?: (row: Row) => ReactNode;
+  /**
+   * Fila de totales al pie (un `<tfoot>`): el contenido de cada celda por la `key` de su columna.
+   * Las columnas sin entrada quedan vacías y respetan `numeric` y `className`. No se muestra si
+   * no hay filas.
+   */
+  footer?: Readonly<Record<string, ReactNode>>;
 }
 
 const ARIA_SORT: Record<SortDirection, "ascending" | "descending"> = {
@@ -147,7 +157,10 @@ const HeaderCell = <Row,>({
       onClick={() => onSortChange(column.key)}
     >
       {column.header}
-      <span aria-hidden="true" className={styles.arrow}>
+      <span
+        aria-hidden="true"
+        className={cx(styles.arrow, !direction && styles.arrowIdle)}
+      >
         {direction ? ARROWS[direction] : "↕"}
       </span>
     </button>
@@ -192,6 +205,7 @@ export const Table = <Row,>({
   rowClassName,
   onRowClick,
   renderRow,
+  footer,
 }: TableProps<Row>) => (
   <div className={cx(styles.wrapper, className)}>
     <table className={styles.table}>
@@ -247,7 +261,9 @@ export const Table = <Row,>({
                       column.className,
                     )}
                   >
-                    {column.render?.(row)}
+                    {column.render
+                      ? column.render(row)
+                      : getDefaultCellContent(row, column.key)}
                   </td>
                 ))}
               </tr>
@@ -255,6 +271,23 @@ export const Table = <Row,>({
           )
         )}
       </tbody>
+      {footer && rows.length > 0 && (
+        <tfoot className={styles.footer}>
+          <tr>
+            {columns.map((column) => (
+              <td
+                key={column.key}
+                className={cx(
+                  column.numeric && styles.numeric,
+                  column.className,
+                )}
+              >
+                {footer[column.key]}
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      )}
     </table>
   </div>
 );

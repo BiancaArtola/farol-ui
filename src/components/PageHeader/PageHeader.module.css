@@ -18,12 +18,22 @@
   color: var(--farol-color-primary);
 }
 
-/* La tipografía de títulos compartida, más grande: es el título de la pantalla. */
+/* La tipografía de títulos compartida: es el título de la pantalla. */
 .title {
   composes: title from "../../styles/text.module.css";
+}
+
+/* El tamaño va aparte y anidado bajo `.pageHeader` para ganar en especificidad: en el CSS
+   empaquetado el `font-size` del título compartido (18 px) viene después y, con la misma
+   especificidad, pisaba al de acá. (`composes` solo vale en reglas de una clase.) */
+.pageHeader .title {
   font-size: var(--farol-font-size-xl, 1.5rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
+}
+
+.pageHeader .titleLarge {
+  font-size: var(--farol-font-size-2xl, 1.75rem);
 }
 
 .description {

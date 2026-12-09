@@ -3,13 +3,16 @@ import { cx } from "../../utils/classNames";
 import type { HeadingLevel } from "../../utils/headingLevel";
 import styles from "./EmptyState.module.css";
 
+/** Admite 1: en una página de error o "no encontrado" el estado vacío es lo único que hay y es el h1. */
+export type EmptyStateHeadingLevel = 1 | HeadingLevel;
+
 export interface EmptyStateProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "title"
 > {
   title: string;
   /** Con un nivel, el título es un encabezado (para pantallas enteras sin datos); sin él, un párrafo. */
-  headingLevel?: HeadingLevel;
+  headingLevel?: EmptyStateHeadingLevel;
   description?: string;
   /** Ícono decorativo sobre el título; el significado lo da el texto. */
   icon?: ReactNode;

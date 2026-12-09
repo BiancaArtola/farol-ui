@@ -11,6 +11,11 @@
   color: var(--farol-color-text);
 }
 
+.optional {
+  font-weight: var(--farol-font-weight-normal, 400);
+  color: var(--farol-color-text-muted);
+}
+
 .visuallyHidden {
   composes: visuallyHidden from "../../styles/a11y.module.css";
 }

@@ -61,6 +61,21 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+// Columnas sin `render`: la celda muestra `row[key]`.
+export const SimpleColumns: Story = {
+  args: {
+    columns: [
+      { key: "client", header: "Cliente" },
+      { key: "status", header: "Estado" },
+    ],
+  },
+};
+
+// `footer` dibuja un <tfoot> con los totales, una entrada por `key` de columna.
+export const WithFooter: Story = {
+  args: { footer: { client: "Total", total: "$ 163.950" } },
+};
+
 export const Empty: Story = {
   args: { rows: [], emptyMessage: "Todavía no hay comprobantes" },
 };

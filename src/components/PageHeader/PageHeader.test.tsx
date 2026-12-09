@@ -39,3 +39,13 @@ describe("PageHeader", () => {
     expect(container.querySelector("header")).toBeNull();
   });
 });
+
+// Caso real (Cota): como h1 de página el título quedaba chico al lado de las tarjetas y la tabla.
+describe("PageHeader size", () => {
+  it("por defecto no agrega la clase grande; con size lg sí", () => {
+    const { rerender } = render(<PageHeader title="Panel" />);
+    expect(screen.getByRole("heading").className).not.toMatch(/titleLarge/);
+    rerender(<PageHeader title="Panel" size="lg" />);
+    expect(screen.getByRole("heading").className).toMatch(/titleLarge/);
+  });
+});

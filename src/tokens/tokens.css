@@ -1,7 +1,9 @@
 /*
  * Tokens de Farol. Cada color se declara una sola vez con light-dark(claro, oscuro);
  * el tema lo decide color-scheme: por defecto el del sistema, o forzado con data-theme
- * en <html> o en cualquier contenedor.
+ * en <html> o en cualquier contenedor. Una zona con otro tema (una vista previa, una tarjeta
+ * invertida) funciona porque el build conserva light-dark() nativo (ver cssTarget en
+ * vite.config.ts): se resuelve en cada elemento según su color-scheme y no en :root.
  */
 :root {
   color-scheme: light dark;

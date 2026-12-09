@@ -37,6 +37,12 @@ export interface FileUploadProps extends FieldOwnProps {
   keepFiles?: boolean;
   /** Se llama con los archivos que no cumplieron el tipo o el tamaño. */
   onReject?: (rejected: RejectedFile<File>[]) => void;
+  /**
+   * Oculta el texto nativo del selector ("Sin archivos seleccionados" o el nombre elegido):
+   * por defecto sí, porque los archivos ya se listan debajo y el texto aparece cortado. Pasar
+   * `false` para dejar el del navegador.
+   */
+  hideFileName?: boolean;
   /** Texto o contenido de la zona de arrastre. */
   dropHint?: ReactNode;
   /** Texto accesible del botón que quita un archivo: recibe el nombre. */
@@ -68,6 +74,7 @@ export const FileUpload = ({
   keepFiles = true,
   onReject,
   dropHint = "o arrastrar los archivos hasta acá",
+  hideFileName = true,
   formatRemoveLabel = (fileName) => `Quitar ${fileName}`,
   formatRejection = defaultFormatRejection,
   error,
@@ -140,6 +147,20 @@ export const FileUpload = ({
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
           >
+            <svg
+              className={styles.icon}
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
             <input
               {...accessibilityProps}
               ref={inputRef}
@@ -147,7 +168,7 @@ export const FileUpload = ({
               accept={accept}
               multiple={multiple}
               disabled={disabled}
-              className={styles.input}
+              className={cx(styles.input, hideFileName && styles.buttonOnly)}
               onChange={handleInputChange}
             />
             <span className={styles.hint}>{dropHint}</span>

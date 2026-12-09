@@ -154,6 +154,15 @@ Colores, espaciados, radios y tamaños de letra son variables CSS con el prefijo
 
 Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o `data-theme="dark"`.
 
+## Compatibilidad con navegadores
+
+El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.15
+
+- `FileUpload` oculta por defecto el texto nativo con el nombre del archivo (los archivos ya se listan debajo). Pasar `hideFileName={false}` para dejarlo.
+- `createTheme` avisa en desarrollo si el primario tiene casi el mismo tono que un color de estado.
+
 ## Desarrollo
 
 ```bash

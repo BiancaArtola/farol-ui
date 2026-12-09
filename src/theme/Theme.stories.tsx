@@ -115,3 +115,22 @@ export const Playground_: Story = {
   name: "Playground",
   render: () => <Playground />,
 };
+
+// Una zona con otro tema dentro de la página: `data-theme` en cualquier elemento, no solo en <html>.
+export const ThemeZones: Story = {
+  render: () => (
+    <div className="story-row">
+      {(["light", "dark"] as const).map((theme) => (
+        <section
+          key={theme}
+          data-theme={theme}
+          className="story-frame story-zone"
+        >
+          <Card title={`Zona ${theme}`} headingLevel={3}>
+            <Button>Acción</Button>
+          </Card>
+        </section>
+      ))}
+    </div>
+  ),
+};

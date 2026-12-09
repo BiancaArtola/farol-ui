@@ -13,12 +13,22 @@
   font-family: var(--farol-font-family, inherit);
   color: var(--farol-color-text);
   background-color: var(--farol-color-surface);
-  border: 1px dashed var(--farol-color-border-strong);
+  border: 2px dashed var(--farol-color-border-strong);
   border-radius: var(--farol-radius-lg);
+}
+
+/* Ícono de "subir": refuerza que la zona también recibe archivos arrastrados. */
+.icon {
+  flex: none;
+  color: var(--farol-color-text-muted);
 }
 
 .dragging {
   border-style: solid;
+  border-color: var(--farol-color-primary);
+}
+
+.dropzone:not(.disabled):hover {
   border-color: var(--farol-color-primary);
 }
 
@@ -49,6 +59,18 @@
   border: 1px solid var(--farol-color-primary);
   border-radius: var(--farol-radius-md);
   cursor: pointer;
+}
+
+/* El texto nativo ("Sin archivos seleccionados" o el nombre) lo dibuja el navegador junto al botón
+   y no tiene selector propio: con tamaño de fuente 0 desaparece y no ocupa lugar, y el botón
+   recupera su tamaño. Así no depende del idioma ni del ancho del texto del navegador. */
+.buttonOnly {
+  font-size: 0;
+}
+
+.buttonOnly::file-selector-button {
+  margin-right: 0;
+  font-size: var(--farol-font-size-sm);
 }
 
 .hint {

@@ -1,7 +1,7 @@
 import { cx } from "../../utils/classNames";
 import styles from "./CloseButton.module.css";
 
-interface CloseButtonProps {
+export interface CloseButtonProps {
   /** Texto accesible del botón (viene del componente que lo usa para poder traducirlo). */
   label: string;
   onClick: () => void;
@@ -11,8 +11,9 @@ interface CloseButtonProps {
 }
 
 /**
- * Botón "×" de Modal y Toast. Es interno: así el foco visible, el tamaño del área
- * clicable y el aria-hidden del símbolo se resuelven una sola vez.
+ * Botón "×" de Modal y Toast, también público para cerrar un diálogo propio o quitar un
+ * elemento de una lista: así el foco visible, el tamaño del área clicable y el aria-hidden
+ * del símbolo se resuelven una sola vez.
  */
 export const CloseButton = ({
   label,

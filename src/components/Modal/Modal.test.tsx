@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { describe, expect, it, vi } from "vitest";
 import { Modal, type ModalProps } from "./Modal";
 
@@ -188,5 +189,156 @@ describe("Modal apilado", () => {
       await userEvent.tab({ shift: true });
       expect(confirmacion.contains(document.activeElement)).toBe(true);
     }
+  });
+});
+
+// Caso real: un Modal escrito dentro de otro y abiertos a la vez (por ejemplo un panel que se
+// abre ya mostrando una captura). React monta primero el de adentro; igual tiene que quedar arriba
+// y quedarse con el foco, esté escrito en el cuerpo o en el pie.
+const AbiertosALaVez = ({
+  onClosePanel,
+  slot = "body",
+}: {
+  onClosePanel: () => void;
+  slot?: "body" | "footer";
+}) => {
+  const [isInnerOpen, setIsInnerOpen] = useState(true);
+  const captura = (
+    <Modal
+      open={isInnerOpen}
+      onClose={() => setIsInnerOpen(false)}
+      title="Captura"
+    >
+      <p>imagen</p>
+    </Modal>
+  );
+  return (
+    <Modal
+      open
+      onClose={onClosePanel}
+      title="Panel"
+      placement="right"
+      footer={slot === "footer" ? captura : undefined}
+    >
+      <button>Descargar</button>
+      {slot === "body" && captura}
+    </Modal>
+  );
+};
+
+describe("Modal anidado abierto en el mismo render", () => {
+  it.each(["body", "footer"] as const)(
+    "escrito en %s, Escape cierra primero el de adentro",
+    async (slot) => {
+      const onClosePanel = vi.fn();
+      render(<AbiertosALaVez onClosePanel={onClosePanel} slot={slot} />);
+      await userEvent.keyboard("{Escape}");
+      expect(
+        screen.queryByRole("dialog", { name: "Captura" }),
+      ).not.toBeInTheDocument();
+      expect(onClosePanel).not.toHaveBeenCalled();
+      await userEvent.keyboard("{Escape}");
+      expect(onClosePanel).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  // El padre queda después en el DOM: sin una capa mayor, el hijo se pintaría tapado.
+  it.each(["body", "footer"] as const)(
+    "escrito en %s, el de adentro se pinta encima",
+    (slot) => {
+      render(<AbiertosALaVez onClosePanel={vi.fn()} slot={slot} />);
+      const layerOf = (name: string) =>
+        screen.getByRole("dialog", { name }).parentElement?.style.zIndex;
+      expect(layerOf("Panel")).toBe("calc(var(--farol-z-modal) + 0)");
+      expect(layerOf("Captura")).toBe("calc(var(--farol-z-modal) + 1)");
+    },
+  );
+
+  // Con una tecla real, React aplica el cierre del de adentro antes de que corra el listener del
+  // padre, que ya se ve arriba. jsdom no intercala nada entre listeners: flushSync lo reproduce.
+  it("un mismo Escape no cierra también al padre", async () => {
+    const onClosePanel = vi.fn();
+    const Anidados = () => {
+      const [isInnerOpen, setIsInnerOpen] = useState(true);
+      return (
+        <Modal open onClose={onClosePanel} title="Panel">
+          <Modal
+            open={isInnerOpen}
+            onClose={() => flushSync(() => setIsInnerOpen(false))}
+            title="Captura"
+          >
+            <p>imagen</p>
+          </Modal>
+        </Modal>
+      );
+    };
+    render(<Anidados />);
+    await userEvent.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("dialog", { name: "Captura" }),
+    ).not.toBeInTheDocument();
+    expect(onClosePanel).not.toHaveBeenCalled();
+  });
+
+  it("el foco inicial queda en el de adentro", () => {
+    render(<AbiertosALaVez onClosePanel={vi.fn()} />);
+    const captura = screen.getByRole("dialog", { name: "Captura" });
+    expect(captura.contains(document.activeElement)).toBe(true);
+  });
+
+  it("al cerrar el de adentro, el foco pasa al de abajo", async () => {
+    render(<AbiertosALaVez onClosePanel={vi.fn()} />);
+    await userEvent.keyboard("{Escape}");
+    const panel = screen.getByRole("dialog", { name: "Panel" });
+    expect(panel.contains(document.activeElement)).toBe(true);
+  });
+});
+
+// Caso real: en un panel de alta conviene empezar a escribir sin tabular desde "Cerrar".
+describe("Modal: ancho y foco inicial", () => {
+  it('con initialFocus="first-field" enfoca el primer campo', () => {
+    render(
+      <Modal open onClose={() => {}} title="Alta" initialFocus="first-field">
+        <button>Ayuda</button>
+        <input aria-label="Nombre" />
+      </Modal>,
+    );
+    expect(screen.getByLabelText("Nombre")).toHaveFocus();
+  });
+
+  it("size cambia la clase del diálogo", () => {
+    render(
+      <Modal open onClose={() => {}} title="Ancho" size="lg">
+        <p>x</p>
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog")).toHaveClass("size-lg");
+  });
+});
+
+// Caso real (Cota): maquetas estáticas y SSR del estado "abierto" no tienen dónde montar el portal.
+describe("Modal inline", () => {
+  it("se dibuja en su lugar y no en document.body", () => {
+    const { container } = render(
+      <Modal open inline onClose={vi.fn()} title="Eliminar emisor">
+        Contenido
+      </Modal>,
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+  });
+
+  it("no mueve el foco, no bloquea el scroll y no responde a Escape", () => {
+    const onClose = vi.fn();
+    render(
+      <Modal open inline onClose={onClose} title="Eliminar emisor">
+        Contenido
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog")).not.toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    expect(document.body.style.overflow).not.toBe("hidden");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

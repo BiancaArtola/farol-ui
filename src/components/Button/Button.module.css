@@ -110,6 +110,19 @@
   color: var(--farol-color-primary-hover);
 }
 
+.iconOnly {
+  aspect-ratio: 1;
+  padding-inline: 0;
+  min-width: 2rem;
+}
+
+/* Botón alternable (por ejemplo un filtro): con aria-pressed="true" queda relleno. */
+.secondary[aria-pressed="true"] {
+  background-color: var(--farol-color-primary);
+  border-color: var(--farol-color-primary);
+  color: var(--farol-color-primary-contrast);
+}
+
 .spinner {
   width: 1em;
   height: 1em;
