@@ -1,0 +1,34 @@
+/* Botón sin la apariencia del navegador (borde, fondo y fuente): es lo que había que repetir
+   en línea cada vez que se armaba este patrón a mano. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--farol-space-2);
+  padding: var(--farol-space-1) var(--farol-space-2);
+  font: inherit;
+  font-family: var(--farol-font-family, inherit);
+  font-size: var(--farol-font-size-sm);
+  color: var(--farol-color-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--farol-radius-md);
+  cursor: pointer;
+}
+
+.trigger:hover {
+  background-color: var(--farol-color-surface);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: 2px;
+}
+
+.name {
+  font-weight: var(--farol-font-weight-semibold);
+}
+
+.caret {
+  font-size: 0.75em;
+  color: var(--farol-color-text-muted);
+}

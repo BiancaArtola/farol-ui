@@ -36,6 +36,19 @@
   border-bottom: 0;
 }
 
+/* El pie cierra la tabla: la última fila del cuerpo recupera su borde y los totales van en
+   negrita con una línea más marcada. */
+.table tbody:has(+ .footer) tr:last-child td {
+  border-bottom: 1px solid var(--farol-color-border);
+}
+
+.table .footer td {
+  border-top: 2px solid var(--farol-color-border);
+  border-bottom: 0;
+  background-color: var(--farol-color-surface);
+  font-weight: var(--farol-font-weight-semibold);
+}
+
 .table .numeric {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -65,6 +78,17 @@
 
 .arrow {
   font-size: 0.75em;
+}
+
+/* Sin orden la flecha no se muestra (ocupa su lugar, para que nada se mueva): aparece al pasar
+   el mouse o al enfocar la cabecera. */
+.arrowIdle {
+  opacity: 0;
+}
+
+.sortButton:hover .arrowIdle,
+.sortButton:focus-visible .arrowIdle {
+  opacity: 0.5;
 }
 
 .table .empty {

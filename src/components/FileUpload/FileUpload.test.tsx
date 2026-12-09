@@ -124,3 +124,33 @@ describe("FileUpload sin guardar archivos", () => {
     expect(screen.queryByText("a.pdf")).not.toBeInTheDocument();
   });
 });
+
+// Caso real: una zona que procesa los archivos al recibirlos no tiene nombre que mostrar.
+describe("FileUpload con hideFileName", () => {
+  it("deja solo el botón del selector", () => {
+    render(<FileUpload label="Cobros" hideFileName />);
+    expect(screen.getByLabelText("Cobros").className).toMatch(/buttonOnly/);
+  });
+});
+
+// Caso real (Cota): el texto nativo "Sin archivos seleccionados" salía cortado junto al botón y
+// la zona no se leía como lugar para arrastrar.
+describe("FileUpload: aspecto de zona de arrastre", () => {
+  it("oculta por defecto el texto nativo del selector", () => {
+    render(<FileUpload label="Cobros" />);
+    expect(screen.getByLabelText("Cobros").className).toMatch(/buttonOnly/);
+  });
+
+  it("con hideFileName en false deja el texto del navegador", () => {
+    render(<FileUpload label="Cobros" hideFileName={false} />);
+    expect(screen.getByLabelText("Cobros").className).not.toMatch(/buttonOnly/);
+  });
+
+  it("dibuja un ícono decorativo de subida", () => {
+    const { container } = render(<FileUpload label="Cobros" />);
+    expect(container.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
+});

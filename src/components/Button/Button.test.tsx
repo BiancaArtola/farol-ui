@@ -128,3 +128,26 @@ describe("Button variante link", () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 });
+
+// Caso real: botones de solo ícono (tema, borrar) y filtros que quedan marcados.
+describe("Button de solo ícono y alternable", () => {
+  it("iconOnly lo hace cuadrado y conserva su nombre accesible", () => {
+    render(
+      <Button iconOnly aria-label="Cambiar tema">
+        ☾
+      </Button>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Cambiar tema" }).className,
+    ).toMatch(/iconOnly/);
+  });
+
+  it("aria-pressed llega al botón", () => {
+    render(
+      <Button variant="secondary" aria-pressed>
+        Listos
+      </Button>,
+    );
+    expect(screen.getByRole("button", { pressed: true })).toBeInTheDocument();
+  });
+});

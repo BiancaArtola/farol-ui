@@ -48,9 +48,13 @@
   color: var(--farol-color-text-muted);
 }
 
+/* El número es lo más prominente de la tarjeta: más grande que la etiqueta y el hint, que
+   quedan chicos y atenuados. */
 .value {
-  font-size: var(--farol-font-size-lg);
+  font-size: var(--farol-font-size-2xl, 1.75rem);
   font-weight: var(--farol-font-weight-bold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .hint {

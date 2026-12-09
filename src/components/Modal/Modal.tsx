@@ -19,6 +19,12 @@ import styles from "./Modal.module.css";
 // El Modal que contiene a otro: así la pila sabe que el de adentro va encima (ver modalStack).
 const ParentModalContext = createContext<symbol | null>(null);
 
+export const MODAL_SIZES = ["md", "lg", "xl"] as const;
+export type ModalSize = (typeof MODAL_SIZES)[number];
+
+const FORM_CONTROL =
+  'input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])';
+
 export const MODAL_PLACEMENTS = ["center", "right"] as const;
 export type ModalPlacement = (typeof MODAL_PLACEMENTS)[number];
 
@@ -34,6 +40,19 @@ export interface ModalProps {
   placement?: ModalPlacement;
   /** Texto accesible del botón de cerrar (cambiarlo para traducirlo). */
   closeLabel?: string;
+  /** Ancho máximo: "md" (el de siempre), "lg" o "xl" (para tablas o dos columnas). */
+  size?: ModalSize;
+  /**
+   * Dónde queda el foco al abrir: en el primer enfocable (por defecto, suele ser Cerrar) o en
+   * el primer campo de formulario. Un elemento con `data-autofocus` siempre tiene prioridad.
+   */
+  initialFocus?: "first" | "first-field";
+  /**
+   * Dibuja el diálogo en el lugar del árbol donde está, sin portal, sin bloquear el scroll ni
+   * atrapar el foco: para maquetas, documentación o para renderizar el estado "abierto" en el
+   * servidor. El fondo ocupa el contenedor (que debe tener alto) en vez de la pantalla.
+   */
+  inline?: boolean;
 }
 
 export const Modal = ({
@@ -44,6 +63,9 @@ export const Modal = ({
   footer,
   placement = "center",
   closeLabel = "Close",
+  size = "md",
+  initialFocus = "first",
+  inline = false,
 }: ModalProps) => {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -61,7 +83,8 @@ export const Modal = ({
   // varios abiertos, solo el de arriba de la pila responde (ver modalStack).
   // Al cerrar: devuelve el foco y restaura todo.
   useEffect(() => {
-    if (!open || !dialogRef.current) {
+    // En modo inline es una vista estática: nada de pila, foco ni scroll.
+    if (!open || inline || !dialogRef.current) {
       return;
     }
     const dialog = dialogRef.current;
@@ -72,6 +95,9 @@ export const Modal = ({
     const focusInitialElement = () =>
       (
         dialog.querySelector<HTMLElement>("[data-autofocus]") ??
+        (initialFocus === "first-field"
+          ? dialog.querySelector<HTMLElement>(FORM_CONTROL)
+          : null) ??
         getFocusableElements(dialog)[0] ??
         dialog
       ).focus();
@@ -116,7 +142,7 @@ export const Modal = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!open || typeof document === "undefined") {
+  if (!open || (!inline && typeof document === "undefined")) {
     return null;
   }
 
@@ -127,11 +153,15 @@ export const Modal = ({
     }
   };
 
-  return createPortal(
+  const overlay = (
     // El fondo solo cierra con el mouse; el teclado cierra con Escape (listener de documento).
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
-      className={cx(styles.backdrop, styles[placement])}
+      className={cx(
+        styles.backdrop,
+        styles[placement],
+        inline && styles.inline,
+      )}
       onMouseDown={handleBackdropMouseDown}
     >
       <div
@@ -140,7 +170,11 @@ export const Modal = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={cx(styles.dialog, styles[`dialog-${placement}`])}
+        className={cx(
+          styles.dialog,
+          styles[`dialog-${placement}`],
+          size !== "md" && styles[`size-${size}`],
+        )}
       >
         <header className={styles.header}>
           <h2 id={titleId} className={styles.title}>
@@ -153,7 +187,8 @@ export const Modal = ({
           {footer && <footer className={styles.footer}>{footer}</footer>}
         </ParentModalContext.Provider>
       </div>
-    </div>,
-    document.body,
+    </div>
   );
+
+  return inline ? overlay : createPortal(overlay, document.body);
 };

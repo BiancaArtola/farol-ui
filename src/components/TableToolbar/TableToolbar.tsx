@@ -4,9 +4,10 @@ import { Input } from "../Input/Input";
 import styles from "./TableToolbar.module.css";
 
 export interface TableToolbarProps {
-  searchLabel: string;
-  searchValue: string;
-  onSearchChange: (value: string) => void;
+  /** Sin `onSearchChange` la barra no lleva buscador (solo filtros y contador). */
+  searchLabel?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
   /** Filtros (por ejemplo Badge o Button) entre el buscador y el contador. */
   filters?: ReactNode;
   /** Texto del contador, por ejemplo "12 comprobantes". */
@@ -22,7 +23,7 @@ export interface TableToolbarProps {
 // usa el componente; esto solo ordena la interfaz.
 export const TableToolbar = ({
   searchLabel,
-  searchValue,
+  searchValue = "",
   onSearchChange,
   filters,
   summary,
@@ -31,21 +32,25 @@ export const TableToolbar = ({
   className,
 }: TableToolbarProps) => (
   <div className={cx(styles.toolbar, className)}>
-    <div className={cx(styles.search, Boolean(searchIcon) && styles.withIcon)}>
-      {searchIcon && (
-        <span className={styles.icon} aria-hidden="true">
-          {searchIcon}
-        </span>
-      )}
-      <Input
-        type="search"
-        label={searchLabel}
-        hideLabel
-        placeholder={searchPlaceholder ?? searchLabel}
-        value={searchValue}
-        onChange={(event) => onSearchChange(event.target.value)}
-      />
-    </div>
+    {onSearchChange && (
+      <div
+        className={cx(styles.search, Boolean(searchIcon) && styles.withIcon)}
+      >
+        {searchIcon && (
+          <span className={styles.icon} aria-hidden="true">
+            {searchIcon}
+          </span>
+        )}
+        <Input
+          type="search"
+          label={searchLabel ?? ""}
+          hideLabel
+          placeholder={searchPlaceholder ?? searchLabel}
+          value={searchValue}
+          onChange={(event) => onSearchChange(event.target.value)}
+        />
+      </div>
+    )}
     {filters && <div className={styles.filters}>{filters}</div>}
     {summary && (
       <p className={styles.summary} aria-live="polite">

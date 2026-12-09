@@ -293,3 +293,52 @@ describe("Modal anidado abierto en el mismo render", () => {
     expect(panel.contains(document.activeElement)).toBe(true);
   });
 });
+
+// Caso real: en un panel de alta conviene empezar a escribir sin tabular desde "Cerrar".
+describe("Modal: ancho y foco inicial", () => {
+  it('con initialFocus="first-field" enfoca el primer campo', () => {
+    render(
+      <Modal open onClose={() => {}} title="Alta" initialFocus="first-field">
+        <button>Ayuda</button>
+        <input aria-label="Nombre" />
+      </Modal>,
+    );
+    expect(screen.getByLabelText("Nombre")).toHaveFocus();
+  });
+
+  it("size cambia la clase del diálogo", () => {
+    render(
+      <Modal open onClose={() => {}} title="Ancho" size="lg">
+        <p>x</p>
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog")).toHaveClass("size-lg");
+  });
+});
+
+// Caso real (Cota): maquetas estáticas y SSR del estado "abierto" no tienen dónde montar el portal.
+describe("Modal inline", () => {
+  it("se dibuja en su lugar y no en document.body", () => {
+    const { container } = render(
+      <Modal open inline onClose={vi.fn()} title="Eliminar emisor">
+        Contenido
+      </Modal>,
+    );
+    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+  });
+
+  it("no mueve el foco, no bloquea el scroll y no responde a Escape", () => {
+    const onClose = vi.fn();
+    render(
+      <Modal open inline onClose={onClose} title="Eliminar emisor">
+        Contenido
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog")).not.toContainElement(
+      document.activeElement as HTMLElement,
+    );
+    expect(document.body.style.overflow).not.toBe("hidden");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});

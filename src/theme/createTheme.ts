@@ -13,6 +13,7 @@ import {
   mix,
   type ThemeVariables,
 } from "./colors";
+import { findSimilarStatuses } from "./hue";
 import { neutralVariables, type ThemeNeutrals } from "./neutrals";
 import { shapeVariables, type ThemeShape } from "./shape";
 
@@ -36,7 +37,50 @@ export const TOKEN_REFERENCE_COLORS = {
     dark: DEFAULT_PAGE.dark.surface,
   },
   "primary-contrast": { light: LIGHT_CONTRAST_TEXT, dark: DARK_CONTRAST_TEXT },
+  info: { light: "#1d4ed8", dark: "#8bb9ff" },
+  success: { light: "#0b6b3a", dark: "#6fdca0" },
+  warning: { light: "#7a4f00", dark: "#f2c35b" },
+  danger: { light: "#b42318", dark: "#ff8a80" },
 } as const;
+
+const STATUS_NAMES = ["info", "success", "warning", "danger"] as const;
+
+declare const process: { env: { NODE_ENV?: string } };
+
+// Solo avisa fuera de producción. Si el entorno no define `process` (un navegador sin bundler),
+// el acceso falla y no se avisa.
+const isDevelopment = (): boolean => {
+  try {
+    return process.env.NODE_ENV !== "production";
+  } catch {
+    return false;
+  }
+};
+
+/** Avisa si la marca (en claro u oscuro) tiene casi el mismo tono que un color de estado. */
+const warnIfSimilarToStatus = (light: BrandScheme, dark: BrandScheme): void => {
+  if (!isDevelopment()) {
+    return;
+  }
+  for (const [scheme, brand] of [
+    ["light", light],
+    ["dark", dark],
+  ] as const) {
+    // Si el primario claro es idéntico a un estado (el azul de Farol es el `info`) es una
+    // elección deliberada: ese estado no se compara tampoco en oscuro.
+    const statusColors = Object.fromEntries(
+      STATUS_NAMES.filter(
+        (name) => TOKEN_REFERENCE_COLORS[name].light !== light.base,
+      ).map((name) => [name, TOKEN_REFERENCE_COLORS[name][scheme]]),
+    );
+    const similar = findSimilarStatuses(brand.base, statusColors);
+    if (similar.length > 0) {
+      console.warn(
+        `[farol-ui] El color primary (${scheme}) ${brand.base} tiene casi el mismo tono que ${similar.join(", ")}: un botón se puede confundir con un estado. Probá con un tono que difiera en más de 15°.`,
+      );
+    }
+  }
+};
 
 /** Un color de marca: un solo hex (se deriva el oscuro) o un par explícito. */
 export type BrandColor = string | { light: string; dark: string };
@@ -126,6 +170,8 @@ export const createTheme = ({
     "El borde de la marca (claro)",
     AA_UI_COMPONENT,
   );
+
+  warnIfSimilarToStatus(light, dark);
 
   const variables: ThemeVariables = {
     ...(neutrals ? neutralVariables(neutrals) : {}),

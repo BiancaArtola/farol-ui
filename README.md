@@ -155,6 +155,15 @@ Colors, spacing, radii and font sizes are CSS variables prefixed with `--farol-`
 
 Force a theme on the whole page or on one container with `data-theme="light"` or `data-theme="dark"`.
 
+## Browser support
+
+The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.15
+
+- `FileUpload` hides the browser's native file-name text by default (the files are already listed below). Pass `hideFileName={false}` to keep it.
+- `createTheme` warns in development when the primary has almost the same hue as a status color.
+
 ## Development
 
 ```bash

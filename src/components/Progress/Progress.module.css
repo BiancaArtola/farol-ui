@@ -32,6 +32,12 @@
   background-color: var(--farol-color-primary);
 }
 
+/* Gris para barras que no piden atención (p. ej. una columna de "uso" en una tabla): así el color
+   queda para las que sí. */
+.neutral {
+  background-color: var(--farol-color-border-strong);
+}
+
 .success {
   background-color: var(--farol-color-success);
 }

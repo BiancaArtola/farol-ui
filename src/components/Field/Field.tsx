@@ -28,6 +28,7 @@ export const Field = ({
   hint,
   error,
   hideLabel = false,
+  optionalText,
   id: idProp,
   children,
 }: FieldProps) => {
@@ -44,6 +45,10 @@ export const Field = ({
         className={cx(styles.label, hideLabel && styles.visuallyHidden)}
       >
         {label}
+        {optionalText && " "}
+        {optionalText && (
+          <span className={styles.optional}>{optionalText}</span>
+        )}
       </label>
       {children({
         id,

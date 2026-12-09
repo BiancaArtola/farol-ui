@@ -6,6 +6,13 @@
   background-color: var(--farol-color-overlay);
 }
 
+/* Vista estática (`inline`): el fondo llena su contenedor y no la ventana. */
+.inline {
+  position: relative;
+  inset: auto;
+  min-height: 100%;
+}
+
 .center {
   align-items: center;
   justify-content: center;
@@ -40,6 +47,15 @@
   width: min(28rem, 100%);
   height: 100%;
   border-width: 0 0 0 1px;
+}
+
+/* Van después de las ubicaciones para pisar su ancho. */
+.size-lg {
+  width: min(40rem, 100%);
+}
+
+.size-xl {
+  width: min(61rem, 100%);
 }
 
 .header {

@@ -33,6 +33,14 @@ describe("EmptyState", () => {
     ).toBeInTheDocument();
   });
 
+  // Caso real (Cota): error.tsx y not-found.tsx solo tienen el estado vacío, que debe ser el h1.
+  it("admite el nivel 1 cuando es lo único de la página", () => {
+    render(<EmptyState title="Página no encontrada" headingLevel={1} />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Página no encontrada" }),
+    ).toBeInTheDocument();
+  });
+
   it("sin headingLevel no agrega ningún encabezado", () => {
     render(<EmptyState title="Vacío" />);
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();

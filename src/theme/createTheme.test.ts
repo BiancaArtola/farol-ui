@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { contrastRatio } from "../tokens/contrast";
 import { createTheme, themeToCss, type ThemeVariables } from "./createTheme";
 import { farolTheme, tealTheme, violetTheme } from "./presets";
@@ -104,5 +104,24 @@ describe("themeToCss", () => {
   it("genera una regla con una declaración por variable", () => {
     const css = themeToCss({ "--farol-radius-md": "2px" }, ".marca");
     expect(css).toBe(".marca {\n  --farol-radius-md: 2px;\n}\n");
+  });
+});
+
+// Caso real (Cota): la marca verde #15803d pasa AA pero es casi el tono del success, y un botón
+// primario se confunde con un estado.
+describe("createTheme: aviso de marca parecida a un estado", () => {
+  it("avisa en desarrollo si el primario se parece al success", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    createTheme({ primary: "#15803d" });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("success"));
+    warn.mockRestore();
+  });
+
+  it("no avisa con una marca de otro tono ni con el azul por defecto", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    createTheme({ primary: "#7c3aed" });
+    createTheme({ primary: { light: "#1d4ed8", dark: "#5b9dff" } });
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

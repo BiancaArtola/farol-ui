@@ -25,6 +25,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   /** Muestra un indicador y bloquea el botón mientras se espera una respuesta. */
   isLoading?: boolean;
+  /** Cuadrado, para un botón que solo muestra un ícono. Necesita `aria-label`. */
+  iconOnly?: boolean;
 }
 
 interface ButtonStyleOptions {
@@ -71,6 +73,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "md",
       isLoading = false,
+      iconOnly = false,
       disabled,
       type = "button",
       className,
@@ -90,7 +93,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         data-farol="button"
         disabled={disabled || isLoading}
         aria-busy={isLoading || undefined}
-        className={buttonClassName({ variant, size, className })}
+        className={buttonClassName({
+          variant,
+          size,
+          className: cx(iconOnly && styles.iconOnly, className),
+        })}
       >
         {isLoading && <span className={styles.spinner} aria-hidden="true" />}
         {children}

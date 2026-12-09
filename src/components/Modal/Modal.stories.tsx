@@ -53,3 +53,13 @@ export const SidePanel: Story = {
     </OpenableModal>
   ),
 };
+
+// `inline` dibuja el diálogo abierto en su lugar, sin portal: para maquetas y SSR.
+export const Inline: Story = {
+  args: { open: true, inline: true },
+  render: (args) => (
+    <div className="story-positioned">
+      <Modal {...args} footer={<Button>Eliminar</Button>} />
+    </div>
+  ),
+};

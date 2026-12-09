@@ -394,3 +394,81 @@ describe("Table (filas)", () => {
     });
   });
 });
+
+// Caso real (facturador-rcel): el "↕" en todas las cabeceras se leía como ruido.
+describe("Table: flecha de orden", () => {
+  it("sin orden la flecha está oculta; ordenada se muestra", () => {
+    const columns = [
+      { key: "a", header: "A", sortable: true },
+      { key: "b", header: "B", sortable: true },
+    ];
+    const { container } = render(
+      <Table
+        caption="Prueba"
+        columns={columns}
+        rows={[]}
+        getRowKey={() => "x"}
+        sort={{ key: "a", direction: "asc" }}
+        onSortChange={() => {}}
+      />,
+    );
+    const flechas = [...container.querySelectorAll("th button span")];
+    expect(flechas[0].className).not.toMatch(/arrowIdle/);
+    expect(flechas[1].className).toMatch(/arrowIdle/);
+  });
+});
+
+// Caso real (Cota): una columna simple { key: "tipo", header: "Tipo" } salía vacía y la fila de
+// totales se simulaba con `rowClassName`.
+describe("Table: celda por defecto y pie", () => {
+  const columns = [
+    { key: "tipo", header: "Tipo" },
+    { key: "importe", header: "Importe", numeric: true },
+  ];
+  const rows = [
+    { id: "1", tipo: "Factura C", importe: 1200 },
+    { id: "2", tipo: "Nota de crédito", importe: 300 },
+  ];
+
+  it("sin render muestra el valor de la fila", () => {
+    render(
+      <Table
+        caption="Prueba"
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.id}
+      />,
+    );
+    expect(screen.getByText("Nota de crédito")).toBeInTheDocument();
+    expect(screen.getByText("1200")).toBeInTheDocument();
+  });
+
+  it("dibuja el pie en un tfoot con una celda por columna", () => {
+    const { container } = render(
+      <Table
+        caption="Prueba"
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.id}
+        footer={{ tipo: "Total", importe: "1500" }}
+      />,
+    );
+    const celdas = container.querySelectorAll("tfoot td");
+    expect(celdas).toHaveLength(2);
+    expect(celdas[0]).toHaveTextContent("Total");
+    expect(celdas[1].className).toMatch(/numeric/);
+  });
+
+  it("no dibuja el pie si no hay filas", () => {
+    const { container } = render(
+      <Table
+        caption="Prueba"
+        columns={columns}
+        rows={[]}
+        getRowKey={() => "x"}
+        footer={{ tipo: "Total" }}
+      />,
+    );
+    expect(container.querySelector("tfoot")).toBeNull();
+  });
+});

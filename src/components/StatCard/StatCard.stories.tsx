@@ -12,6 +12,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+// Fila de KPIs: el número es lo más prominente y la etiqueta queda chica.
+export const KpiRow: Story = {
+  render: () => (
+    <div className="story-grid">
+      <StatCard label="Comprobantes" value={48} icon="📄" />
+      <StatCard label="A revisar" value={1} icon="!" tone="warning" />
+      <StatCard label="Con error" value={2} icon="×" tone="neutral" />
+    </div>
+  ),
+};
+
 export const WithHint: Story = { args: { hint: "Este mes" } };
 
 export const Clickable: Story = { args: { onClick: () => undefined } };

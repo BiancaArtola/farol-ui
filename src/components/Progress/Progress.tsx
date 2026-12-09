@@ -5,6 +5,7 @@ import styles from "./Progress.module.css";
 
 export const PROGRESS_TONES = [
   "primary",
+  "neutral",
   "success",
   "warning",
   "danger",

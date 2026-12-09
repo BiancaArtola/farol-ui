@@ -12,6 +12,17 @@
     sans-serif;
 }
 
+/* Caja con posición y alto propios: contiene a un Modal `inline`. */
+.story-positioned {
+  position: relative;
+  height: 16rem;
+}
+
+/* Zona de una historia con su propio tema (data-theme): no ocupa toda la pantalla. */
+.story-frame.story-zone {
+  min-height: 0;
+}
+
 .story-row {
   display: flex;
   flex-wrap: wrap;

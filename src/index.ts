@@ -10,8 +10,15 @@ export { getInitials } from "./components/Avatar/initials";
 
 export { EmptyState } from "./components/EmptyState/EmptyState";
 export { PageHeader } from "./components/PageHeader/PageHeader";
-export type { PageHeaderProps } from "./components/PageHeader/PageHeader";
-export type { EmptyStateProps } from "./components/EmptyState/EmptyState";
+export { PAGE_HEADER_SIZES } from "./components/PageHeader/PageHeader";
+export type {
+  PageHeaderProps,
+  PageHeaderSize,
+} from "./components/PageHeader/PageHeader";
+export type {
+  EmptyStateHeadingLevel,
+  EmptyStateProps,
+} from "./components/EmptyState/EmptyState";
 
 export { CommandPalette } from "./components/CommandPalette/CommandPalette";
 export type {
@@ -45,6 +52,9 @@ export { Slider } from "./components/Slider/Slider";
 export type { SliderProps } from "./components/Slider/Slider";
 
 export { DropdownMenu } from "./components/DropdownMenu/DropdownMenu";
+
+export { UserMenu } from "./components/UserMenu/UserMenu";
+export type { UserMenuProps } from "./components/UserMenu/UserMenu";
 export type {
   DropdownMenuItem,
   DropdownMenuProps,
@@ -165,8 +175,15 @@ export type { CheckboxProps } from "./components/Checkbox/Checkbox";
 export { Input } from "./components/Input/Input";
 export type { InputProps } from "./components/Input/Input";
 
-export { MODAL_PLACEMENTS, Modal } from "./components/Modal/Modal";
-export type { ModalPlacement, ModalProps } from "./components/Modal/Modal";
+export { MODAL_PLACEMENTS, MODAL_SIZES, Modal } from "./components/Modal/Modal";
+export type {
+  ModalPlacement,
+  ModalProps,
+  ModalSize,
+} from "./components/Modal/Modal";
+
+export { CloseButton } from "./components/CloseButton/CloseButton";
+export type { CloseButtonProps } from "./components/CloseButton/CloseButton";
 
 export { Select } from "./components/Select/Select";
 export type { SelectProps } from "./components/Select/Select";

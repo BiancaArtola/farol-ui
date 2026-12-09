@@ -58,3 +58,13 @@ describe("Progress con hideLabel", () => {
     expect(screen.queryByText("Avance")).not.toBeInTheDocument();
   });
 });
+
+// Caso real (Cota): en una tabla con muchas barras "todo bien", el color de cada una le compite
+// a las que piden atención; el tono neutro las deja en gris.
+describe("Progress neutral", () => {
+  it("el relleno usa la clase del tono neutro", () => {
+    render(<Progress label="Uso" value={30} tone="neutral" />);
+    const fill = screen.getByRole("progressbar").firstElementChild;
+    expect(fill?.className).toMatch(/neutral/);
+  });
+});
