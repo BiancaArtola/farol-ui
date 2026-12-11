@@ -227,6 +227,21 @@ export type {
   SkeletonShape,
 } from "./components/Skeleton/Skeleton";
 
+export {
+  STACK_ALIGNS,
+  STACK_DIRECTIONS,
+  STACK_GAPS,
+  STACK_JUSTIFIES,
+  Stack,
+} from "./components/Stack/Stack";
+export type {
+  StackAlign,
+  StackDirection,
+  StackGap,
+  StackJustify,
+  StackProps,
+} from "./components/Stack/Stack";
+
 export { SPINNER_SIZES, Spinner } from "./components/Spinner/Spinner";
 export type { SpinnerProps, SpinnerSize } from "./components/Spinner/Spinner";
 

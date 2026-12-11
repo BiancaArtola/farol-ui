@@ -80,6 +80,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ButtonLink`                   | Enlace (`<a>`) con el aspecto de un `Button`. Para el `Link` de Next, `className={buttonClassName()}`.                                  |
 | `DialogProvider` / `useDialog` | Reemplazan `confirm()` y `prompt()`: `await confirm({ message })` resuelve un booleano y `await prompt({ message })` el texto o `null`. |
 | `ToastProvider` / `useToast`   | Avisos temporales: `showToast({ message, tone })`. Los errores usan `role="alert"`, el resto `status`; se cierran solos.                |
+| `Stack`                        | `<div>` con flex que ordena a sus hijos en columna o fila con `gap` de los tokens, `align`, `justify` e `isWrapped`.                    |
 | `Spinner`                      | Indicador de carga para una zona (se anuncia como `status`). Los botones ya traen `isLoading`.                                          |
 | `Skeleton`                     | Marcador gris mientras llega el contenido. Es decorativo: marcar el contenedor con `aria-busy`.                                         |
 | `Progress`                     | Barra de progreso con tonos; indeterminada si no hay `value`; `hideLabel` cuando el texto de al lado ya lo dice.                        |

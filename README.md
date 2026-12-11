@@ -81,6 +81,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ButtonLink`                   | A link (`<a>`) that looks like a `Button`. For Next's `Link`, use `className={buttonClassName()}`.                                               |
 | `DialogProvider` / `useDialog` | Replace `confirm()` and `prompt()`: `await confirm({ message })` resolves a boolean, `await prompt({ message })` the text or `null`.             |
 | `ToastProvider` / `useToast`   | Temporary messages: `showToast({ message, tone })`. Errors use `role="alert"`, the rest `status`; they close on their own.                       |
+| `Stack`                        | Flex `<div>` that lays out its children in a column or row with a token-based `gap`, `align`, `justify` and `isWrapped`.                         |
 | `Spinner`                      | Loading indicator for a zone (announced as `status`). Buttons already have `isLoading`.                                                          |
 | `Skeleton`                     | Gray placeholder while content arrives. Decorative: mark the container with `aria-busy`.                                                         |
 | `Progress`                     | Progress bar with tones; indeterminate when there is no `value`; `hideLabel` when the text next to it already says it.                           |
