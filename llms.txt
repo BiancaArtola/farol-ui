@@ -55,7 +55,7 @@ Rules that apply to every component:
 ## Feedback
 
 - `ToastProvider` (wrap the app once; `maxToasts`) and `useToast()` which returns `{ showToast, dismissToast }`; `showToast({ message, tone?, duration? })` returns the toast id.
-- `Spinner` (`size`, `label`), `Skeleton` (`shape`: text | rect | circle, `width`, `height`; decorative, mark the container with `aria-busy`), `Progress` (`label` required, `value`, `max`, `tone`, `showValue`, `hideLabel` to keep the label only as the accessible name; without `value` it is indeterminate). `PageHeader` (`title` rendered as the page `h1`, `eyebrow`, `description`, `actions`; a `<div>`, not a `<header>`).
+- `Stack` (`direction`: column | row, `gap`: 1-6 as `--farol-space-N`, `align`: start | center | end | stretch, `justify`: start | center | end | between, `isWrapped`; a plain flex `<div>`), `Spinner` (`size`, `label`),`Skeleton` (`shape`: text | rect | circle, `width`, `height`; decorative, mark the container with `aria-busy`), `Progress` (`label` required, `value`, `max`, `tone`, `showValue`, `hideLabel` to keep the label only as the accessible name; without `value` it is indeterminate). `PageHeader` (`title` rendered as the page `h1`, `eyebrow`, `description`, `actions`; a `<div>`, not a `<header>`).
 
 ## Navigation
 
