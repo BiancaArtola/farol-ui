@@ -93,6 +93,14 @@ describe("Input con máscara", () => {
     expect(screen.getByRole("textbox", { name: "CUIT" })).toHaveValue("20-1");
   });
 
+  it("sin separadores respeta el type numérico y sus límites", () => {
+    render(<Input label="Edad" type="number" mask="###" min={10} />);
+    expect(screen.getByRole("spinbutton", { name: "Edad" })).toHaveAttribute(
+      "type",
+      "number",
+    );
+  });
+
   it("formatea el valor inicial", () => {
     render(<Input label="CUIT" mask={CUIT} defaultValue="20123456786" />);
     expect(screen.getByLabelText("CUIT")).toHaveValue("20-12345678-6");

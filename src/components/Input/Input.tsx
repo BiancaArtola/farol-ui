@@ -51,6 +51,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       onKeyDown,
       ...rest
     } = controlProps;
+    const hasSeparators = mask !== undefined && /[^#]/.test(mask);
     const format = (raw: InputProps["value"]) =>
       mask && raw !== undefined ? applyMask(String(raw), mask) : raw;
 
@@ -71,8 +72,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             inputMode={mask ? "numeric" : undefined}
             {...rest}
             {...accessibilityProps}
-            // Un input numérico se vacía al recibir los separadores de la máscara.
-            type={mask && rest.type === "number" ? "text" : rest.type}
+            // Un input numérico se vacía al recibir separadores; sin ellos conserva su tipo y
+            // con él `min`, `max` y `step`.
+            type={hasSeparators && rest.type === "number" ? "text" : rest.type}
             value={format(value)}
             defaultValue={format(defaultValue)}
             onChange={mask || onChange ? handleChange : undefined}
