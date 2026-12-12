@@ -1,0 +1,27 @@
+/*
+ * La flecha nativa queda pegada al borde y no se puede separar: se reemplaza por dos
+ * degradados que forman un ángulo y siguen el color del texto en modo claro y oscuro.
+ * Las listas (`multiple` o `size`) no llevan flecha.
+ */
+.select:not([multiple], [size]) {
+  --arrow-size: 0.3rem;
+  --arrow-space: var(--farol-space-4);
+
+  padding-right: calc(var(--arrow-space) * 2 + var(--arrow-size) * 2);
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position:
+    right calc(var(--arrow-space) + var(--arrow-size)) center,
+    right var(--arrow-space) center;
+  background-size: var(--arrow-size) var(--arrow-size);
+  background-repeat: no-repeat;
+}
+
+/* En modo de colores forzados el fondo no se pinta: vuelve la flecha del sistema. */
+@media (forced-colors: active) {
+  .select:not([multiple], [size]) {
+    appearance: auto;
+  }
+}

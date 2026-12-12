@@ -45,8 +45,8 @@ export const DropdownMenu = ({
   placement = "bottom-start",
   className,
 }: DropdownMenuProps) => {
-  const { panelId, containerRef, isOpen, close, renderTrigger } =
-    usePopover("menu");
+  const { panelId, containerRef, panelRef, isOpen, close, renderTrigger } =
+    usePopover("menu", placement);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Al abrir, el foco pasa al primer ítem habilitado para poder usar las flechas enseguida.
@@ -88,12 +88,8 @@ export const DropdownMenu = ({
           role="menu"
           tabIndex={-1}
           aria-label={label}
-          className={cx(
-            popover.panel,
-            popover[placement],
-            styles.menu,
-            className,
-          )}
+          ref={panelRef}
+          className={cx(popover.panel, styles.menu, className)}
           onKeyDown={handleKeyDown}
         >
           {items.map((item, index) => (

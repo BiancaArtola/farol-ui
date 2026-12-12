@@ -59,7 +59,7 @@ import { getThemeInitScript } from "farol-ui";
 | Component                      | What it is for                                                                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Button`                       | Actions. Variants `primary`, `secondary`, `ghost`, `danger`, `link`; sizes; `isLoading`.                                                         |
-| `Input`                        | Text field with required label, hint and error wired with `aria-describedby`.                                                                    |
+| `Input`                        | Text field with required label, hint and error wired with `aria-describedby`. `mask` for numeric data with separators.                           |
 | `Select`                       | Native select with the same label, hint and error.                                                                                               |
 | `Checkbox`                     | Native checkbox with label and hint.                                                                                                             |
 | `Card`                         | Container with optional title (choose the heading level), description, tinted icon and footer.                                                   |

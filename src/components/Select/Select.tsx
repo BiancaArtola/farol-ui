@@ -2,6 +2,7 @@ import { forwardRef, type SelectHTMLAttributes } from "react";
 import { cx } from "../../utils/classNames";
 import { Field, fieldControlClassName } from "../Field/Field";
 import { splitFieldProps, type FieldOwnProps } from "../Field/fieldProps";
+import styles from "./Select.module.css";
 
 export interface SelectProps
   extends SelectHTMLAttributes<HTMLSelectElement>, FieldOwnProps {}
@@ -19,7 +20,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             {...rest}
             {...accessibilityProps}
             ref={ref}
-            className={cx(fieldControlClassName, className)}
+            className={cx(fieldControlClassName, styles.select, className)}
           >
             {children}
           </select>
