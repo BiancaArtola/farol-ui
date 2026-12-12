@@ -1,4 +1,9 @@
-import { forwardRef, type ChangeEvent, type InputHTMLAttributes } from "react";
+import {
+  forwardRef,
+  type ChangeEvent,
+  type InputHTMLAttributes,
+  type KeyboardEvent,
+} from "react";
 import { cx } from "../../utils/classNames";
 import { applyMask, caretAfterDigits, countDigits } from "../../utils/mask";
 import { Field, fieldControlClassName } from "../Field/Field";
@@ -23,17 +28,40 @@ function formatInPlace(input: HTMLInputElement, mask: string) {
   input.setSelectionRange(position, position);
 }
 
+/** Supr sobre un separador: salta hasta el dígito siguiente, si no la máscara lo repone. */
+function skipSeparators(input: HTMLInputElement) {
+  const { selectionStart, selectionEnd, value } = input;
+  if (selectionStart === null || selectionStart !== selectionEnd) return;
+  let position = selectionStart;
+  while (position < value.length && !/\d/.test(value.charAt(position))) {
+    position += 1;
+  }
+  input.setSelectionRange(position, position);
+}
+
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   function Input(props, ref) {
     const { fieldProps, controlProps } = splitFieldProps(props);
-    const { className, mask, value, defaultValue, onChange, ...rest } =
-      controlProps;
+    const {
+      className,
+      mask,
+      value,
+      defaultValue,
+      onChange,
+      onKeyDown,
+      ...rest
+    } = controlProps;
     const format = (raw: InputProps["value"]) =>
       mask && raw !== undefined ? applyMask(String(raw), mask) : raw;
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
       if (mask) formatInPlace(event.target, mask);
       onChange?.(event);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+      onKeyDown?.(event);
+      if (mask && event.key === "Delete") skipSeparators(event.currentTarget);
     };
 
     return (
@@ -46,6 +74,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             value={format(value)}
             defaultValue={format(defaultValue)}
             onChange={mask || onChange ? handleChange : undefined}
+            onKeyDown={mask || onKeyDown ? handleKeyDown : undefined}
             ref={ref}
             className={cx(fieldControlClassName, className)}
           />

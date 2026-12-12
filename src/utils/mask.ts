@@ -9,8 +9,14 @@ export const countDigits = (value: string): number =>
  * Acomoda los dígitos de `value` en `mask` y descarta lo que no sea dígito o no entre.
  * Un separador se escribe recién cuando llega el dígito que le sigue, así borrar desde el
  * final nunca queda trabado en un guion.
+ *
+ * La máscara no puede tener dígitos fijos: al volver a formatear se confundirían con los
+ * escritos por la persona.
  */
 export function applyMask(value: string, mask: string): string {
+  if (/\d/.test(mask)) {
+    throw new Error(`La máscara "${mask}" no puede tener dígitos fijos.`);
+  }
   const digits = value.replace(NOT_DIGITS, "");
   let result = "";
   let separators = "";

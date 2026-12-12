@@ -8,12 +8,41 @@ import type { PopoverPlacement } from "./usePopover";
 const toPixels = (value: number | undefined) =>
   value === undefined ? "auto" : `${value}px`;
 
+/** ¿Algún contenedor con scroll, o la ventana, tapa por completo al disparador? */
+function isAnchorHidden(anchor: HTMLElement): boolean {
+  const bounds = anchor.getBoundingClientRect();
+  if (!isAnchorVisible(bounds, { height: window.innerHeight })) {
+    return true;
+  }
+  for (let node = anchor.parentElement; node; node = node.parentElement) {
+    const { overflow, overflowX, overflowY } = getComputedStyle(node);
+    if (![overflow, overflowX, overflowY].some(clips)) {
+      continue;
+    }
+    const box = node.getBoundingClientRect();
+    if (
+      bounds.bottom < box.top ||
+      bounds.top > box.bottom ||
+      bounds.right < box.left ||
+      bounds.left > box.right
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const clips = (overflow: string) =>
+  ["auto", "scroll", "hidden", "clip"].includes(overflow);
+
 /** Mide el panel y lo ubica junto al disparador, en coordenadas de la ventana. */
 function placePanel(
   anchor: HTMLElement,
   panel: HTMLElement,
   placement: PopoverPlacement,
 ) {
+  // Sin el límite de alto el panel pierde su desplazamiento interno: se guarda y se repone.
+  const { scrollTop } = panel;
   // Se mide desde la esquina y sin recorte: si no, el ancho y el alto salen achicados.
   Object.assign(panel.style, {
     top: "0px",
@@ -33,6 +62,7 @@ function placePanel(
     left: toPixels(position.left),
     maxHeight: toPixels(position.maxHeight),
   });
+  panel.scrollTop = scrollTop;
 }
 
 /**
@@ -44,7 +74,6 @@ export const useFloatingPanel = (
   anchorRef: RefObject<HTMLElement | null>,
   panelRef: RefObject<HTMLElement | null>,
   placement: PopoverPlacement,
-  onAnchorHidden: () => void,
 ) => {
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
@@ -54,23 +83,30 @@ export const useFloatingPanel = (
     }
     placePanel(anchor, panel, placement);
 
-    const handleMove = (event: Event) => {
+    const handleMove = (event?: Event) => {
       // El scroll del propio panel no lo mueve.
-      if (event.target instanceof Node && panel.contains(event.target)) {
+      if (event?.target instanceof Node && panel.contains(event.target)) {
         return;
       }
-      const bounds = anchor.getBoundingClientRect();
-      if (isAnchorVisible(bounds, { height: window.innerHeight })) {
+      // Se oculta en vez de cerrarse: así no se pierde lo que se estaba escribiendo adentro.
+      const isHidden = isAnchorHidden(anchor);
+      panel.style.visibility = isHidden ? "hidden" : "";
+      if (!isHidden) {
         placePanel(anchor, panel, placement);
-      } else {
-        onAnchorHidden();
       }
     };
     window.addEventListener("scroll", handleMove, true);
     window.addEventListener("resize", handleMove);
+    // El contenido puede cambiar de tamaño con el panel abierto.
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(() => handleMove());
+    observer?.observe(panel);
     return () => {
       window.removeEventListener("scroll", handleMove, true);
       window.removeEventListener("resize", handleMove);
+      observer?.disconnect();
     };
-  }, [isOpen, anchorRef, panelRef, placement, onAnchorHidden]);
+  }, [isOpen, anchorRef, panelRef, placement]);
 };

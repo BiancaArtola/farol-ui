@@ -93,6 +93,16 @@ describe("Input con máscara", () => {
     expect(screen.getByLabelText("CUIT")).toHaveValue("20-12345678-6");
   });
 
+  it("Supr sobre el separador borra el dígito siguiente", async () => {
+    render(<Input label="CUIT" mask={CUIT} defaultValue="20123" />);
+    const input = screen.getByLabelText("CUIT");
+    await userEvent.type(input, "{Delete}", {
+      initialSelectionStart: 2,
+      initialSelectionEnd: 2,
+    });
+    expect(input).toHaveValue("20-23");
+  });
+
   it("deja borrar a través del separador y corregir en el medio", async () => {
     render(<Input label="CUIT" mask={CUIT} defaultValue="201" />);
     const input = screen.getByLabelText<HTMLInputElement>("CUIT");

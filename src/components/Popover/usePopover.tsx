@@ -1,6 +1,5 @@
 import {
   cloneElement,
-  useCallback,
   useId,
   useRef,
   useState,
@@ -55,8 +54,7 @@ export const usePopover = (
 
   useDismiss(isOpen, containerRef, (reason) => close(reason === "escape"));
 
-  const hide = useCallback(() => setIsOpen(false), []);
-  useFloatingPanel(isOpen, containerRef, panelRef, placement, hide);
+  useFloatingPanel(isOpen, containerRef, panelRef, placement);
 
   const renderTrigger = (trigger: PopoverTrigger): PopoverTrigger =>
     cloneElement(trigger, {

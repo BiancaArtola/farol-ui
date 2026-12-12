@@ -17,6 +17,10 @@ describe("applyMask", () => {
     expect(applyMask("201", CUIT)).toBe("20-1");
   });
 
+  it("rechaza una máscara con dígitos fijos", () => {
+    expect(() => applyMask("12", "+54 ##")).toThrow("dígitos fijos");
+  });
+
   it("descarta letras y los dígitos que no entran", () => {
     expect(applyMask("ab", CUIT)).toBe("");
     expect(applyMask("201234567869999", CUIT)).toBe("20-12345678-6");
