@@ -139,11 +139,10 @@ describe("opener", () => {
     const nieto = pushModal(crearToken("nieto"), padre, { opener: boton });
     const medio = pushModal(padre, abuelo, { opener: adentro });
     const base = pushModal(abuelo, null, { opener: adentro });
-    expect([nieto.opener, medio.opener, base.opener]).toEqual([
-      boton,
-      boton,
-      boton,
-    ]);
+    // toBe y no toEqual: los dos son objetos vacíos y toEqual no los distingue.
+    expect(nieto.opener).toBe(boton);
+    expect(medio.opener).toBe(boton);
+    expect(base.opener).toBe(boton);
     nieto.release();
     medio.release();
     base.release();
