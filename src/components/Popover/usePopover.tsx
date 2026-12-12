@@ -1,5 +1,6 @@
 import {
   cloneElement,
+  useCallback,
   useId,
   useRef,
   useState,
@@ -7,6 +8,7 @@ import {
   type ReactElement,
 } from "react";
 import { useDismiss } from "../../utils/useDismiss";
+import { useFloatingPanel } from "./useFloatingPanel";
 
 export const POPOVER_PLACEMENTS = [
   "bottom-start",
@@ -30,9 +32,13 @@ export type PopoverTrigger = ReactElement<PopoverTriggerProps>;
  * Estado compartido por Popover y DropdownMenu: abrir/cerrar, cerrar con Escape o clic
  * fuera, devolver el foco al disparador y conectar el disparador con el panel (ARIA).
  */
-export const usePopover = (popupRole: "dialog" | "menu") => {
+export const usePopover = (
+  popupRole: "dialog" | "menu",
+  placement: PopoverPlacement,
+) => {
   const panelId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const focusTrigger = () =>
@@ -49,6 +55,9 @@ export const usePopover = (popupRole: "dialog" | "menu") => {
 
   useDismiss(isOpen, containerRef, (reason) => close(reason === "escape"));
 
+  const hide = useCallback(() => setIsOpen(false), []);
+  useFloatingPanel(isOpen, containerRef, panelRef, placement, hide);
+
   const renderTrigger = (trigger: PopoverTrigger): PopoverTrigger =>
     cloneElement(trigger, {
       "aria-haspopup": popupRole,
@@ -60,5 +69,5 @@ export const usePopover = (popupRole: "dialog" | "menu") => {
       },
     });
 
-  return { panelId, containerRef, isOpen, close, renderTrigger };
+  return { panelId, containerRef, panelRef, isOpen, close, renderTrigger };
 };

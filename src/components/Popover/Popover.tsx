@@ -32,7 +32,10 @@ export const Popover = ({
   placement = "bottom-start",
   className,
 }: PopoverProps) => {
-  const { panelId, containerRef, isOpen, renderTrigger } = usePopover("dialog");
+  const { panelId, containerRef, panelRef, isOpen, renderTrigger } = usePopover(
+    "dialog",
+    placement,
+  );
 
   return (
     <div ref={containerRef} className={popover.anchor}>
@@ -42,7 +45,8 @@ export const Popover = ({
           id={panelId}
           role="dialog"
           aria-label={label}
-          className={cx(popover.panel, popover[placement], className)}
+          ref={panelRef}
+          className={cx(popover.panel, className)}
         >
           {children}
         </div>

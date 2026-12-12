@@ -73,3 +73,25 @@ describe("isAnchorVisible", () => {
     expect(isAnchorVisible({ top: 520, bottom: 540 }, viewport)).toBe(false);
   });
 });
+
+// Caso real: el menú ⋯ de la última columna se abre hacia la izquierda, y el de una barra
+// inferior hacia arriba.
+describe("computePanelPosition con ubicación pedida", () => {
+  const input = {
+    anchor: { top: 400, bottom: 420, left: 600, right: 640 },
+    panel: { width: 200, height: 100 },
+    viewport: { width: 1000, height: 800 },
+  };
+
+  it('alinea el borde derecho con "bottom-end"', () => {
+    expect(
+      computePanelPosition({ ...input, placement: "bottom-end" }),
+    ).toMatchObject({ top: 424, left: 440 });
+  });
+
+  it('prefiere arriba con "top-start"', () => {
+    expect(
+      computePanelPosition({ ...input, placement: "top-start" }),
+    ).toMatchObject({ bottom: 404, left: 600 });
+  });
+});

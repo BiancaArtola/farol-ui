@@ -27,6 +27,10 @@ export const WithError: Story = {
   args: { label: "Clave", type: "password", error: "Mínimo 8 caracteres" },
 };
 
+export const Masked: Story = {
+  args: { label: "CUIT", mask: "##-########-#", placeholder: "20-12345678-6" },
+};
+
 export const Disabled: Story = { args: { disabled: true } };
 
 export const HiddenLabel: Story = {

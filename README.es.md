@@ -59,7 +59,7 @@ import { getThemeInitScript } from "farol-ui";
 | Componente                     | Para qué sirve                                                                                                                          |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`                       | Acciones. Variantes `primary`, `secondary`, `ghost`, `danger`, `link`; tamaños; `isLoading`.                                            |
-| `Input`                        | Campo de texto con etiqueta obligatoria, ayuda y error conectados con `aria-describedby`.                                               |
+| `Input`                        | Campo de texto con etiqueta obligatoria, ayuda y error conectados con `aria-describedby`. `mask` para datos numéricos con separadores.  |
 | `Select`                       | Selector nativo con la misma etiqueta, ayuda y error.                                                                                   |
 | `Checkbox`                     | Casilla nativa con etiqueta y ayuda.                                                                                                    |
 | `Card`                         | Contenedor con título opcional (se elige el nivel del encabezado), descripción, ícono de color y pie.                                   |

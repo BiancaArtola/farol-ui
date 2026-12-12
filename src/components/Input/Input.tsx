@@ -1,22 +1,51 @@
-import { forwardRef, type InputHTMLAttributes } from "react";
+import { forwardRef, type ChangeEvent, type InputHTMLAttributes } from "react";
 import { cx } from "../../utils/classNames";
+import { applyMask, caretAfterDigits, countDigits } from "../../utils/mask";
 import { Field, fieldControlClassName } from "../Field/Field";
 import { splitFieldProps, type FieldOwnProps } from "../Field/fieldProps";
 
 export interface InputProps
-  extends InputHTMLAttributes<HTMLInputElement>, FieldOwnProps {}
+  extends InputHTMLAttributes<HTMLInputElement>, FieldOwnProps {
+  /**
+   * Máscara de solo dígitos: cada `#` es un dígito y el resto se escribe solo
+   * (por ejemplo `"##-########-#"`). El valor del campo incluye los separadores.
+   */
+  mask?: string;
+}
+
+/** Reescribe el valor del input con la máscara sin mover el cursor de su lugar. */
+function formatInPlace(input: HTMLInputElement, mask: string) {
+  const caret = input.selectionStart;
+  const digitsBefore = countDigits(input.value.slice(0, caret ?? undefined));
+  input.value = applyMask(input.value, mask);
+  if (caret === null) return;
+  const position = caretAfterDigits(input.value, digitsBefore);
+  input.setSelectionRange(position, position);
+}
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   function Input(props, ref) {
     const { fieldProps, controlProps } = splitFieldProps(props);
-    const { className, ...rest } = controlProps;
+    const { className, mask, value, defaultValue, onChange, ...rest } =
+      controlProps;
+    const format = (raw: InputProps["value"]) =>
+      mask && raw !== undefined ? applyMask(String(raw), mask) : raw;
+
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+      if (mask) formatInPlace(event.target, mask);
+      onChange?.(event);
+    };
 
     return (
       <Field {...fieldProps}>
         {(accessibilityProps) => (
           <input
+            inputMode={mask ? "numeric" : undefined}
             {...rest}
             {...accessibilityProps}
+            value={format(value)}
+            defaultValue={format(defaultValue)}
+            onChange={mask || onChange ? handleChange : undefined}
             ref={ref}
             className={cx(fieldControlClassName, className)}
           />
