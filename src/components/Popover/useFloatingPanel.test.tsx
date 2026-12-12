@@ -36,4 +36,24 @@ describe("useFloatingPanel", () => {
     expect(panel.style.visibility).toBe("");
     expect(screen.getByLabelText("Texto")).toHaveValue("borrador");
   });
+
+  it("un contenedor que recorta solo a lo ancho no lo oculta por salirse a lo alto", async () => {
+    const user = userEvent.setup();
+    render(
+      <div data-testid="fila" style={{ overflowX: "clip" }}>
+        <Popover trigger={<button>Filtrar</button>} label="Filtro">
+          Contenido
+        </Popover>
+      </div>,
+    );
+    const row = screen.getByTestId("fila");
+    vi.spyOn(row, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 200, 300, 300),
+    );
+    await user.click(screen.getByRole("button", { name: "Filtrar" }));
+    const anchor = screen.getByRole("button").parentElement as HTMLElement;
+    vi.spyOn(anchor, "getBoundingClientRect").mockReturnValue(boxAt(550));
+    fireEvent.scroll(row);
+    expect(screen.getByRole("dialog").style.visibility).toBe("");
+  });
 });

@@ -88,6 +88,11 @@ describe("Input con máscara", () => {
     expect(input).toHaveAttribute("inputmode", "numeric");
   });
 
+  it('con type="number" usa texto, para que los separadores no vacíen el campo', () => {
+    render(<Input label="CUIT" type="number" mask={CUIT} defaultValue="201" />);
+    expect(screen.getByRole("textbox", { name: "CUIT" })).toHaveValue("20-1");
+  });
+
   it("formatea el valor inicial", () => {
     render(<Input label="CUIT" mask={CUIT} defaultValue="20123456786" />);
     expect(screen.getByLabelText("CUIT")).toHaveValue("20-12345678-6");

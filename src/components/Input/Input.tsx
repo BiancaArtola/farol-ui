@@ -71,6 +71,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             inputMode={mask ? "numeric" : undefined}
             {...rest}
             {...accessibilityProps}
+            // Un input numérico se vacía al recibir los separadores de la máscara.
+            type={mask && rest.type === "number" ? "text" : rest.type}
             value={format(value)}
             defaultValue={format(defaultValue)}
             onChange={mask || onChange ? handleChange : undefined}

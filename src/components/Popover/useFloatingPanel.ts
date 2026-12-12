@@ -16,15 +16,16 @@ function isAnchorHidden(anchor: HTMLElement): boolean {
   }
   for (let node = anchor.parentElement; node; node = node.parentElement) {
     const { overflow, overflowX, overflowY } = getComputedStyle(node);
-    if (![overflow, overflowX, overflowY].some(clips)) {
+    // Cada eje recorta por separado; `overflow` cubre el atajo cuando no viene desglosado.
+    const clipsX = clips(overflowX || overflow);
+    const clipsY = clips(overflowY || overflow);
+    if (!clipsX && !clipsY) {
       continue;
     }
     const box = node.getBoundingClientRect();
     if (
-      bounds.bottom < box.top ||
-      bounds.top > box.bottom ||
-      bounds.right < box.left ||
-      bounds.left > box.right
+      (clipsY && (bounds.bottom < box.top || bounds.top > box.bottom)) ||
+      (clipsX && (bounds.right < box.left || bounds.left > box.right))
     ) {
       return true;
     }
