@@ -1,6 +1,6 @@
 /*
- * Contenedor y panel flotante compartidos por Popover y DropdownMenu. El panel se posiciona
- * con CSS respecto del disparador (sin medir la pantalla): elegir `placement` según el lugar.
+ * Contenedor y panel flotante compartidos por Popover y DropdownMenu. El panel es fijo y lo
+ * ubica `useFloatingPanel`, para que no lo recorte un contenedor con scroll.
  */
 .anchor {
   position: relative;
@@ -9,27 +9,9 @@
 
 .panel {
   composes: floating from "./surface.module.css";
-  position: absolute;
+  position: fixed;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   min-width: 12rem;
   padding: var(--farol-space-3);
-}
-
-.bottom-start {
-  top: calc(100% + var(--farol-space-1));
-  left: 0;
-}
-
-.bottom-end {
-  top: calc(100% + var(--farol-space-1));
-  right: 0;
-}
-
-.top-start {
-  bottom: calc(100% + var(--farol-space-1));
-  left: 0;
-}
-
-.top-end {
-  right: 0;
-  bottom: calc(100% + var(--farol-space-1));
 }

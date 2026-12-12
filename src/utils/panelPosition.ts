@@ -1,4 +1,6 @@
-// Dónde va el panel de un filtro de columna: lógica pura, sin React ni DOM.
+// Dónde va un panel flotante (menús, popovers y filtros de columna): lógica pura, sin React ni DOM.
+
+import type { PopoverPlacement } from "../components/Popover/usePopover";
 
 const GAP = 4;
 const VIEWPORT_MARGIN = 8;
@@ -13,9 +15,12 @@ export interface PanelPosition {
 
 export interface PanelPositionInput {
   /** Bordes del ícono que abre el panel, relativos a la ventana. */
-  anchor: { top: number; bottom: number; left: number };
+  /** `right` solo hace falta para las ubicaciones que terminan en "-end". */
+  anchor: { top: number; bottom: number; left: number; right?: number };
   panel: { width: number; height: number };
   viewport: { width: number; height: number };
+  /** Lado preferido; si ahí no entra se usa el otro. */
+  placement?: PopoverPlacement;
 }
 
 /** ¿El ícono sigue a la vista, aunque sea en parte? Si no, no hay de dónde colgar el panel. */
@@ -25,7 +30,7 @@ export const isAnchorVisible = (
 ): boolean => anchor.bottom >= 0 && anchor.top <= viewport.height;
 
 /**
- * Debajo del ícono si entra; si no, arriba si entra; y si no entra en ningún lado, ocupa la
+ * Del lado pedido si entra (por defecto debajo del ícono); si no, del otro; y si no entra en ningún lado, ocupa la
  * ventana (tapando el ícono) y el resto se recorre con el scroll del propio panel. Desplazar la
  * página no sirve para llegar a lo cortado, porque el panel es fijo y sigue al ícono.
  */
@@ -33,20 +38,32 @@ export const computePanelPosition = ({
   anchor,
   panel,
   viewport,
+  placement = "bottom-start",
 }: PanelPositionInput): PanelPosition => {
   const maxLeft = viewport.width - panel.width - VIEWPORT_MARGIN;
-  const left = Math.max(VIEWPORT_MARGIN, Math.min(anchor.left, maxLeft));
+  const preferredLeft = placement.endsWith("-end")
+    ? (anchor.right ?? anchor.left) - panel.width
+    : anchor.left;
+  const left = Math.max(VIEWPORT_MARGIN, Math.min(preferredLeft, maxLeft));
   const spaceBelow = viewport.height - anchor.bottom - GAP - VIEWPORT_MARGIN;
-  if (panel.height <= spaceBelow) {
-    return { top: anchor.bottom + GAP, left, maxHeight: spaceBelow };
-  }
   const spaceAbove = anchor.top - GAP - VIEWPORT_MARGIN;
-  if (panel.height <= spaceAbove) {
-    return {
-      bottom: viewport.height - anchor.top + GAP,
-      left,
-      maxHeight: spaceAbove,
-    };
+  const below =
+    panel.height <= spaceBelow
+      ? { top: anchor.bottom + GAP, left, maxHeight: spaceBelow }
+      : null;
+  const above =
+    panel.height <= spaceAbove
+      ? {
+          bottom: viewport.height - anchor.top + GAP,
+          left,
+          maxHeight: spaceAbove,
+        }
+      : null;
+  const fitting = placement.startsWith("top")
+    ? (above ?? below)
+    : (below ?? above);
+  if (fitting) {
+    return fitting;
   }
   const maxHeight = viewport.height - 2 * VIEWPORT_MARGIN;
   return {

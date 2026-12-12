@@ -68,6 +68,66 @@ describe("Input", () => {
   });
 });
 
+// Caso real: el CUIT se tipea sin guiones, o se pega con ellos, y tiene que quedar XX-XXXXXXXX-X.
+describe("Input con máscara", () => {
+  const CUIT = "##-########-#";
+
+  it("acomoda los separadores al escribir y avisa con el valor formateado", async () => {
+    const handleChange = vi.fn();
+    render(
+      <Input
+        label="CUIT"
+        mask={CUIT}
+        onChange={(event) => handleChange(event.target.value)}
+      />,
+    );
+    const input = screen.getByLabelText("CUIT");
+    await userEvent.type(input, "20a123456786999");
+    expect(input).toHaveValue("20-12345678-6");
+    expect(handleChange).toHaveBeenLastCalledWith("20-12345678-6");
+    expect(input).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it('rechaza type="number", que no puede contener la máscara', () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() =>
+      render(<Input label="CUIT" type="number" mask={CUIT} />),
+    ).toThrow("type=");
+    vi.restoreAllMocks();
+  });
+
+  it("formatea el valor inicial", () => {
+    render(<Input label="CUIT" mask={CUIT} defaultValue="20123456786" />);
+    expect(screen.getByLabelText("CUIT")).toHaveValue("20-12345678-6");
+  });
+
+  it("Supr sobre el separador borra el dígito siguiente", async () => {
+    render(<Input label="CUIT" mask={CUIT} defaultValue="20123" />);
+    const input = screen.getByLabelText("CUIT");
+    await userEvent.type(input, "{Delete}", {
+      initialSelectionStart: 2,
+      initialSelectionEnd: 2,
+    });
+    expect(input).toHaveValue("20-23");
+  });
+
+  it("deja borrar a través del separador y corregir en el medio", async () => {
+    render(<Input label="CUIT" mask={CUIT} defaultValue="201" />);
+    const input = screen.getByLabelText<HTMLInputElement>("CUIT");
+    await userEvent.type(input, "{Backspace}{Backspace}");
+    expect(input).toHaveValue("2");
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "2012");
+    await userEvent.type(input, "9", {
+      initialSelectionStart: 1,
+      initialSelectionEnd: 1,
+    });
+    expect(input).toHaveValue("29-012");
+    expect(input.selectionStart).toBe(2);
+  });
+});
+
 // Caso real: la etiqueta de un campo opcional lleva "(opcional)" y un ícono de ayuda; el campo
 // tiene que seguir encontrándose por su nombre, y la ayuda puede llevar énfasis.
 describe("Input con etiqueta y ayuda con contenido", () => {

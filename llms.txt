@@ -38,7 +38,7 @@ Rules that apply to every component:
 
 ## Forms
 
-- `Input`, `Textarea`, `Select` take the native attributes plus `label` (required; text or content such as text + a help icon), `hint` (text or content), `error`, `hideLabel`, `optionalText` (e.g. "(optional)" next to the label). `Select` children are `<option>`.
+- `Input`, `Textarea`, `Select` take the native attributes plus `label` (required; text or content such as text + a help icon), `hint` (text or content), `error`, `hideLabel`, `optionalText` (e.g. "(optional)" next to the label). `Input` also takes `mask`: digits only, each `#` is one digit and any other non-digit character is inserted automatically (digits in the mask throw) (`mask="##-########-#"`); the value includes the separators, so strip them before saving. The field is text: combining `mask` with `type="number"` throws. `Select` children are `<option>`.
 - `Checkbox`, `Switch` and `Radio` (one radio on its own, e.g. one per table row): `label` required, optional `hint` and `hideLabel` (visually hidden, e.g. in a table cell). `Checkbox` also takes `indeterminate` (mixed state, e.g. "select all" with some rows checked). `RadioGroup`: `legend`, `options` (`{ value, label, disabled? }`), controlled `value` and `onChange(value)`.
 - `Slider`: native range with `label`, `min`, `max`, `step`, `showValue`; controlled with `value` or uncontrolled with `defaultValue`.
 - `Combobox`: `options` (`{ value, label, disabled? }`), `value: string | null`, `onChange(value)`, `emptyMessage`. Filtering ignores accents and case. It is not a date picker: use `<Input type="date">`.

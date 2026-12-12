@@ -19,7 +19,7 @@ import {
   computePanelPosition,
   isAnchorVisible,
   type PanelPosition,
-} from "./panelPosition";
+} from "../../utils/panelPosition";
 import styles from "./Table.module.css";
 
 export interface ColumnFilterProps {
