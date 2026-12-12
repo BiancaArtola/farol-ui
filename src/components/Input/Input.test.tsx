@@ -88,17 +88,12 @@ describe("Input con máscara", () => {
     expect(input).toHaveAttribute("inputmode", "numeric");
   });
 
-  it('con type="number" usa texto, para que los separadores no vacíen el campo', () => {
-    render(<Input label="CUIT" type="number" mask={CUIT} defaultValue="201" />);
-    expect(screen.getByRole("textbox", { name: "CUIT" })).toHaveValue("20-1");
-  });
-
-  it("sin separadores respeta el type numérico y sus límites", () => {
-    render(<Input label="Edad" type="number" mask="###" min={10} />);
-    expect(screen.getByRole("spinbutton", { name: "Edad" })).toHaveAttribute(
-      "type",
-      "number",
-    );
+  it('rechaza type="number", que no puede contener la máscara', () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() =>
+      render(<Input label="CUIT" type="number" mask={CUIT} />),
+    ).toThrow("type=");
+    vi.restoreAllMocks();
   });
 
   it("formatea el valor inicial", () => {

@@ -13,7 +13,8 @@ export interface InputProps
   extends InputHTMLAttributes<HTMLInputElement>, FieldOwnProps {
   /**
    * Máscara de solo dígitos: cada `#` es un dígito y el resto se escribe solo
-   * (por ejemplo `"##-########-#"`). El valor del campo incluye los separadores.
+   * (por ejemplo `"##-########-#"`). El valor del campo incluye los separadores y el campo
+   * es de texto: no se combina con `type="number"`.
    */
   mask?: string;
 }
@@ -51,7 +52,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       onKeyDown,
       ...rest
     } = controlProps;
-    const hasSeparators = mask !== undefined && /[^#]/.test(mask);
+    // Un input numérico no admite separadores, y sus flechas y signos chocan con la máscara.
+    if (mask && rest.type === "number") {
+      throw new Error('`mask` no se puede combinar con type="number".');
+    }
     const format = (raw: InputProps["value"]) =>
       mask && raw !== undefined ? applyMask(String(raw), mask) : raw;
 
@@ -72,9 +76,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             inputMode={mask ? "numeric" : undefined}
             {...rest}
             {...accessibilityProps}
-            // Un input numérico se vacía al recibir separadores; sin ellos conserva su tipo y
-            // con él `min`, `max` y `step`.
-            type={hasSeparators && rest.type === "number" ? "text" : rest.type}
             value={format(value)}
             defaultValue={format(defaultValue)}
             onChange={mask || onChange ? handleChange : undefined}
