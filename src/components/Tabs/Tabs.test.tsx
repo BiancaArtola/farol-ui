@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Tabs, type TabItem } from "./Tabs";
 
 const items: TabItem[] = [
@@ -169,26 +169,49 @@ describe("Tabs controladas y sin panel", () => {
 describe("Tabs: la pestaña activa queda a la vista", () => {
   const rectOf = (left: number, right: number) => ({ left, right }) as DOMRect;
 
-  it("desplaza la lista al cambiar la selección desde afuera, sin mover el foco", () => {
-    const rects = vi
-      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
-      .mockImplementation(function (this: HTMLElement) {
+  // jsdom no maqueta: la lista mide 200 px y "Historial" queda fuera, a la derecha.
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
         if (this.getAttribute("role") === "tablist") {
           return rectOf(0, 200);
         }
         return this.textContent === "Historial"
           ? rectOf(300, 400)
           : rectOf(0, 100);
-      });
-    const { rerender } = render(
-      <Tabs label="Secciones" items={items} activeTabId="resumen" />,
+      },
     );
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const tabsWith = (tabItems: TabItem[], activeTabId: string) => (
+    <Tabs label="Secciones" items={tabItems} activeTabId={activeTabId} />
+  );
+
+  it("desplaza la lista al cambiar la selección desde afuera, sin mover el foco", () => {
+    const { rerender } = render(tabsWith(items, "resumen"));
     const list = screen.getByRole("tablist");
     expect(list.scrollLeft).toBe(0);
 
-    rerender(<Tabs label="Secciones" items={items} activeTabId="historial" />);
+    rerender(tabsWith(items, "historial"));
     expect(list.scrollLeft).toBe(200);
     expect(document.body).toHaveFocus();
-    rects.mockRestore();
+  });
+
+  it("desplaza la lista cuando las pestañas llegan después que la selección", () => {
+    const { rerender } = render(tabsWith([], "historial"));
+    rerender(tabsWith(items, "historial"));
+    expect(screen.getByRole("tablist").scrollLeft).toBe(200);
+  });
+
+  it("no deshace el desplazamiento manual al volver a renderizar", () => {
+    const { rerender } = render(tabsWith(items, "historial"));
+    const list = screen.getByRole("tablist");
+    list.scrollLeft = 0;
+
+    rerender(tabsWith([...items], "historial"));
+    expect(list.scrollLeft).toBe(0);
   });
 });

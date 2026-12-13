@@ -52,6 +52,11 @@ export const Tabs = ({
   const activeId = activeTabId ?? ownActiveId;
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
 
+  // Las pestañas pueden llegar después que la selección (datos que se cargan). Se compara por
+  // ids y no por `items`, que suele ser un array nuevo en cada render y desharía el
+  // desplazamiento manual.
+  const itemIds = items.map((item) => item.id).join("|");
+
   // La pestaña activa tiene que verse aunque la elija la app (o `defaultTabId`) y la lista esté
   // desplazada. Se mueve solo la lista: `scrollIntoView` también correría la página y
   // `focus()` le sacaría el foco al control que hizo el cambio.
@@ -64,7 +69,7 @@ export const Tabs = ({
         tab.getBoundingClientRect(),
       );
     }
-  }, [activeId]);
+  }, [activeId, itemIds]);
 
   const activate = (tabId: string) => {
     setActiveId(tabId);
