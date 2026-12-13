@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -7,6 +8,7 @@ import {
 } from "react";
 import { cx } from "../../utils/classNames";
 import { getNextTabId, isTabNavigationKey } from "./tabNavigation";
+import { getTabScrollDelta } from "./tabScroll";
 import styles from "./Tabs.module.css";
 
 export interface TabItem {
@@ -49,6 +51,20 @@ export const Tabs = ({
   const [ownActiveId, setActiveId] = useState(defaultTabId ?? firstEnabledId);
   const activeId = activeTabId ?? ownActiveId;
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  // La pestaña activa tiene que verse aunque la elija la app (o `defaultTabId`) y la lista esté
+  // desplazada. Se mueve solo la lista: `scrollIntoView` también correría la página y
+  // `focus()` le sacaría el foco al control que hizo el cambio.
+  useEffect(() => {
+    const tab = tabRefs.current.get(activeId);
+    const list = tab?.parentElement;
+    if (tab && list) {
+      list.scrollLeft += getTabScrollDelta(
+        list.getBoundingClientRect(),
+        tab.getBoundingClientRect(),
+      );
+    }
+  }, [activeId]);
 
   const activate = (tabId: string) => {
     setActiveId(tabId);

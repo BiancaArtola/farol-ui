@@ -164,3 +164,31 @@ describe("Tabs controladas y sin panel", () => {
     );
   });
 });
+
+// Caso real: en una lista desplazada, la pestaña elegida desde otro control quedaba escondida.
+describe("Tabs: la pestaña activa queda a la vista", () => {
+  const rectOf = (left: number, right: number) => ({ left, right }) as DOMRect;
+
+  it("desplaza la lista al cambiar la selección desde afuera, sin mover el foco", () => {
+    const rects = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.getAttribute("role") === "tablist") {
+          return rectOf(0, 200);
+        }
+        return this.textContent === "Historial"
+          ? rectOf(300, 400)
+          : rectOf(0, 100);
+      });
+    const { rerender } = render(
+      <Tabs label="Secciones" items={items} activeTabId="resumen" />,
+    );
+    const list = screen.getByRole("tablist");
+    expect(list.scrollLeft).toBe(0);
+
+    rerender(<Tabs label="Secciones" items={items} activeTabId="historial" />);
+    expect(list.scrollLeft).toBe(200);
+    expect(document.body).toHaveFocus();
+    rects.mockRestore();
+  });
+});

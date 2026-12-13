@@ -36,12 +36,12 @@ export const StartingOnAnotherTab: Story = {
 export const Overflowing: Story = {
   args: {
     items: [
-      "Resumen",
-      "Comprobantes emitidos",
-      "Comprobantes recibidos",
-      "Recategorización",
-      "Historial",
-    ].map((label) => ({ id: label, label, content: `Contenido de ${label}.` })),
+      ["resumen", "Resumen"],
+      ["emitidos", "Comprobantes emitidos"],
+      ["recibidos", "Comprobantes recibidos"],
+      ["recategorizacion", "Recategorización"],
+      ["historial", "Historial"],
+    ].map(([id, label]) => ({ id, label, content: `Contenido de ${label}.` })),
   },
   decorators: [
     (Story) => (

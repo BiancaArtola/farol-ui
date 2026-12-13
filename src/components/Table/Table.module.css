@@ -49,13 +49,11 @@
   font-weight: var(--farol-font-weight-semibold);
 }
 
-/* La barra al inicio marca la fila también sin distinguir el color del fondo. */
+/* `surface` y no un tinte de la marca: el contraste del texto sobre `surface` ya está validado,
+   también en paletas propias (ver neutrals.ts). La barra al inicio marca la fila también sin
+   distinguir el color del fondo. */
 .table tbody .highlighted td {
-  background-color: color-mix(
-    in srgb,
-    var(--farol-color-primary) 9%,
-    transparent
-  );
+  background-color: var(--farol-color-surface);
 }
 
 .table tbody .highlighted td:first-child {
