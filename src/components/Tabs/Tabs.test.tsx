@@ -206,6 +206,21 @@ describe("Tabs: la pestaña activa queda a la vista", () => {
     expect(screen.getByRole("tablist").scrollLeft).toBe(200);
   });
 
+  // Con los ids unidos por un separador, ["a|b"] y ["a", "b"] daban la misma clave.
+  it("distingue listas de ids que se escriben parecido", () => {
+    const tab = (id: string, label: string) => ({ id, label });
+    const { rerender } = render(
+      tabsWith([tab("resumen|historial", "Todo")], "historial"),
+    );
+    rerender(
+      tabsWith(
+        [tab("resumen", "Resumen"), tab("historial", "Historial")],
+        "historial",
+      ),
+    );
+    expect(screen.getByRole("tablist").scrollLeft).toBe(200);
+  });
+
   it("no deshace el desplazamiento manual al volver a renderizar", () => {
     const { rerender } = render(tabsWith(items, "historial"));
     const list = screen.getByRole("tablist");

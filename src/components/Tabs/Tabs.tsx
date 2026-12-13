@@ -55,7 +55,7 @@ export const Tabs = ({
   // Las pestañas pueden llegar después que la selección (datos que se cargan). Se compara por
   // ids y no por `items`, que suele ser un array nuevo en cada render y desharía el
   // desplazamiento manual.
-  const itemIds = items.map((item) => item.id).join("|");
+  const itemIds = JSON.stringify(items.map((item) => item.id));
 
   // La pestaña activa tiene que verse aunque la elija la app (o `defaultTabId`) y la lista esté
   // desplazada. Se mueve solo la lista: `scrollIntoView` también correría la página y
