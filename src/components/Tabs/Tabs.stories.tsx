@@ -31,3 +31,23 @@ export const Default: Story = {};
 export const StartingOnAnotherTab: Story = {
   args: { defaultTabId: "historial" },
 };
+
+// En un contenedor angosto (celular) las pestañas se desplazan de costado.
+export const Overflowing: Story = {
+  args: {
+    items: [
+      ["resumen", "Resumen"],
+      ["emitidos", "Comprobantes emitidos"],
+      ["recibidos", "Comprobantes recibidos"],
+      ["recategorizacion", "Recategorización"],
+      ["historial", "Historial"],
+    ].map(([id, label]) => ({ id, label, content: `Contenido de ${label}.` })),
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: "20rem" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
