@@ -472,3 +472,29 @@ describe("Table: celda por defecto y pie", () => {
     expect(container.querySelector("tfoot")).toBeNull();
   });
 });
+
+// Caso real (Cota): al llegar a la escala desde un cliente había que resaltar su categoría, y se
+// hacía con `rowClassName` y CSS propio, sin nada que lo anunciara fuera del color.
+describe("Table: fila resaltada", () => {
+  const columns = [{ key: "categoria", header: "Categoría" }];
+  const rows = [{ categoria: "A" }, { categoria: "B" }];
+
+  it("marca solo la fila elegida, con clase y aria-current", () => {
+    render(
+      <Table
+        caption="Escalas"
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.categoria}
+        isRowHighlighted={(row) => row.categoria === "B"}
+        rowClassName={() => "propia"}
+      />,
+    );
+    const elegida = screen.getByRole("row", { name: "B" });
+    const otra = screen.getByRole("row", { name: "A" });
+    expect(elegida).toHaveAttribute("aria-current", "true");
+    expect(elegida).toHaveClass("highlighted", "propia");
+    expect(otra).not.toHaveAttribute("aria-current");
+    expect(otra).not.toHaveClass("highlighted");
+  });
+});

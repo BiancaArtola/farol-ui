@@ -73,45 +73,47 @@ export const Tabs = ({
 
   return (
     <div className={cx(styles.tabs, className)}>
-      {/* El teclado se maneja en el contenedor: los eventos suben desde cada pestaña. */}
-      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
-      <div
-        role="tablist"
-        aria-label={label}
-        className={styles.list}
-        onKeyDown={handleKeyDown}
-      >
-        {items.map((item) => {
-          const isActive = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              ref={(node) => {
-                if (node) {
-                  tabRefs.current.set(item.id, node);
-                } else {
-                  tabRefs.current.delete(item.id);
+      <div className={styles.frame}>
+        {/* El teclado se maneja en el contenedor: los eventos suben desde cada pestaña. */}
+        {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
+        <div
+          role="tablist"
+          aria-label={label}
+          className={styles.list}
+          onKeyDown={handleKeyDown}
+        >
+          {items.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                ref={(node) => {
+                  if (node) {
+                    tabRefs.current.set(item.id, node);
+                  } else {
+                    tabRefs.current.delete(item.id);
+                  }
+                }}
+                id={`${baseId}-tab-${item.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={
+                  item.content === undefined
+                    ? undefined
+                    : `${baseId}-panel-${item.id}`
                 }
-              }}
-              id={`${baseId}-tab-${item.id}`}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls={
-                item.content === undefined
-                  ? undefined
-                  : `${baseId}-panel-${item.id}`
-              }
-              // Solo la pestaña activa entra en la secuencia de Tab; el resto, con flechas.
-              tabIndex={isActive ? 0 : -1}
-              disabled={item.disabled}
-              className={cx(styles.tab, isActive && styles.active)}
-              onClick={() => activate(item.id)}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+                // Solo la pestaña activa entra en la secuencia de Tab; el resto, con flechas.
+                tabIndex={isActive ? 0 : -1}
+                disabled={item.disabled}
+                className={cx(styles.tab, isActive && styles.active)}
+                onClick={() => activate(item.id)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
       {activeItem && activeItem.content !== undefined && (
         <div

@@ -2,18 +2,31 @@
   font-family: var(--farol-font-family, inherit);
   display: flex;
   flex-direction: column;
+  /* Dentro de un flex o grid, sin esto las pestañas ensanchan al padre en vez de desplazarse. */
+  min-width: 0;
 }
 
-.list {
-  display: flex;
-  gap: var(--farol-space-1);
+/* El borde va en un contenedor aparte: la lista se desplaza y recortaría el solapamiento del
+   indicador de la pestaña activa sobre su propio borde. */
+.frame {
   border-bottom: var(
     --farol-tab-list-border,
     1px solid var(--farol-color-border)
   );
 }
 
+/* Si las pestañas no entran (celular), se desplazan de costado en vez de ensanchar la página. */
+.list {
+  display: flex;
+  gap: var(--farol-space-1);
+  margin-bottom: -1px;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+
 .tab {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: var(--farol-space-2) var(--farol-space-4);
   font: inherit;
   font-family: var(--farol-font-family, inherit);
@@ -23,7 +36,6 @@
   border: 0;
   border-bottom: var(--farol-tab-indicator, 2px) solid transparent;
   border-radius: var(--farol-tab-radius, 0);
-  margin-bottom: -1px;
   cursor: pointer;
 }
 

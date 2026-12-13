@@ -76,6 +76,11 @@ export const WithFooter: Story = {
   args: { footer: { client: "Total", total: "$ 163.950" } },
 };
 
+// `isRowHighlighted` marca la fila que se llegó a buscar.
+export const HighlightedRow: Story = {
+  args: { isRowHighlighted: (row) => row.id === "2" },
+};
+
 export const Empty: Story = {
   args: { rows: [], emptyMessage: "Todavía no hay comprobantes" },
 };

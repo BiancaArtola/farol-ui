@@ -49,6 +49,19 @@
   font-weight: var(--farol-font-weight-semibold);
 }
 
+/* La barra al inicio marca la fila también sin distinguir el color del fondo. */
+.table tbody .highlighted td {
+  background-color: color-mix(
+    in srgb,
+    var(--farol-color-primary) 9%,
+    transparent
+  );
+}
+
+.table tbody .highlighted td:first-child {
+  box-shadow: inset 3px 0 0 var(--farol-color-primary);
+}
+
 .table .numeric {
   text-align: right;
   font-variant-numeric: tabular-nums;

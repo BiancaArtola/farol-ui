@@ -60,12 +60,17 @@ export interface TableProps<Row> {
   className?: string;
   /** Clase extra de cada fila (estado, fila activa). */
   rowClassName?: (row: Row) => string | undefined;
+  /**
+   * Resalta las filas que devuelven `true` (por ejemplo la que se llegó a buscar): fondo suave,
+   * barra al inicio y `aria-current` para que no dependa solo del color.
+   */
+  isRowHighlighted?: (row: Row) => boolean;
   /** Clic en la fila. Los controles de las celdas (botones, selects) deben detener la propagación. */
   onRowClick?: (row: Row) => void;
   /**
    * Dibuja la fila entera (un `<tr>`), por ejemplo un componente memoizado cuando hay
-   * miles de filas con controles. Reemplaza a `columns[].render`, `rowClassName` y
-   * `onRowClick`; las celdas deben llevar las mismas clases de columna si se las quiere iguales.
+   * miles de filas con controles. Reemplaza a `columns[].render`, `rowClassName`,
+   * `isRowHighlighted` y `onRowClick`; las celdas deben llevar las mismas clases de columna si se las quiere iguales.
    */
   renderRow?: (row: Row) => ReactNode;
   /**
@@ -203,6 +208,7 @@ export const Table = <Row,>({
   emptyMessage = "No data",
   className,
   rowClassName,
+  isRowHighlighted,
   onRowClick,
   renderRow,
   footer,
@@ -244,13 +250,19 @@ export const Table = <Row,>({
             </td>
           </tr>
         ) : (
-          rows.map((row) =>
-            renderRow ? (
-              <Fragment key={getRowKey(row)}>{renderRow(row)}</Fragment>
-            ) : (
+          rows.map((row) => {
+            if (renderRow) {
+              return <Fragment key={getRowKey(row)}>{renderRow(row)}</Fragment>;
+            }
+            const isHighlighted = isRowHighlighted?.(row) ?? false;
+            return (
               <tr
                 key={getRowKey(row)}
-                className={rowClassName?.(row)}
+                className={cx(
+                  isHighlighted && styles.highlighted,
+                  rowClassName?.(row),
+                )}
+                aria-current={isHighlighted ? "true" : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
               >
                 {columns.map((column) => (
@@ -267,8 +279,8 @@ export const Table = <Row,>({
                   </td>
                 ))}
               </tr>
-            ),
-          )
+            );
+          })
         )}
       </tbody>
       {footer && rows.length > 0 && (
