@@ -44,6 +44,18 @@ export const App = () => (
 );
 ```
 
+### React Server Components (App Router de Next.js)
+
+Los componentes con estado (`Modal`, `Tabs`, `DropdownMenu`…) necesitan el cliente. El bundle principal no lleva la directiva `"use client"`, para que los helpers puros (`createTheme`, `themeToCss`, `sortRows`…) se puedan llamar desde un Server Component. Importá los componentes desde `farol-ui/client`, que es la misma API marcada como módulo de cliente:
+
+```tsx
+// app/page.tsx (Server Component)
+import { Card, Tabs } from "farol-ui/client";
+import { createTheme } from "farol-ui";
+```
+
+Las dos entradas comparten una sola copia del código, así que mezclarlas es seguro. Antes de la 0.19 el rodeo era un archivo propio que empieza con `"use client"` y hace `export * from "farol-ui"`.
+
 ### Evitar el parpadeo del tema equivocado
 
 Con renderizado en servidor, agregá este script al `<head>` para aplicar el tema guardado antes del primer pintado:
@@ -159,6 +171,10 @@ Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o 
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.19
+
+- Entrada nueva `farol-ui/client`: toda la API marcada con `"use client"`, para Server Components. `farol-ui` queda como estaba.
 
 ### Actualizar a 0.15
 
