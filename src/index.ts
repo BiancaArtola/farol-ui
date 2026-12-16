@@ -242,6 +242,19 @@ export type {
   StackProps,
 } from "./components/Stack/Stack";
 
+export {
+  TEXT_ELEMENTS,
+  TEXT_TONES,
+  TEXT_VARIANTS,
+  Text,
+} from "./components/Text/Text";
+export type {
+  TextElement,
+  TextProps,
+  TextTone,
+  TextVariant,
+} from "./components/Text/Text";
+
 export { SPINNER_SIZES, Spinner } from "./components/Spinner/Spinner";
 export type { SpinnerProps, SpinnerSize } from "./components/Spinner/Spinner";
 
