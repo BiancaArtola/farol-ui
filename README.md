@@ -107,7 +107,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Sidebar`                      | Vertical navigation grouped in sections.                                                                                                                                                       |
 | `Tooltip`                      | Short help on hover or focus; Escape hides it.                                                                                                                                                 |
 | `Popover`                      | Floating panel with free content, opened from a button. Escape or outside click closes it.                                                                                                     |
-| `DropdownMenu`                 | Action menu: arrows, Home and End to move, Enter to choose, Escape to close.                                                                                                                   |
+| `DropdownMenu`                 | Action menu: ArrowDown or ArrowUp on the button open it; arrows, Home, End and typing a letter to move, Enter to choose, Escape to close.                                                      |
 | `CommandPalette`               | Dialog with a search box to run actions by typing.                                                                                                                                             |
 | `Slider`                       | Native range input with label, hint, error and visible value.                                                                                                                                  |
 | `FileUpload`                   | File picker with a drop zone; validates type and size and explains rejections.                                                                                                                 |
@@ -172,6 +172,10 @@ Force a theme on the whole page or on one container with `data-theme="light"` or
 ## Browser support
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.20
+
+- `DropdownMenu`: ArrowDown and ArrowUp on the trigger open the menu (first and last item), and typing a letter jumps to the item that starts with it. Nothing to change; if your trigger has its own `onKeyDown`, it runs first and can `preventDefault()` to keep the menu closed.
 
 ### Upgrading to 0.19
 

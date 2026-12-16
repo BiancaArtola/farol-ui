@@ -41,3 +41,49 @@ export const getNextEnabledIndex = (
       ];
   }
 };
+
+export interface TypeaheadTarget extends ListTarget {
+  /** Texto del ítem: con lo que se compara lo que escribe la persona. */
+  text: string;
+}
+
+/** ¿Es una tecla que escribe un carácter (y no Enter, una flecha, ni una combinación con Ctrl, Alt o Meta)? */
+export const isTypeaheadKey = (event: {
+  key: string;
+  ctrlKey: boolean;
+  altKey: boolean;
+  metaKey: boolean;
+}): boolean =>
+  event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey;
+
+const normalize = (text: string) =>
+  text.trim().toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+/**
+ * Búsqueda escribiendo (patrón WAI-ARIA "Menu"): el ítem habilitado cuyo texto empieza con lo
+ * escrito, ignorando mayúsculas y tildes. Con una sola letra repetida ("g", "gg"…) recorre los que
+ * empiezan con ella, uno por vez; con varias letras distintas busca desde el ítem actual.
+ * Devuelve -1 si ninguno coincide.
+ */
+export const getTypeaheadIndex = (
+  items: TypeaheadTarget[],
+  currentIndex: number,
+  query: string,
+): number => {
+  const wanted = normalize(query);
+  if (wanted === "" || items.length === 0) {
+    return -1;
+  }
+  const isRepeatedLetter = [...wanted].every((letter) => letter === wanted[0]);
+  const needle = isRepeatedLetter ? wanted[0] : wanted;
+  // Con letras repetidas se arranca después del ítem actual; con una palabra, en el actual.
+  const start = isRepeatedLetter ? currentIndex + 1 : Math.max(currentIndex, 0);
+  for (let step = 0; step < items.length; step += 1) {
+    const index = (start + step) % items.length;
+    const item = items[index];
+    if (!item.disabled && normalize(item.text).startsWith(needle)) {
+      return index;
+    }
+  }
+  return -1;
+};
