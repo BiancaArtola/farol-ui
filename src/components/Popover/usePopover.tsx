@@ -3,6 +3,7 @@ import {
   useId,
   useRef,
   useState,
+  type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
 } from "react";
@@ -20,6 +21,7 @@ export type PopoverPlacement = (typeof POPOVER_PLACEMENTS)[number];
 /** Lo que el disparador tiene que aceptar: un botón (o algo que se comporte como uno). */
 interface PopoverTriggerProps {
   onClick?: (event: MouseEvent<HTMLElement>) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
   "aria-expanded"?: boolean;
   "aria-controls"?: string;
   "aria-haspopup"?: "dialog" | "menu";
@@ -67,5 +69,15 @@ export const usePopover = (
       },
     });
 
-  return { panelId, containerRef, panelRef, isOpen, close, renderTrigger };
+  const open = () => setIsOpen(true);
+
+  return {
+    panelId,
+    containerRef,
+    panelRef,
+    isOpen,
+    open,
+    close,
+    renderTrigger,
+  };
 };

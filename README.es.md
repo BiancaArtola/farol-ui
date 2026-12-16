@@ -106,7 +106,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Sidebar`                      | Navegación vertical agrupada en secciones.                                                                                                                                                                 |
 | `Tooltip`                      | Ayuda breve al pasar el mouse o enfocar; Escape la oculta.                                                                                                                                                 |
 | `Popover`                      | Panel flotante con contenido libre, abierto desde un botón. Escape o un clic afuera lo cierra.                                                                                                             |
-| `DropdownMenu`                 | Menú de acciones: flechas, Inicio y Fin para moverse, Enter para elegir, Escape para cerrar.                                                                                                               |
+| `DropdownMenu`                 | Menú de acciones: la flecha abajo o arriba sobre el botón lo abre; flechas, Inicio, Fin y escribir una letra para moverse, Enter para elegir, Escape para cerrar.                                          |
 | `CommandPalette`               | Diálogo con buscador para ejecutar acciones escribiendo.                                                                                                                                                   |
 | `Slider`                       | Control deslizante nativo con etiqueta, ayuda, error y valor visible.                                                                                                                                      |
 | `FileUpload`                   | Selector de archivos con zona para arrastrar; valida tipo y tamaño y explica los rechazos.                                                                                                                 |
@@ -171,6 +171,10 @@ Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o 
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.20
+
+- `DropdownMenu`: la flecha abajo y la flecha arriba sobre el botón abren el menú (en el primer y en el último ítem), y escribir una letra salta al ítem que empieza con ella. No hay nada que cambiar; si tu botón tiene su propio `onKeyDown`, corre primero y puede hacer `preventDefault()` para que el menú no se abra.
 
 ### Actualizar a 0.19
 

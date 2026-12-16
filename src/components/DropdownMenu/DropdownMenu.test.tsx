@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { KeyboardEvent } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { DropdownMenu, type DropdownMenuItem } from "./DropdownMenu";
 
@@ -129,5 +130,124 @@ describe("DropdownMenu con contenido en los ítems", () => {
     expect(
       screen.getByRole("menuitem", { name: "Ricardo Fernández" }),
     ).not.toHaveAttribute("aria-current");
+  });
+});
+
+// Caso real: quien navega con teclado llega al botón "Acciones" de una fila, abre con la flecha
+// (como en cualquier menú del sistema) y busca "Eliminar" escribiendo la "e".
+describe("DropdownMenu: teclado desde el botón y búsqueda por letra", () => {
+  const archivos: DropdownMenuItem[] = [
+    { id: "abrir", label: "Abrir", onSelect: () => undefined },
+    { id: "archivar", label: "Archivar", onSelect: () => undefined },
+    { id: "duplicar", label: "Duplicar", onSelect: () => undefined },
+    { id: "eliminar", label: "Eliminar", onSelect: () => undefined },
+  ];
+  const renderArchivos = (items = archivos) =>
+    render(
+      <DropdownMenu
+        trigger={<button>Acciones</button>}
+        items={items}
+        label="Acciones del archivo"
+      />,
+    );
+
+  it("la flecha abajo en el botón abre el menú en el primer ítem habilitado", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    screen.getByRole("button", { name: "Acciones" }).focus();
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Editar" })).toHaveFocus();
+  });
+
+  it("la flecha arriba en el botón abre el menú en el último ítem y después vuelve al primero al reabrir", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    screen.getByRole("button", { name: "Acciones" }).focus();
+    await user.keyboard("{ArrowUp}");
+    expect(screen.getByRole("menuitem", { name: "Eliminar" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    expect(screen.getByRole("menuitem", { name: "Editar" })).toHaveFocus();
+  });
+
+  it("respeta el onKeyDown del botón y no abre si ya lo atendió", async () => {
+    const user = userEvent.setup();
+    const onKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
+    render(
+      <DropdownMenu
+        trigger={<button onKeyDown={onKeyDown}>Acciones</button>}
+        items={buildItems()}
+        label="Acciones"
+      />,
+    );
+    screen.getByRole("button", { name: "Acciones" }).focus();
+    await user.keyboard("{ArrowDown}");
+    expect(onKeyDown).toHaveBeenCalled();
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("escribir una letra salta al ítem que empieza con ella", async () => {
+    const user = userEvent.setup();
+    renderArchivos();
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("d");
+    expect(screen.getByRole("menuitem", { name: "Duplicar" })).toHaveFocus();
+  });
+
+  it("repetir la letra recorre los ítems que empiezan con ella", async () => {
+    const user = userEvent.setup();
+    renderArchivos();
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("a");
+    expect(screen.getByRole("menuitem", { name: "Archivar" })).toHaveFocus();
+    await user.keyboard("a");
+    expect(screen.getByRole("menuitem", { name: "Abrir" })).toHaveFocus();
+  });
+
+  it("varias letras seguidas afinan la búsqueda", async () => {
+    const user = userEvent.setup();
+    renderArchivos();
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("ar");
+    expect(screen.getByRole("menuitem", { name: "Archivar" })).toHaveFocus();
+  });
+
+  it("pasado un rato sin escribir, la búsqueda empieza de nuevo", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      renderArchivos();
+      await user.click(screen.getByRole("button", { name: "Acciones" }));
+      await user.keyboard("d");
+      vi.advanceTimersByTime(600);
+      // Sin el reinicio sería "da" y no encontraría nada; con él es una letra nueva, la "a".
+      await user.keyboard("a");
+      expect(screen.getByRole("menuitem", { name: "Abrir" })).toHaveFocus();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("no elige con el Espacio mientras se está buscando, y sí cuando no", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    renderMenu(buildItems(onSelect));
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("e ");
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard(" ");
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it("saltea los ítems deshabilitados al buscar", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("d");
+    expect(screen.getByRole("menuitem", { name: "Editar" })).toHaveFocus();
   });
 });
