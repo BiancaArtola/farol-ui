@@ -52,6 +52,8 @@ Rules that apply to every component:
 - `DateRangePicker`: `label`, `value` (`{ from, to }` as `"YYYY-MM-DD"` or `null`), `onChange(range)`, `locale` (default `es-AR`), `weekStart` (default 1, Monday), `presets`, `labels` (button texts, Spanish by default). Inline calendar; put it inside a `Popover` for a dropdown. Helpers: `toIsoDate`, `parseIsoDate`, `isInRange`, `serializeDateRange`, `parseDateRange`.
 - `TableToolbar`: `searchPlaceholder`, `searchIcon`, `searchLabel`, `searchValue`, `onSearchChange`, `filters`, `summary`.
 - `Pagination`: `page` (1-based), `pageCount`, `onPageChange`, `siblings`. `LoadMore`: `visible`, `total`, `onLoadMore` (the "show more" variant).
+- `TablePagination`: footer of a paginated `Table`: rows-per-page select, visible range ("1–25 de 138") and `Pagination`. Controlled: `page`, `pageSize`, `total` (all rows) and `onChange({ page, pageSize })`, called once per change (a new size comes with `page: 1`). Also `pageSizeOptions` (default 10, 25, 50, 100), `pageSizeLabel`, `formatRange(first, last, total)`, `paginationLabel` and the text props of `Pagination`. Renders nothing with `total` 0. It does not slice the rows.
+- `FilterChips`: applied filters as removable chips. `items` (`{ id, label, removeLabel? }`), `onRemove(id)`, `onClearAll` (the button shows with two or more), `label`, `clearAllLabel`. Renders nothing with no items.
 - `Timeline`: `items` (`{ id, title, time?, description?, tone? }`), `label`. `Stepper`: `steps` (`{ id, label, description? }`), `currentStep` (index), `label`.
 
 ## Feedback

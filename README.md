@@ -81,6 +81,8 @@ import { getThemeInitScript } from "farol-ui";
 | `Table`                        | Accessible data table: numeric columns, sortable headers (`aria-sort`), empty state, row highlight with `isRowHighlighted` (ignored with `renderRow`). Pair it with `sortRows` and `nextSort`. |
 | `DateRangePicker`              | Calendar to pick a date range (two clicks, keyboard, shortcuts like "This month"). Also the filter of a `Table` column with `filterType="date"`.                                               |
 | `TableToolbar`                 | Search box, filters and counter to put above a `Table`.                                                                                                                                        |
+| `TablePagination`              | Footer for a paginated `Table`: rows per page, visible range ("1–25 de 138") and page numbers.                                                                                                 |
+| `FilterChips`                  | Applied filters as chips that are removed one by one, with "clear all" when there are two or more.                                                                                             |
 | `LoadMore`                     | "Showing 100 of 250" footer with a button; renders nothing once everything is visible.                                                                                                         |
 | `Alert`                        | Message with tones `info`, `success`, `warning`, `danger` (`alert` role for the serious ones).                                                                                                 |
 | `EmptyState`                   | Title (optionally a heading), icon, description and an action for lists without data.                                                                                                          |
@@ -172,6 +174,10 @@ Force a theme on the whole page or on one container with `data-theme="light"` or
 ## Browser support
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.21
+
+- New components `TablePagination` (rows per page, visible range and page numbers below a `Table`) and `FilterChips` (applied filters as removable chips). Nothing to change.
 
 ### Upgrading to 0.20
 

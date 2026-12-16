@@ -1,0 +1,30 @@
+.list {
+  font-family: var(--farol-font-family, inherit);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--farol-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--farol-space-1);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--farol-space-1) var(--farol-space-1) var(--farol-space-1)
+    var(--farol-space-3);
+  font-size: var(--farol-font-size-sm);
+  color: var(--farol-color-text);
+  background-color: var(--farol-color-surface);
+  border: 1px solid var(--farol-color-border);
+  border-radius: var(--farol-radius-badge, 999px);
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

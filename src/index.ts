@@ -311,3 +311,15 @@ export {
   getThemeInitScript,
 } from "./theme/theme";
 export type { Theme, ThemePreference } from "./theme/theme";
+
+export { TablePagination } from "./components/Pagination/TablePagination";
+export type {
+  TablePaginationProps,
+  TablePaginationState,
+} from "./components/Pagination/TablePagination";
+
+export { FilterChips } from "./components/FilterChips/FilterChips";
+export type {
+  FilterChip,
+  FilterChipsProps,
+} from "./components/FilterChips/FilterChips";
