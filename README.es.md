@@ -80,6 +80,8 @@ import { getThemeInitScript } from "farol-ui";
 | `Tabs`                         | Pestañas con flechas, Inicio y Fin, saltando las deshabilitadas. Si no entran se desplazan de costado, con la activa a la vista.                                                                           |
 | `Table`                        | Tabla de datos accesible: columnas numéricas, cabeceras ordenables (`aria-sort`), estado vacío, fila resaltada con `isRowHighlighted` (no aplica con `renderRow`). Se combina con `sortRows` y `nextSort`. |
 | `TableToolbar`                 | Buscador, filtros y contador para poner sobre una `Table`.                                                                                                                                                 |
+| `TablePagination`              | Pie de una `Table` paginada: filas por página, filas visibles ("1–25 de 138") y números de página.                                                                                                         |
+| `FilterChips`                  | Filtros aplicados como chips que se quitan de a uno, con "Limpiar todo" cuando hay dos o más.                                                                                                              |
 | `LoadMore`                     | Cierre "Mostrando 100 de 250" con botón; no dibuja nada cuando ya se ve todo.                                                                                                                              |
 | `Alert`                        | Aviso con tonos `info`, `success`, `warning`, `danger` (rol `alert` en los graves).                                                                                                                        |
 | `EmptyState`                   | Título (opcionalmente un encabezado), ícono, descripción y una acción para listas sin datos.                                                                                                               |
@@ -171,6 +173,10 @@ Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o 
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.21
+
+- Componentes nuevos `TablePagination` (filas por página, filas visibles y números de página debajo de una `Table`) y `FilterChips` (filtros aplicados como chips que se quitan). No hay nada que cambiar.
 
 ### Actualizar a 0.20
 
