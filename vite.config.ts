@@ -13,14 +13,22 @@ export default defineConfig({
     // (una zona con otro tema) deja de cambiar los colores.
     cssTarget: CSS_TARGETS,
     lib: {
-      entry: resolve(import.meta.dirname, "src/index.ts"),
+      // `farol-ui` (sin directiva) y `farol-ui/client` (con "use client"): ver src/client.ts.
+      entry: {
+        "farol-ui": resolve(import.meta.dirname, "src/index.ts"),
+        client: resolve(import.meta.dirname, "src/client.ts"),
+      },
       formats: ["es"],
-      fileName: "farol-ui",
+      fileName: (_formato, nombre) => `${nombre}.js`,
       cssFileName: "farol-ui",
     },
     rollupOptions: {
       // React lo aporta quien instala la librería; no se empaqueta.
       external: ["react", "react-dom", "react/jsx-runtime"],
+      output: {
+        // Rollup descarta las directivas de módulo al empaquetar: se agrega a mano, solo al archivo de `farol-ui/client`.
+        banner: (chunk) => (chunk.name === "client" ? '"use client";' : ""),
+      },
     },
   },
   test: {

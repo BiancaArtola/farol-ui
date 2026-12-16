@@ -1,6 +1,6 @@
 # farol-ui
 
-> React component library (React >= 18) with accessible, themeable components. Plain CSS Modules, no runtime dependencies, light and dark modes. Everything is exported from "farol-ui"; styles from "farol-ui/styles.css".
+> React component library (React >= 18) with accessible, themeable components. Plain CSS Modules, no runtime dependencies, light and dark modes. Everything is exported from "farol-ui"; styles from "farol-ui/styles.css". In Next.js App Router Server Components import the components from "farol-ui/client" (same API, marked "use client"); pure helpers like `createTheme` can be imported from "farol-ui" on the server.
 
 Setup (once per app):
 
@@ -78,6 +78,7 @@ Rules that apply to every component:
 ## Common mistakes
 
 - Forgetting `import "farol-ui/styles.css"`: components render unstyled.
+- Importing components with state (`Modal`, `Tabs`, `DropdownMenu`…) from "farol-ui" inside a Server Component: it fails because the main bundle has no `"use client"`. Use "farol-ui/client".
 - Passing a color to `createTheme` that cannot reach AA contrast on the neutrals: it throws. Pick a darker or lighter brand, or give `{ light, dark }` explicitly.
 - Using `Tooltip` for content that must be reachable (links, buttons). Use `Popover`.
 - Leaving out `label`, `caption`, `legend` or `title`: the TypeScript types require them on purpose.
