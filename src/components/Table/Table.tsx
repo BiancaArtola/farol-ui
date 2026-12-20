@@ -85,7 +85,30 @@ const ARIA_SORT: Record<SortDirection, "ascending" | "descending"> = {
   asc: "ascending",
   desc: "descending",
 };
-const ARROWS: Record<SortDirection, string> = { asc: "▲", desc: "▼" };
+
+/**
+ * Ícono de orden: dos triángulos, el de la dirección activa lleno y el otro atenuado. Es un SVG y no
+ * un carácter ("↕", "▲") porque el glifo cambia de tamaño y de trazo según la fuente del sistema.
+ */
+const SortArrow = ({ direction }: { direction: SortDirection | null }) => (
+  <svg
+    viewBox="0 0 8 12"
+    width="8"
+    height="12"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M4 0.5 7.5 5H0.5Z"
+      className={direction === "desc" ? styles.arrowDim : undefined}
+    />
+    <path
+      d="M4 11.5 0.5 7H7.5Z"
+      className={direction === "asc" ? styles.arrowDim : undefined}
+    />
+  </svg>
+);
 
 /** Nombre accesible del filtro de una columna: el `filterLabel` o "Filtrar" + la cabecera. */
 const filterLabelOf = <Row,>(column: TableColumn<Row>): string =>
@@ -166,7 +189,7 @@ const HeaderCell = <Row,>({
         aria-hidden="true"
         className={cx(styles.arrow, !direction && styles.arrowIdle)}
       >
-        {direction ? ARROWS[direction] : "↕"}
+        <SortArrow direction={direction} />
       </span>
     </button>
   ) : (

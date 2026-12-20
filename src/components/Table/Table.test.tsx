@@ -416,6 +416,26 @@ describe("Table: flecha de orden", () => {
     expect(flechas[0].className).not.toMatch(/arrowIdle/);
     expect(flechas[1].className).toMatch(/arrowIdle/);
   });
+
+  // Caso real (Cota): el "↕" y los "▲" de texto se veían distintos y chicos al pasar el mouse por la cabecera.
+  it("la flecha es un SVG y atenúa el triángulo de la dirección que no está activa", () => {
+    const { container } = render(
+      <Table
+        caption="Prueba"
+        columns={[{ key: "a", header: "A", sortable: true }]}
+        rows={[]}
+        getRowKey={() => "x"}
+        sort={{ key: "a", direction: "desc" }}
+        onSortChange={() => {}}
+      />,
+    );
+    const [arriba, abajo] = [
+      ...container.querySelectorAll("th button svg path"),
+    ];
+    expect(arriba.getAttribute("class")).toMatch(/arrowDim/);
+    expect(abajo.getAttribute("class")).toBeNull();
+    expect(container.querySelector("th button")?.textContent).toBe("A");
+  });
 });
 
 // Caso real (Cota): una columna simple { key: "tipo", header: "Tipo" } salía vacía y la fila de

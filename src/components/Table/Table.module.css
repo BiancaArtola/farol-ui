@@ -88,7 +88,13 @@
 }
 
 .arrow {
-  font-size: 0.75em;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* El triángulo de la dirección que no está activa queda atenuado. */
+.arrowDim {
+  opacity: 0.3;
 }
 
 /* Sin orden la flecha no se muestra (ocupa su lugar, para que nada se mueva): aparece al pasar
