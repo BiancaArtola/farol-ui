@@ -5,7 +5,10 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "storybook-static"] },
+  // .claude/worktrees son copias enteras del repo: sin esto se revisan (y testean) varias veces.
+  {
+    ignores: ["dist", "node_modules", "storybook-static", ".claude/worktrees"],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,
