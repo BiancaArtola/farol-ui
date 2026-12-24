@@ -6,7 +6,7 @@ Componentes React accesibles, en azul, con modo claro y oscuro. Chicos, tipados 
 
 - **Accesibles de entrada:** campos con etiqueta, navegación con teclado, manejo del foco y foco visible. Los tests verifican que cada par de colores cumpla el contraste AA de WCAG en los dos temas.
 - **Claro y oscuro desde una sola fuente:** cada color se declara una vez con `light-dark()` de CSS. Sigue al sistema, o se puede forzar.
-- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. Unos 3,7 kB de JS y 2 kB de CSS (comprimidos).
+- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 23 kB de JS (minificado) y 7,4 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
 - **Solo dependencias peer:** React 18 o superior.
 - **Listos para asistentes de IA:** el paquete incluye `llms.txt` (`node_modules/farol-ui/llms.txt`), un catálogo compacto de componentes, props y errores comunes.
 
@@ -74,12 +74,15 @@ import { getThemeInitScript } from "farol-ui";
 | `Input`                        | Campo de texto con etiqueta obligatoria, ayuda y error conectados con `aria-describedby`. `mask` para datos numéricos con separadores.                                                                     |
 | `Select`                       | Selector nativo con la misma etiqueta, ayuda y error.                                                                                                                                                      |
 | `Checkbox`                     | Casilla nativa con etiqueta y ayuda.                                                                                                                                                                       |
+| `Radio`                        | Un radio nativo suelto (por ejemplo, uno por fila de una tabla), con etiqueta obligatoria.                                                                                                                 |
 | `Card`                         | Contenedor con título opcional (se elige el nivel del encabezado), descripción, ícono de color y pie.                                                                                                      |
 | `Badge`                        | Etiqueta de estado. Tonos `neutral`, `info`, `success`, `warning`, `danger`.                                                                                                                               |
 | `Modal`                        | Diálogo o panel lateral (`placement="right"`). Escape (solo el de arriba), foco atrapado, devuelve el foco, scroll bloqueado.                                                                              |
+| `CloseButton`                  | El botón "×" de `Modal` y `Toast`, con nombre accesible obligatorio.                                                                                                                                       |
 | `Tabs`                         | Pestañas con flechas, Inicio y Fin, saltando las deshabilitadas. Si no entran se desplazan de costado, con la activa a la vista.                                                                           |
 | `Table`                        | Tabla de datos accesible: columnas numéricas, cabeceras ordenables (`aria-sort`), estado vacío, fila resaltada con `isRowHighlighted` (no aplica con `renderRow`). Se combina con `sortRows` y `nextSort`. |
 | `TableToolbar`                 | Buscador, filtros y contador para poner sobre una `Table`.                                                                                                                                                 |
+| `DateRangePicker`              | Calendario para elegir un rango de fechas (dos clics, teclado, atajos como "Este mes"). También es el filtro de una columna de `Table` con `filterType="date"`.                                            |
 | `TablePagination`              | Pie de una `Table` paginada: filas por página, filas visibles ("1–25 de 138") y números de página.                                                                                                         |
 | `FilterChips`                  | Filtros aplicados como chips que se quitan de a uno, con "Limpiar todo" cuando hay dos o más.                                                                                                              |
 | `LoadMore`                     | Cierre "Mostrando 100 de 250" con botón; no dibuja nada cuando ya se ve todo.                                                                                                                              |
@@ -105,6 +108,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Breadcrumbs`                  | Ruta de navegación; el último ítem es la página actual.                                                                                                                                                    |
 | `Pagination`                   | Páginas numeradas (1 2 3 … 12) con anterior y siguiente. `LoadMore` es la variante "mostrar más".                                                                                                          |
 | `Navbar`                       | Barra superior con marca, enlaces y acciones; en pantallas angostas los enlaces van tras un botón de menú.                                                                                                 |
+| `UserMenu`                     | Avatar, nombre y menú de la persona que inició sesión, para las acciones de `Navbar`.                                                                                                                      |
 | `Sidebar`                      | Navegación vertical agrupada en secciones.                                                                                                                                                                 |
 | `Tooltip`                      | Ayuda breve al pasar el mouse o enfocar; Escape la oculta.                                                                                                                                                 |
 | `Popover`                      | Panel flotante con contenido libre, abierto desde un botón. Escape o un clic afuera lo cierra.                                                                                                             |

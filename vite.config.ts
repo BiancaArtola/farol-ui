@@ -33,6 +33,9 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    // Un jsdom por worker en lugar de uno por archivo, con cada archivo aislado en su propio
+    // contexto: la suite tarda mucho menos.
+    pool: "vmThreads",
     exclude: [...configDefaults.exclude, ".claude/worktrees/**"],
     setupFiles: ["./src/test-setup.ts"],
     css: { modules: { classNameStrategy: "non-scoped" } },

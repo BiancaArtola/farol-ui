@@ -6,7 +6,7 @@ Accessible React components in blue, with light and dark mode. Small, typed and 
 
 - **Accessible by default:** labelled fields, keyboard navigation, focus management and visible focus. Color pairs are checked against WCAG AA contrast in both themes by the test suite.
 - **Light and dark from one source:** every color is declared once with CSS `light-dark()`. It follows the system theme, or you can force it.
-- **No runtime styling library:** CSS Modules and CSS variables. About 3.7 kB of JS and 2 kB of CSS (gzipped).
+- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 23 kB of JS (minified) and 7.4 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
 - **Peer dependencies only:** React 18 or newer.
 - **Ready for AI assistants:** the package ships `llms.txt` (`node_modules/farol-ui/llms.txt`), a compact catalog of components, props and common mistakes.
 
@@ -74,9 +74,11 @@ import { getThemeInitScript } from "farol-ui";
 | `Input`                        | Text field with required label, hint and error wired with `aria-describedby`. `mask` for numeric data with separators.                                                                         |
 | `Select`                       | Native select with the same label, hint and error.                                                                                                                                             |
 | `Checkbox`                     | Native checkbox with label and hint.                                                                                                                                                           |
+| `Radio`                        | One native radio on its own (e.g. one per table row), with required label.                                                                                                                     |
 | `Card`                         | Container with optional title (choose the heading level), description, tinted icon and footer.                                                                                                 |
 | `Badge`                        | Status label. Tones `neutral`, `info`, `success`, `warning`, `danger`.                                                                                                                         |
 | `Modal`                        | Dialog or side panel (`placement="right"`). Escape (only the topmost one), focus trap, focus return, scroll lock.                                                                              |
+| `CloseButton`                  | The "×" button of `Modal` and `Toast`, with a required accessible name.                                                                                                                        |
 | `Tabs`                         | Tabs with arrow keys, Home and End, skipping disabled tabs. They scroll sideways when they do not fit, keeping the active one in view.                                                         |
 | `Table`                        | Accessible data table: numeric columns, sortable headers (`aria-sort`), empty state, row highlight with `isRowHighlighted` (ignored with `renderRow`). Pair it with `sortRows` and `nextSort`. |
 | `DateRangePicker`              | Calendar to pick a date range (two clicks, keyboard, shortcuts like "This month"). Also the filter of a `Table` column with `filterType="date"`.                                               |
@@ -106,6 +108,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Breadcrumbs`                  | Navigation path; the last item is the current page.                                                                                                                                            |
 | `Pagination`                   | Numbered pages (1 2 3 … 12) with previous and next. `LoadMore` is the "show more" variant.                                                                                                     |
 | `Navbar`                       | Top bar with brand, links and actions; links hide behind a menu button on narrow screens.                                                                                                      |
+| `UserMenu`                     | Avatar, name and menu of the signed-in person, for the `Navbar` actions.                                                                                                                       |
 | `Sidebar`                      | Vertical navigation grouped in sections.                                                                                                                                                       |
 | `Tooltip`                      | Short help on hover or focus; Escape hides it.                                                                                                                                                 |
 | `Popover`                      | Floating panel with free content, opened from a button. Escape or outside click closes it.                                                                                                     |
