@@ -1,4 +1,4 @@
-import { createTheme } from "./createTheme";
+import { buildTheme, type ThemeOptions } from "./createTheme";
 
 // Temas listos para usar. Los tres últimos son estilos completos (paleta neutra, esquinas,
 // botones, sombras, pestañas y títulos); los otros solo cambian la marca. Las fuentes se
@@ -7,20 +7,24 @@ import { createTheme } from "./createTheme";
 // `/* @__PURE__ */` deja que el bundler de la app descarte los temas que no usa. Sin la marca,
 // cada llamada cuenta como efecto del módulo y `createTheme` y los seis temas viajan siempre.
 
+// Sin el aviso de tono de `createTheme`: estos colores son una decisión de la librería y el aviso
+// le saldría a toda app que la importe, aunque no use el tema.
+const presetTheme = (options: ThemeOptions) => buildTheme(options).variables;
+
 /** El azul por defecto de Farol. */
-export const farolTheme = /* @__PURE__ */ createTheme({
+export const farolTheme = /* @__PURE__ */ presetTheme({
   primary: { light: "#1d4ed8", dark: "#5b9dff" },
 });
 
-export const tealTheme = /* @__PURE__ */ createTheme({ primary: "#0e7490" });
+export const tealTheme = /* @__PURE__ */ presetTheme({ primary: "#0e7490" });
 
-export const violetTheme = /* @__PURE__ */ createTheme({
+export const violetTheme = /* @__PURE__ */ presetTheme({
   primary: "#7c3aed",
   radius: "round",
 });
 
 /** Editorial sobrio: títulos en serif, bordes finos, esquinas casi rectas y sin sombras. */
-export const editorialTheme = /* @__PURE__ */ createTheme({
+export const editorialTheme = /* @__PURE__ */ presetTheme({
   primary: { light: "#1f3a5f", dark: "#9db8e0" },
   fontFamily: '"Inter", system-ui, sans-serif',
   headingFontFamily: '"Fraunces", Georgia, serif',
@@ -47,7 +51,7 @@ export const editorialTheme = /* @__PURE__ */ createTheme({
 });
 
 /** Suave y cálido: esquinas grandes, botones en píldora, relieve leve y terracota. */
-export const softTheme = /* @__PURE__ */ createTheme({
+export const softTheme = /* @__PURE__ */ presetTheme({
   primary: { light: "#c2410c", dark: "#ff9a6c" },
   fontFamily: '"Nunito", system-ui, sans-serif',
   radius: "round",
@@ -75,7 +79,7 @@ export const softTheme = /* @__PURE__ */ createTheme({
 });
 
 /** Técnico y denso: títulos monoespaciados, bordes marcados, sin radios y verde azulado. */
-export const technicalTheme = /* @__PURE__ */ createTheme({
+export const technicalTheme = /* @__PURE__ */ presetTheme({
   primary: { light: "#006b5e", dark: "#3ddbc2" },
   fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
   headingFontFamily: '"JetBrains Mono", ui-monospace, Consolas, monospace',

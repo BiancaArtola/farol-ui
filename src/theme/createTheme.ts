@@ -138,12 +138,13 @@ const buildScheme = ({
   return { base, hover, contrast };
 };
 
-export const createTheme = ({
+/** `createTheme` sin el aviso de tono. No es parte de la API pública: la usan los temas de `presets.ts`. */
+export const buildTheme = ({
   primary,
   fontFamily,
   neutrals,
   ...shape
-}: ThemeOptions): ThemeVariables => {
+}: ThemeOptions) => {
   const isExplicit = typeof primary !== "string";
   const page = neutrals ?? DEFAULT_PAGE;
   const backgroundsOf = (scheme: "light" | "dark") => [
@@ -171,8 +172,6 @@ export const createTheme = ({
     AA_UI_COMPONENT,
   );
 
-  warnIfSimilarToStatus(light, dark);
-
   const variables: ThemeVariables = {
     ...(neutrals ? neutralVariables(neutrals) : {}),
     "--farol-color-primary": lightDark(light.base, dark.base),
@@ -184,6 +183,12 @@ export const createTheme = ({
   if (fontFamily) {
     variables["--farol-font-family"] = fontFamily;
   }
+  return { variables, light, dark };
+};
+
+export const createTheme = (options: ThemeOptions): ThemeVariables => {
+  const { variables, light, dark } = buildTheme(options);
+  warnIfSimilarToStatus(light, dark);
   return variables;
 };
 
