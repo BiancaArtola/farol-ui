@@ -95,6 +95,9 @@ import { getThemeInitScript } from "farol-ui";
 | `Avatar`                       | Initials with the full name as accessible name.                                                                                                                                                |
 | `StatCard`                     | Key figure with tinted icon; becomes a button when it has `onClick`, and `isActive` marks the applied filter.                                                                                  |
 | `ButtonLink`                   | A link (`<a>`) that looks like a `Button`. For Next's `Link`, use `className={buttonClassName()}`.                                                                                             |
+| `TextLink`                     | A text link in the primary color. For Next's `Link`, use `className={textLinkClassName()}`.                                                                                                    |
+| `ToggleChip`                   | A filter that turns on and off, with an optional count ("To review 5").                                                                                                                        |
+| `DateInput`                    | A date typed as dd/mm/yyyy, whatever the browser language. The value is ISO (`"2026-11-03"`).                                                                                                  |
 | `DialogProvider` / `useDialog` | Replace `confirm()` and `prompt()`: `await confirm({ message })` resolves a boolean, `await prompt({ message })` the text or `null`.                                                           |
 | `ToastProvider` / `useToast`   | Temporary messages: `showToast({ message, tone })`. Errors use `role="alert"`, the rest `status`; they close on their own.                                                                     |
 | `Stack`                        | Flex `<div>` that lays out its children in a column or row with a token-based `gap`, `align`, `justify` and `isWrapped`.                                                                       |
@@ -177,6 +180,15 @@ Force a theme on the whole page or on one container with `data-theme="light"` or
 ## Browser support
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.22
+
+- The default texts of `Modal`, `Dialog`, `Toast`, `Table` and `LoadMore` are now in Spanish, like the rest of the library. If your app is in English, pass them: `closeLabel` in `Modal`, `labels` in `DialogProvider`, `closeLabel` and `regionLabel` in `ToastProvider`, `emptyMessage` in `Table`, `buttonLabel` and `formatSummary` in `LoadMore`. Tests that look for "Close" or "Dismiss" need the new text.
+- `Table` with `onRowClick`: rows take keyboard focus and open with Enter or Space, and show a pointer and a hover background. With `renderRow`, spread `clickableRowProps(onActivate)` on your `<tr>`.
+- `Table`: in a sortable numeric column the arrow goes before the title, so the title lines up with the amounts. Its cell styles no longer reach tables nested inside a cell. `density="compact"` is new.
+- `StatCard` aligns its content to the top, not the middle. `TableToolbar` lines up its controls at the bottom when a filter shows its label, and stacks the fields on phones. If you had CSS for any of this, you can delete it.
+- `prompt()` puts the focus on the field instead of the close button.
+- New: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` in `Modal` (content and footer become a form) and `onConfirm` in `confirm()` (the dialog waits for the action and shows its error). `onClearAll` is optional in `FilterChips`.
 
 ### Upgrading to 0.21
 

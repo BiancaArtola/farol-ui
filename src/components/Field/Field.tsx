@@ -39,7 +39,11 @@ export const Field = ({
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className={styles.field}>
+    // La barra de filtros (TableToolbar) alinea distinto si hay etiquetas a la vista.
+    <div
+      className={styles.field}
+      data-farol-field={hideLabel ? "plain" : "labeled"}
+    >
       <label
         htmlFor={id}
         className={cx(styles.label, hideLabel && styles.visuallyHidden)}

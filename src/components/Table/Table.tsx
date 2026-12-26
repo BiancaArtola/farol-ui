@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { cx } from "../../utils/classNames";
 import { getDefaultCellContent } from "./cellValue";
+import { clickableRowProps } from "./clickableRow";
 import { ColumnFilter } from "./ColumnFilter";
 import type { ColumnFilters } from "./filterRows";
 import { FILTER_TYPES, type TableFilterType } from "./filterTypes";
@@ -37,6 +38,9 @@ export interface TableColumn<Row> {
 
 export type TableFilterMode = "row" | "icon";
 
+export const TABLE_DENSITIES = ["normal", "compact"] as const;
+export type TableDensity = (typeof TABLE_DENSITIES)[number];
+
 export interface TableProps<Row> {
   columns: readonly TableColumn<Row>[];
   rows: readonly Row[];
@@ -57,6 +61,11 @@ export interface TableProps<Row> {
   filterMode?: TableFilterMode;
   /** Texto cuando no hay filas. */
   emptyMessage?: string;
+  /**
+   * "compact" achica el relleno de las celdas y de los campos que lleven adentro (`Input`,
+   * `Select`), para tablas con muchas filas o editables.
+   */
+  density?: TableDensity;
   className?: string;
   /** Clase extra de cada fila (estado, fila activa). */
   rowClassName?: (row: Row) => string | undefined;
@@ -65,7 +74,10 @@ export interface TableProps<Row> {
    * barra al inicio y `aria-current` para que no dependa solo del color.
    */
   isRowHighlighted?: (row: Row) => boolean;
-  /** Clic en la fila. Los controles de las celdas (botones, selects) deben detener la propagación. */
+  /**
+   * Clic en la fila, o Enter o Espacio con el foco en ella. Los controles de las celdas (botones,
+   * selects) deben detener la propagación del clic. Con `renderRow`, usar `clickableRowProps`.
+   */
   onRowClick?: (row: Row) => void;
   /**
    * Dibuja la fila entera (un `<tr>`), por ejemplo un componente memoizado cuando hay
@@ -228,7 +240,8 @@ export const Table = <Row,>({
   filters = {},
   onFilterChange,
   filterMode = "row",
-  emptyMessage = "No data",
+  emptyMessage = "Sin datos",
+  density = "normal",
   className,
   rowClassName,
   isRowHighlighted,
@@ -237,7 +250,9 @@ export const Table = <Row,>({
   footer,
 }: TableProps<Row>) => (
   <div className={cx(styles.wrapper, className)}>
-    <table className={styles.table}>
+    <table
+      className={cx(styles.table, density === "compact" && styles.compact)}
+    >
       <caption className={styles.caption}>{caption}</caption>
       <thead>
         <tr>
@@ -286,7 +301,7 @@ export const Table = <Row,>({
                   rowClassName?.(row),
                 )}
                 aria-current={isHighlighted ? "true" : undefined}
-                onClick={onRowClick ? () => onRowClick(row) : undefined}
+                {...(onRowClick && clickableRowProps(() => onRowClick(row)))}
               >
                 {columns.map((column) => (
                   <td

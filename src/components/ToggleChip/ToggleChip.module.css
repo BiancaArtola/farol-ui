@@ -1,0 +1,55 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--farol-space-2);
+  padding: var(--farol-space-1) var(--farol-space-3);
+  font: inherit;
+  font-family: var(--farol-font-family, inherit);
+  font-size: var(--farol-font-size-sm);
+  line-height: 1.25;
+  color: var(--farol-color-text-muted);
+  background-color: var(--farol-color-bg);
+  border: 1px solid var(--farol-color-border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--farol-color-text);
+  background-color: var(--farol-color-surface);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-pressed="true"]:hover:not(:disabled) {
+  color: var(--farol-color-primary-contrast);
+  background-color: var(--farol-color-primary);
+  border-color: var(--farol-color-primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: 2px;
+}
+
+.chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.count {
+  min-width: 1.25rem;
+  padding: 0 var(--farol-space-1);
+  font-size: 0.75rem;
+  font-weight: var(--farol-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--farol-color-text);
+  background-color: var(--farol-color-surface);
+  border-radius: 999px;
+}
+
+/* Los colores del chip puesto, invertidos: es un par que ya cumple el contraste. */
+.chip[aria-pressed="true"] .count {
+  color: var(--farol-color-primary);
+  background-color: var(--farol-color-primary-contrast);
+}

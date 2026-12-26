@@ -5,6 +5,7 @@ import {
   useId,
   useRef,
   useState,
+  type FormEvent,
   type MouseEvent,
   type ReactNode,
 } from "react";
@@ -36,6 +37,11 @@ export interface ModalProps {
   children: ReactNode;
   /** Contenido del pie, por ejemplo los botones de acción. */
   footer?: ReactNode;
+  /**
+   * El contenido y el pie pasan a ser un `<form>`: Enter en un campo o un botón `type="submit"`
+   * del pie lo envían. La página no se recarga.
+   */
+  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
   /** "center" es un diálogo; "right" es un panel lateral. */
   placement?: ModalPlacement;
   /** Texto accesible del botón de cerrar (cambiarlo para traducirlo). */
@@ -61,8 +67,9 @@ export const Modal = ({
   title,
   children,
   footer,
+  onSubmit,
   placement = "center",
-  closeLabel = "Close",
+  closeLabel = "Cerrar",
   size = "md",
   initialFocus = "first",
   inline = false,
@@ -153,6 +160,21 @@ export const Modal = ({
     }
   };
 
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // Los eventos de React atraviesan el portal: sin esto también se enviaría el formulario de
+    // la página (o del Modal) desde donde se abrió este.
+    event.stopPropagation();
+    onSubmit?.(event);
+  };
+
+  const content = (
+    <>
+      <div className={styles.body}>{children}</div>
+      {footer && <footer className={styles.footer}>{footer}</footer>}
+    </>
+  );
+
   const overlay = (
     // El fondo solo cierra con el mouse; el teclado cierra con Escape (listener de documento).
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
@@ -183,8 +205,13 @@ export const Modal = ({
           <CloseButton label={closeLabel} onClick={onClose} />
         </header>
         <ParentModalContext.Provider value={stackToken}>
-          <div className={styles.body}>{children}</div>
-          {footer && <footer className={styles.footer}>{footer}</footer>}
+          {onSubmit ? (
+            <form className={styles.form} onSubmit={handleSubmit}>
+              {content}
+            </form>
+          ) : (
+            content
+          )}
         </ParentModalContext.Provider>
       </div>
     </div>

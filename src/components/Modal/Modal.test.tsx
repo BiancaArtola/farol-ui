@@ -71,7 +71,7 @@ describe("Modal", () => {
 
   it("mueve el foco al primer elemento enfocable al abrir", () => {
     renderModal();
-    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Cerrar" })).toHaveFocus();
   });
 
   it("da prioridad al elemento marcado con data-autofocus", () => {
@@ -87,7 +87,7 @@ describe("Modal", () => {
     renderModal();
     screen.getByLabelText("Motivo").focus();
     await userEvent.tab();
-    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Cerrar" })).toHaveFocus();
   });
 
   it("Shift+Tab desde el primero salta al último", async () => {
@@ -389,5 +389,47 @@ describe("Modal anidado abierto desde un botón", () => {
     await userEvent.click(screen.getByText("Cerrar todo"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
+  });
+});
+
+// Caso real: los paneles de alta y edición envolvían el contenido en un <form> propio, y el pie
+// con los botones quedaba afuera.
+describe("Modal con onSubmit", () => {
+  const renderForm = () => {
+    const handleSubmit = vi.fn();
+    const handlePageSubmit = vi.fn();
+    render(
+      <form onSubmit={handlePageSubmit}>
+        <Modal
+          open
+          title="Nuevo receptor"
+          onClose={() => undefined}
+          onSubmit={handleSubmit}
+          footer={<button type="submit">Agregar</button>}
+        >
+          <input aria-label="Nombre" />
+        </Modal>
+      </form>,
+    );
+    return { handleSubmit, handlePageSubmit };
+  };
+
+  it("envía con Enter y con el botón del pie", async () => {
+    const { handleSubmit } = renderForm();
+    await userEvent.type(screen.getByLabelText("Nombre"), "Ana{Enter}");
+    await userEvent.click(screen.getByRole("button", { name: "Agregar" }));
+    expect(handleSubmit).toHaveBeenCalledTimes(2);
+  });
+
+  it("no envía el formulario de la página que lo abrió", async () => {
+    const { handlePageSubmit } = renderForm();
+    await userEvent.click(screen.getByRole("button", { name: "Agregar" }));
+    expect(handlePageSubmit).not.toHaveBeenCalled();
+  });
+
+  it("cerrar no envía", async () => {
+    const { handleSubmit } = renderForm();
+    await userEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(handleSubmit).not.toHaveBeenCalled();
   });
 });

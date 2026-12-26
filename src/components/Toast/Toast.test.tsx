@@ -39,7 +39,7 @@ describe("Toast", () => {
   it("se cierra con su botón", async () => {
     renderWithToast({ message: "Guardado" });
     await userEvent.click(screen.getByRole("button", { name: "avisar" }));
-    await userEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    await userEvent.click(screen.getByRole("button", { name: "Cerrar aviso" }));
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
@@ -83,7 +83,7 @@ describe("Toast", () => {
     renderWithToast({ message: "Guardado", duration: 1000 });
     act(() => screen.getByRole("button", { name: "avisar" }).click());
     const toast = screen.getByRole("status");
-    const closeButton = screen.getByRole("button", { name: "Dismiss" });
+    const closeButton = screen.getByRole("button", { name: "Cerrar aviso" });
 
     fireEvent.mouseEnter(toast);
     fireEvent.focus(closeButton);

@@ -90,12 +90,15 @@ export type { StatCardProps } from "./components/StatCard/StatCard";
 export { Switch } from "./components/Switch/Switch";
 export type { SwitchProps } from "./components/Switch/Switch";
 
-export { Table } from "./components/Table/Table";
+export { TABLE_DENSITIES, Table } from "./components/Table/Table";
 export type {
   TableColumn,
+  TableDensity,
   TableFilterMode,
   TableProps,
 } from "./components/Table/Table";
+export { clickableRowProps } from "./components/Table/clickableRow";
+export type { ClickableRowProps } from "./components/Table/clickableRow";
 export type { TableFilterType } from "./components/Table/filterTypes";
 export { filterRows, setColumnFilter } from "./components/Table/filterRows";
 export type { ColumnFilters, FilterValue } from "./components/Table/filterRows";
@@ -163,6 +166,7 @@ export type { CardHeadingLevel, CardProps } from "./components/Card/Card";
 export { DialogProvider, useDialog } from "./components/Dialog/Dialog";
 export type {
   ConfirmOptions,
+  ConfirmResult,
   DialogApi,
   DialogLabels,
   DialogProviderProps,
@@ -323,3 +327,20 @@ export type {
   FilterChip,
   FilterChipsProps,
 } from "./components/FilterChips/FilterChips";
+
+export { ToggleChip } from "./components/ToggleChip/ToggleChip";
+export type { ToggleChipProps } from "./components/ToggleChip/ToggleChip";
+
+export { DateInput } from "./components/DateInput/DateInput";
+export type { DateInputProps } from "./components/DateInput/DateInput";
+export { formatDateText, parseDateText } from "./components/DateInput/dateText";
+
+export {
+  TEXT_LINK_UNDERLINES,
+  TextLink,
+  textLinkClassName,
+} from "./components/TextLink/TextLink";
+export type {
+  TextLinkProps,
+  TextLinkUnderline,
+} from "./components/TextLink/TextLink";
