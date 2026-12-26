@@ -184,14 +184,6 @@ Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o 
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
 
-### Actualizar a 0.23
-
-- Nuevo `HelpTip` (un botón "?" con una explicación breve) y `help` en los campos, que lo pone junto a la etiqueta. Si habías puesto un ícono de ayuda dentro de `label`, `help` lo reemplaza y queda fuera del nombre del campo.
-- Nuevo `BottomNav` (secciones fijas abajo en el celular) y `linkComponent` en `BottomNav`, `Navbar`, `Sidebar` y `Breadcrumbs`: pasá el `Link` de Next y cambiar de página ya no recarga.
-- `Table`: `mobileLayout="cards"` convierte cada fila en una tarjeta en el celular. El fondo al pasar el mouse de las filas que se abren pesa menos en la cascada y sale de `--farol-table-row-hover-bg`, así que ahora puede ganar el fondo que les hayas puesto.
-- `labelPosition="side"` en los campos y `variant="header"` en `Tabs`.
-- Nuevo `ConfirmDialog`, que se controla con `open`, y `cancelLabel` en `confirm()` y `prompt()`. En `confirm()` el foco ahora empieza en el botón de cancelar y no en el de cerrar; Enter sigue cancelando.
-
 ### Actualizar a 0.22
 
 - Los textos por defecto de `Modal`, `Dialog`, `Toast`, `Table` y `LoadMore` ahora están en español, como el resto de la librería. Si tu app está en inglés, pasalos: `closeLabel` en `Modal`, `labels` en `DialogProvider`, `closeLabel` y `regionLabel` en `ToastProvider`, `emptyMessage` en `Table`, `buttonLabel` y `formatSummary` en `LoadMore`. Los tests que buscan "Close" o "Dismiss" necesitan el texto nuevo.
@@ -200,6 +192,11 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - `StatCard` alinea su contenido arriba y no al medio. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
 - `prompt()` deja el foco en el campo y no en el botón de cerrar.
 - Nuevo: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` en `Modal` (el contenido y el pie pasan a ser un formulario) y `onConfirm` en `confirm()` (el diálogo espera la acción y muestra su error). `onClearAll` es opcional en `FilterChips`.
+- Nuevo `HelpTip` (un botón "?" con una explicación breve) y `help` en los campos, que lo pone junto a la etiqueta. Si habías puesto un ícono de ayuda dentro de `label`, `help` lo reemplaza y queda fuera del nombre del campo.
+- Nuevo `BottomNav` (secciones fijas abajo en el celular) y `linkComponent` en `BottomNav`, `Navbar`, `Sidebar` y `Breadcrumbs`: pasá el `Link` de Next y cambiar de página ya no recarga.
+- `Table`: `mobileLayout="cards"` convierte cada fila en una tarjeta en el celular. El fondo al pasar el mouse de las filas que se abren pesa menos en la cascada y sale de `--farol-table-row-hover-bg`, así que ahora puede ganar el fondo que les hayas puesto.
+- `labelPosition="side"` en los campos y `variant="header"` en `Tabs`.
+- Nuevo `ConfirmDialog`, que se controla con `open`, y `cancelLabel` en `confirm()` y `prompt()`. En `confirm()` el foco ahora empieza en el botón de cancelar y no en el de cerrar; Enter sigue cancelando.
 
 ### Actualizar a 0.21
 

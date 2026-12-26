@@ -184,14 +184,6 @@ Force a theme on the whole page or on one container with `data-theme="light"` or
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
 
-### Upgrading to 0.23
-
-- New `HelpTip` (a "?" button with a short explanation) and `help` in the fields, which puts it next to the label. If you added a help icon inside `label`, `help` replaces it and keeps it out of the field name.
-- New `BottomNav` (sections fixed at the bottom on phones) and `linkComponent` in `BottomNav`, `Navbar`, `Sidebar` and `Breadcrumbs`: pass Next's `Link` and changing page no longer reloads.
-- `Table`: `mobileLayout="cards"` turns each row into a card on phones. The hover background of clickable rows has less specificity and reads `--farol-table-row-hover-bg`, so your own row background may now win.
-- `labelPosition="side"` in the fields and `variant="header"` in `Tabs`.
-- New `ConfirmDialog`, controlled with `open`, and `cancelLabel` in `confirm()` and `prompt()`. In `confirm()` the focus now starts on the cancel button instead of the close button; Enter still cancels.
-
 ### Upgrading to 0.22
 
 - The default texts of `Modal`, `Dialog`, `Toast`, `Table` and `LoadMore` are now in Spanish, like the rest of the library. If your app is in English, pass them: `closeLabel` in `Modal`, `labels` in `DialogProvider`, `closeLabel` and `regionLabel` in `ToastProvider`, `emptyMessage` in `Table`, `buttonLabel` and `formatSummary` in `LoadMore`. Tests that look for "Close" or "Dismiss" need the new text.
@@ -200,6 +192,11 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - `StatCard` aligns its content to the top, not the middle. `TableToolbar` lines up its controls at the bottom when a filter shows its label, and stacks the fields on phones. If you had CSS for any of this, you can delete it.
 - `prompt()` puts the focus on the field instead of the close button.
 - New: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` in `Modal` (content and footer become a form) and `onConfirm` in `confirm()` (the dialog waits for the action and shows its error). `onClearAll` is optional in `FilterChips`.
+- New `HelpTip` (a "?" button with a short explanation) and `help` in the fields, which puts it next to the label. If you added a help icon inside `label`, `help` replaces it and keeps it out of the field name.
+- New `BottomNav` (sections fixed at the bottom on phones) and `linkComponent` in `BottomNav`, `Navbar`, `Sidebar` and `Breadcrumbs`: pass Next's `Link` and changing page no longer reloads.
+- `Table`: `mobileLayout="cards"` turns each row into a card on phones. The hover background of clickable rows has less specificity and reads `--farol-table-row-hover-bg`, so your own row background may now win.
+- `labelPosition="side"` in the fields and `variant="header"` in `Tabs`.
+- New `ConfirmDialog`, controlled with `open`, and `cancelLabel` in `confirm()` and `prompt()`. In `confirm()` the focus now starts on the cancel button instead of the close button; Enter still cancels.
 
 ### Upgrading to 0.21
 
