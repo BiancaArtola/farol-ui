@@ -3,6 +3,9 @@
 
 import type { ReactNode } from "react";
 
+export const LABEL_POSITIONS = ["top", "side"] as const;
+export type LabelPosition = (typeof LABEL_POSITIONS)[number];
+
 export interface FieldOwnProps {
   /**
    * La etiqueta es obligatoria: un campo sin nombre no es accesible. Puede ser contenido
@@ -17,6 +20,15 @@ export interface FieldOwnProps {
   hideLabel?: boolean;
   /** Marca el campo como opcional con ese texto ("(opcional)") junto a la etiqueta. */
   optionalText?: string;
+  /** Explicación breve en un botón "?" junto a la etiqueta (ver `HelpTip`). */
+  help?: ReactNode;
+  /** Nombre accesible del "?". Por defecto, "Ayuda: " + la etiqueta si es texto. */
+  helpLabel?: string;
+  /**
+   * "side" pone la etiqueta a la izquierda del control, para una barra o un pie donde no hay alto.
+   * Para alinear varios campos, darles el mismo `--farol-field-label-width`.
+   */
+  labelPosition?: LabelPosition;
 }
 
 /**
@@ -26,10 +38,30 @@ export interface FieldOwnProps {
 export const splitFieldProps = <Props extends FieldOwnProps & { id?: string }>(
   props: Props,
 ) => {
-  const { label, hint, error, hideLabel, optionalText, id, ...controlProps } =
-    props;
+  const {
+    label,
+    hint,
+    error,
+    hideLabel,
+    optionalText,
+    help,
+    helpLabel,
+    labelPosition,
+    id,
+    ...controlProps
+  } = props;
   return {
-    fieldProps: { label, hint, error, hideLabel, optionalText, id },
+    fieldProps: {
+      label,
+      hint,
+      error,
+      hideLabel,
+      optionalText,
+      help,
+      helpLabel,
+      labelPosition,
+      id,
+    },
     controlProps,
   };
 };

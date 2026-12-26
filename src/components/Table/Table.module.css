@@ -78,8 +78,9 @@
   cursor: pointer;
 }
 
-.table tbody tr[tabindex="0"]:hover td {
-  background-color: var(--farol-color-surface);
+/* Con el peso de una sola clase, para que la app pueda darle otro fondo a sus filas. */
+.table > :where(tbody) > :where(tr[tabindex="0"]:hover) > td {
+  background-color: var(--farol-table-row-hover-bg, var(--farol-color-surface));
 }
 
 .table tbody tr[tabindex="0"]:focus-visible {
@@ -248,4 +249,129 @@
   border: 0;
   cursor: pointer;
   text-decoration: underline;
+}
+
+/* Tarjetas en el celular: cada fila es un bloque y cada celda, un renglón "columna: dato". */
+@media (width < 40rem) {
+  .wrapper:has(> .cards) {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cards,
+  .cards > :where(tbody, tfoot),
+  .cards > :where(tbody, tfoot) > tr,
+  .cards > :where(tbody, tfoot) > tr > td {
+    display: block;
+  }
+
+  .cards > :where(tbody, tfoot) > tr {
+    border: 1px solid var(--farol-color-border);
+    border-radius: var(--farol-radius-lg);
+    box-shadow: var(--farol-shadow-card, none);
+    overflow: hidden;
+  }
+
+  .cards > :where(tbody, tfoot) > tr:not(:first-child),
+  .cards > tfoot {
+    margin-top: var(--farol-space-3);
+  }
+
+  .cards.cards > :where(tbody, tfoot) > tr > td {
+    display: flow-root;
+    padding: var(--farol-space-1) var(--farol-space-4);
+    overflow-wrap: anywhere;
+  }
+
+  /* Le gana también al borde de la última fila cuando hay totales. */
+  .cards.cards > tbody > tr:nth-child(n) > td,
+  .cards.cards > tfoot > tr > td {
+    border: 0;
+  }
+
+  /* El aire de arriba y abajo va en las celdas: así el fondo de la fila llena la tarjeta. */
+  .cards.cards > tbody > tr > td:first-child {
+    padding-top: var(--farol-space-3);
+  }
+
+  .cards.cards > tbody > tr > td:last-child {
+    padding-bottom: var(--farol-space-3);
+  }
+
+  .cards > tfoot > tr {
+    padding: var(--farol-space-2) 0;
+    background-color: var(--farol-color-surface);
+  }
+
+  /* El nombre flota a la izquierda y el dato, sea texto o un control, queda a la derecha. */
+  .cards > :where(tbody, tfoot) > tr > td[data-label] {
+    text-align: right;
+  }
+
+  .cards > :where(tbody, tfoot) > tr > td[data-label]::before {
+    content: attr(data-label);
+    float: left;
+    margin-right: var(--farol-space-3);
+    font-weight: var(--farol-font-weight-normal, 400);
+    color: var(--farol-color-text-muted);
+  }
+
+  .cards > tfoot > tr > td:empty {
+    display: none;
+  }
+
+  /* La cabecera se achica a una fila con lo que se puede usar (ordenar, filtrar, seleccionar
+     todo). El resto sigue estando para los lectores de pantalla. */
+  .cards > thead,
+  .cards > thead > tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--farol-space-2) var(--farol-space-4);
+  }
+
+  .cards > thead:has([data-interactive], .filterRow) {
+    margin-bottom: var(--farol-space-3);
+  }
+
+  .cards.cards > thead > tr > :where(th, td) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cards > thead > tr > th:not([data-interactive]),
+  .cards > thead > .filterRow > td:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cards > thead > .filterRow {
+    width: 100%;
+  }
+
+  .cards > thead > .filterRow > td {
+    flex: 1 1 8rem;
+    text-align: left;
+  }
+
+  .cards > thead > .filterRow > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--farol-font-size-sm);
+    color: var(--farol-color-text-muted);
+  }
+
+  .cards .numeric .sortButton {
+    flex-direction: row;
+  }
+
+  /* Sin mouse no hay cómo descubrir la flecha: en las tarjetas se ve siempre. */
+  .cards .arrowIdle {
+    opacity: 0.5;
+  }
 }

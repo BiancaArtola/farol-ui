@@ -1,5 +1,6 @@
 import { useId, type HTMLAttributes } from "react";
 import { cx } from "../../utils/classNames";
+import type { LinkComponent } from "../../utils/linkComponent";
 import type { NavLinkItem } from "../Navbar/Navbar";
 import styles from "./Sidebar.module.css";
 
@@ -17,12 +18,15 @@ export interface SidebarProps extends Omit<
   sections: SidebarSection[];
   /** Nombre accesible de la navegación. */
   label?: string;
+  /** Con qué se dibujan los enlaces, por ejemplo el `Link` de Next. Por defecto, `<a>`. */
+  linkComponent?: LinkComponent;
 }
 
 /** Navegación vertical agrupada por secciones, para paneles y documentación. */
 export const Sidebar = ({
   sections,
   label = "Secciones",
+  linkComponent: Link = "a",
   className,
   ...rest
 }: SidebarProps) => {
@@ -45,13 +49,13 @@ export const Sidebar = ({
             >
               {section.links.map((link) => (
                 <li key={link.id}>
-                  <a
+                  <Link
                     href={link.href}
                     aria-current={link.isCurrent ? "page" : undefined}
                     className={styles.link}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

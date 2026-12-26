@@ -161,3 +161,21 @@ describe("Input opcional", () => {
     ).toBeInTheDocument();
   });
 });
+
+// Caso real: el pie de emisión del Facturador pisaba el CSS del campo para poner la etiqueta al lado.
+describe('labelPosition="side"', () => {
+  const fieldOf = (hideLabel: boolean) => {
+    render(
+      <Input label="Aprobación" labelPosition="side" hideLabel={hideLabel} />,
+    );
+    return screen.getByLabelText("Aprobación").parentElement;
+  };
+
+  it("pone la etiqueta al costado y conserva el nombre del campo", () => {
+    expect(fieldOf(false)?.className).toMatch(/side/);
+  });
+
+  it("con la etiqueta oculta no reserva el costado", () => {
+    expect(fieldOf(true)?.className).not.toMatch(/side/);
+  });
+});

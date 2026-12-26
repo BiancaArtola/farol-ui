@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "react";
 import { cx } from "../../utils/classNames";
+import type { LinkComponent } from "../../utils/linkComponent";
 import styles from "./Breadcrumbs.module.css";
 
 export interface BreadcrumbItem {
@@ -15,12 +16,15 @@ export interface BreadcrumbsProps extends Omit<
   items: BreadcrumbItem[];
   /** Nombre accesible de la navegación. */
   label?: string;
+  /** Con qué se dibujan los enlaces, por ejemplo el `Link` de Next. Por defecto, `<a>`. */
+  linkComponent?: LinkComponent;
 }
 
 /** Ruta de navegación ("Inicio / Productos / Zapatillas"): el último ítem es la página actual. */
 export const Breadcrumbs = ({
   items,
   label = "Ruta de navegación",
+  linkComponent: Link = "a",
   className,
   ...rest
 }: BreadcrumbsProps) => (
@@ -35,9 +39,9 @@ export const Breadcrumbs = ({
         return (
           <li key={`${index}-${item.label}`} className={styles.item}>
             {item.href && !isCurrent ? (
-              <a href={item.href} className={styles.link}>
+              <Link href={item.href} className={styles.link}>
                 {item.label}
-              </a>
+              </Link>
             ) : (
               <span
                 aria-current={isCurrent ? "page" : undefined}

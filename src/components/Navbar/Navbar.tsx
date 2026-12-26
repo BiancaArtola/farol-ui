@@ -1,5 +1,6 @@
 import { useId, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../utils/classNames";
+import type { LinkComponent } from "../../utils/linkComponent";
 import styles from "./Navbar.module.css";
 
 export interface NavLinkItem {
@@ -23,6 +24,8 @@ export interface NavbarProps extends Omit<
   label?: string;
   /** Texto del botón que abre el menú en pantallas angostas. */
   menuLabel?: string;
+  /** Con qué se dibujan los enlaces, por ejemplo el `Link` de Next. Por defecto, `<a>`. */
+  linkComponent?: LinkComponent;
 }
 
 /** Barra superior: en pantallas angostas los enlaces se esconden tras un botón de menú. */
@@ -32,6 +35,7 @@ export const Navbar = ({
   actions,
   label = "Principal",
   menuLabel = "Menú",
+  linkComponent: Link = "a",
   className,
   ...rest
 }: NavbarProps) => {
@@ -55,13 +59,13 @@ export const Navbar = ({
           <ul className={styles.list}>
             {links.map((link) => (
               <li key={link.id}>
-                <a
+                <Link
                   href={link.href}
                   aria-current={link.isCurrent ? "page" : undefined}
                   className={styles.link}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
