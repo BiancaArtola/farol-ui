@@ -68,3 +68,24 @@
   outline: 2px solid var(--farol-color-focus);
   outline-offset: 2px;
 }
+
+/* En un encabezado: el alto lo da el contenedor. */
+.header,
+.header .frame,
+.header .list {
+  height: 100%;
+}
+
+.header .frame {
+  border-bottom: 0;
+}
+
+.header .list {
+  margin-bottom: 0;
+}
+
+.header .tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--farol-space-2);
+}

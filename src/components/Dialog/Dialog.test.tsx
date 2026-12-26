@@ -197,3 +197,45 @@ describe("foco inicial", () => {
     expect(screen.getByLabelText("Nombre del banco")).toHaveFocus();
   });
 });
+
+describe("opciones del diálogo", () => {
+  const Buttons = () => {
+    const { confirm, prompt } = useDialog();
+    return (
+      <>
+        <button
+          onClick={() =>
+            void confirm({ message: "¿Salir?", cancelLabel: "Seguir editando" })
+          }
+        >
+          Salir
+        </button>
+        <button
+          onClick={() =>
+            void prompt({ message: "Banco", cancelLabel: "Omitir" })
+          }
+        >
+          Banco
+        </button>
+      </>
+    );
+  };
+
+  it("confirmar y pedir texto aceptan su propio texto para cancelar", async () => {
+    render(
+      <DialogProvider>
+        <Buttons />
+      </DialogProvider>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Salir" }));
+    // Un Enter de más no confirma: el foco empieza en cancelar.
+    expect(
+      screen.getByRole("button", { name: "Seguir editando" }),
+    ).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Banco" }));
+    await userEvent.click(screen.getByRole("button", { name: "Omitir" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});

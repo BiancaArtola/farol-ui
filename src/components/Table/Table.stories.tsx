@@ -228,3 +228,51 @@ const DateFilterTable = () => {
 export const DateFilter: Story = {
   render: () => <DateFilterTable />,
 };
+
+const cardColumns: TableColumn<Invoice>[] = [
+  {
+    key: "client",
+    header: "Cliente",
+    sortable: true,
+    // Es el título de la tarjeta: no hace falta decir que es el cliente.
+    cardLabel: "",
+    render: (row) => <strong>{row.client}</strong>,
+  },
+  ...columns.slice(1),
+];
+
+const CardsTable = (props: Partial<TableProps<Invoice>>) => {
+  const [sort, setSort] = useState<TableSort | null>(null);
+  const [filters, setFilters] = useState<ColumnFilters>({});
+  return (
+    <Table
+      caption="Comprobantes"
+      mobileLayout="cards"
+      columns={cardColumns.map((column) => ({
+        ...column,
+        filterable: column.key === "client",
+      }))}
+      rows={sortRows(
+        filterRows(invoices, filters, (row, key) => row[key as keyof Invoice]),
+        sort,
+        (row, key) => row[key as keyof Invoice],
+      )}
+      getRowKey={(row) => row.id}
+      sort={sort}
+      onSortChange={(key) => setSort(nextSort(sort, key))}
+      filters={filters}
+      onFilterChange={(key, value) =>
+        setFilters(setColumnFilter(filters, key, value))
+      }
+      footer={{ client: "Total", total: "$ 163.950" }}
+      {...props}
+    />
+  );
+};
+
+// En menos de 40rem cada fila pasa a ser una tarjeta; el orden y el filtro quedan arriba.
+export const CardsOnMobile: Story = { render: () => <CardsTable /> };
+
+export const ClickableCardsOnMobile: Story = {
+  render: () => <CardsTable filterMode="icon" onRowClick={() => {}} />,
+};

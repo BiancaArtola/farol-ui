@@ -99,6 +99,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ToggleChip`                   | Filtro que se prende y se apaga, con contador opcional ("Revisar 5").                                                                                                                                      |
 | `DateInput`                    | Fecha que se escribe dd/mm/aaaa, sin depender del idioma del navegador. El valor es ISO (`"2026-11-03"`).                                                                                                  |
 | `DialogProvider` / `useDialog` | Reemplazan `confirm()` y `prompt()`: `await confirm({ message })` resuelve un booleano y `await prompt({ message })` el texto o `null`.                                                                    |
+| `ConfirmDialog`                | La misma confirmación controlada con `open`, para contenido que cambia mientras está abierta.                                                                                                              |
 | `ToastProvider` / `useToast`   | Avisos temporales: `showToast({ message, tone })`. Los errores usan `role="alert"`, el resto `status`; se cierran solos.                                                                                   |
 | `Stack`                        | `<div>` con flex que ordena a sus hijos en columna o fila con `gap` de los tokens, `align`, `justify` e `isWrapped`.                                                                                       |
 | `Text`                         | Títulos y textos con una sola escala tipográfica: `variant` define cómo se ve (`h1`–`h4`, `body`, `small`, `eyebrow`), `as` la etiqueta HTML y `tone` el color.                                            |
@@ -111,9 +112,11 @@ import { getThemeInitScript } from "farol-ui";
 | `Breadcrumbs`                  | Ruta de navegación; el último ítem es la página actual.                                                                                                                                                    |
 | `Pagination`                   | Páginas numeradas (1 2 3 … 12) con anterior y siguiente. `LoadMore` es la variante "mostrar más".                                                                                                          |
 | `Navbar`                       | Barra superior con marca, enlaces y acciones; en pantallas angostas los enlaces van tras un botón de menú.                                                                                                 |
+| `BottomNav`                    | Secciones con ícono fijas abajo en el celular; no se ve en pantallas anchas.                                                                                                                               |
 | `UserMenu`                     | Avatar, nombre y menú de la persona que inició sesión, para las acciones de `Navbar`.                                                                                                                      |
 | `Sidebar`                      | Navegación vertical agrupada en secciones.                                                                                                                                                                 |
 | `Tooltip`                      | Ayuda breve al pasar el mouse o enfocar; Escape la oculta.                                                                                                                                                 |
+| `HelpTip`                      | Botón "?" con una explicación breve, con el mouse, el teclado o al tocarlo. En un campo, usar su prop `help`.                                                                                              |
 | `Popover`                      | Panel flotante con contenido libre, abierto desde un botón. Escape o un clic afuera lo cierra.                                                                                                             |
 | `DropdownMenu`                 | Menú de acciones: la flecha abajo o arriba sobre el botón lo abre; flechas, Inicio, Fin y escribir una letra para moverse, Enter para elegir, Escape para cerrar.                                          |
 | `CommandPalette`               | Diálogo con buscador para ejecutar acciones escribiendo.                                                                                                                                                   |
@@ -189,6 +192,11 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - `StatCard` alinea su contenido arriba y no al medio. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
 - `prompt()` deja el foco en el campo y no en el botón de cerrar.
 - Nuevo: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` en `Modal` (el contenido y el pie pasan a ser un formulario) y `onConfirm` en `confirm()` (el diálogo espera la acción y muestra su error). `onClearAll` es opcional en `FilterChips`.
+- Nuevo `HelpTip` (un botón "?" con una explicación breve) y `help` en los campos, que lo pone junto a la etiqueta. Si habías puesto un ícono de ayuda dentro de `label`, `help` lo reemplaza y queda fuera del nombre del campo.
+- Nuevo `BottomNav` (secciones fijas abajo en el celular) y `linkComponent` en `BottomNav`, `Navbar`, `Sidebar` y `Breadcrumbs`: pasá el `Link` de Next y cambiar de página ya no recarga.
+- `Table`: `mobileLayout="cards"` convierte cada fila en una tarjeta en el celular. El fondo al pasar el mouse de las filas que se abren pesa menos en la cascada y sale de `--farol-table-row-hover-bg`, así que ahora puede ganar el fondo que les hayas puesto.
+- `labelPosition="side"` en los campos y `variant="header"` en `Tabs`.
+- Nuevo `ConfirmDialog`, que se controla con `open`, y `cancelLabel` en `confirm()` y `prompt()`. En `confirm()` el foco ahora empieza en el botón de cancelar y no en el de cerrar; Enter sigue cancelando.
 
 ### Actualizar a 0.21
 

@@ -230,3 +230,12 @@ describe("Tabs: la pestaña activa queda a la vista", () => {
     expect(list.scrollLeft).toBe(0);
   });
 });
+
+// Caso real: el Facturador pone las pestañas en su encabezado y tuvo que pisar alto y bordes.
+describe('Tabs con variant="header"', () => {
+  it("cambia el aspecto y conserva las pestañas", () => {
+    const { container } = renderTabs({ variant: "header" });
+    expect(container.firstElementChild?.className).toMatch(/header/);
+    expect(screen.getAllByRole("tab")).toHaveLength(3);
+  });
+});

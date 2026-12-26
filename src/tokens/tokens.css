@@ -36,6 +36,9 @@
   --farol-z-modal: 1000;
   --farol-z-toast: 1100;
 
+  /* Lugar que ocupa BottomNav: 0 donde no se muestra. Va como padding-bottom del contenido. */
+  --farol-bottom-nav-height: 0px;
+
   --farol-space-1: 0.25rem;
   --farol-space-2: 0.5rem;
   --farol-space-3: 0.75rem;
@@ -58,6 +61,12 @@
 
   --farol-shadow-color: light-dark(rgb(15 23 42 / 12%), rgb(0 0 0 / 35%));
   --farol-shadow-md: 0 8px 24px rgb(15 23 42 / 18%);
+}
+
+@media (width < 40rem) {
+  :root {
+    --farol-bottom-nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 [data-theme="light"] {

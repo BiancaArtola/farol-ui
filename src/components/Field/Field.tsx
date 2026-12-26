@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cx } from "../../utils/classNames";
+import { HelpTip } from "../HelpTip/HelpTip";
 import styles from "./Field.module.css";
 import type { FieldOwnProps } from "./fieldProps";
 
@@ -29,6 +30,9 @@ export const Field = ({
   error,
   hideLabel = false,
   optionalText,
+  help,
+  helpLabel,
+  labelPosition = "top",
   id: idProp,
   children,
 }: FieldProps) => {
@@ -38,22 +42,41 @@ export const Field = ({
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
+  // Una etiqueta que no se ve no ocupa el costado.
+  const isSide = labelPosition === "side" && !hideLabel;
+  const labelElement = (
+    <label
+      htmlFor={id}
+      className={cx(styles.label, hideLabel && styles.visuallyHidden)}
+    >
+      {label}
+      {optionalText && " "}
+      {optionalText && <span className={styles.optional}>{optionalText}</span>}
+    </label>
+  );
+
   return (
     // La barra de filtros (TableToolbar) alinea distinto si hay etiquetas a la vista.
     <div
-      className={styles.field}
-      data-farol-field={hideLabel ? "plain" : "labeled"}
+      className={cx(styles.field, isSide && styles.side)}
+      data-farol-field={hideLabel || isSide ? "plain" : "labeled"}
     >
-      <label
-        htmlFor={id}
-        className={cx(styles.label, hideLabel && styles.visuallyHidden)}
-      >
-        {label}
-        {optionalText && " "}
-        {optionalText && (
-          <span className={styles.optional}>{optionalText}</span>
-        )}
-      </label>
+      {help ? (
+        // El "?" va fuera del <label>: así no cambia el nombre del campo ni le pasa el clic.
+        <div className={styles.labelRow}>
+          {labelElement}
+          <HelpTip
+            label={
+              helpLabel ??
+              (typeof label === "string" ? `Ayuda: ${label}` : undefined)
+            }
+          >
+            {help}
+          </HelpTip>
+        </div>
+      ) : (
+        labelElement
+      )}
       {children({
         id,
         "aria-describedby": describedBy,

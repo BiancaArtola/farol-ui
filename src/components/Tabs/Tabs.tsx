@@ -23,6 +23,9 @@ export interface TabItem {
   disabled?: boolean;
 }
 
+export const TAB_VARIANTS = ["default", "header"] as const;
+export type TabVariant = (typeof TAB_VARIANTS)[number];
+
 export interface TabsProps {
   items: TabItem[];
   /** Pestaña inicial; por defecto, la primera habilitada. */
@@ -35,6 +38,11 @@ export interface TabsProps {
   /** Nombre accesible del grupo de pestañas. */
   label: string;
   onChange?: (tabId: string) => void;
+  /**
+   * "header" es para el encabezado de la app: ocupa todo su alto, sin línea propia (la del
+   * encabezado alcanza), y la marca de la pestaña activa queda apoyada en el borde.
+   */
+  variant?: TabVariant;
   className?: string;
 }
 
@@ -44,6 +52,7 @@ export const Tabs = ({
   activeTabId,
   label,
   onChange,
+  variant = "default",
   className,
 }: TabsProps) => {
   const baseId = useId();
@@ -93,7 +102,13 @@ export const Tabs = ({
   const activeItem = items.find((item) => item.id === activeId);
 
   return (
-    <div className={cx(styles.tabs, className)}>
+    <div
+      className={cx(
+        styles.tabs,
+        variant === "header" && styles.header,
+        className,
+      )}
+    >
       <div className={styles.frame}>
         {/* El teclado se maneja en el contenedor: los eventos suben desde cada pestaña. */}
         {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}

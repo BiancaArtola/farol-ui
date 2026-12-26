@@ -99,6 +99,7 @@ import { getThemeInitScript } from "farol-ui";
 | `ToggleChip`                   | A filter that turns on and off, with an optional count ("To review 5").                                                                                                                        |
 | `DateInput`                    | A date typed as dd/mm/yyyy, whatever the browser language. The value is ISO (`"2026-11-03"`).                                                                                                  |
 | `DialogProvider` / `useDialog` | Replace `confirm()` and `prompt()`: `await confirm({ message })` resolves a boolean, `await prompt({ message })` the text or `null`.                                                           |
+| `ConfirmDialog`                | The same confirmation controlled with `open`, for content that changes while it is open.                                                                                                       |
 | `ToastProvider` / `useToast`   | Temporary messages: `showToast({ message, tone })`. Errors use `role="alert"`, the rest `status`; they close on their own.                                                                     |
 | `Stack`                        | Flex `<div>` that lays out its children in a column or row with a token-based `gap`, `align`, `justify` and `isWrapped`.                                                                       |
 | `Text`                         | Headings and text on one type scale: `variant` sets the look (`h1`–`h4`, `body`, `small`, `eyebrow`), `as` sets the HTML tag and `tone` the color.                                             |
@@ -111,9 +112,11 @@ import { getThemeInitScript } from "farol-ui";
 | `Breadcrumbs`                  | Navigation path; the last item is the current page.                                                                                                                                            |
 | `Pagination`                   | Numbered pages (1 2 3 … 12) with previous and next. `LoadMore` is the "show more" variant.                                                                                                     |
 | `Navbar`                       | Top bar with brand, links and actions; links hide behind a menu button on narrow screens.                                                                                                      |
+| `BottomNav`                    | Sections with icons fixed at the bottom on phones; hidden on wide screens.                                                                                                                     |
 | `UserMenu`                     | Avatar, name and menu of the signed-in person, for the `Navbar` actions.                                                                                                                       |
 | `Sidebar`                      | Vertical navigation grouped in sections.                                                                                                                                                       |
 | `Tooltip`                      | Short help on hover or focus; Escape hides it.                                                                                                                                                 |
+| `HelpTip`                      | A "?" button with a short explanation, by hover, keyboard or tap. In a field, use its `help` prop.                                                                                             |
 | `Popover`                      | Floating panel with free content, opened from a button. Escape or outside click closes it.                                                                                                     |
 | `DropdownMenu`                 | Action menu: ArrowDown or ArrowUp on the button open it; arrows, Home, End and typing a letter to move, Enter to choose, Escape to close.                                                      |
 | `CommandPalette`               | Dialog with a search box to run actions by typing.                                                                                                                                             |
@@ -189,6 +192,11 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - `StatCard` aligns its content to the top, not the middle. `TableToolbar` lines up its controls at the bottom when a filter shows its label, and stacks the fields on phones. If you had CSS for any of this, you can delete it.
 - `prompt()` puts the focus on the field instead of the close button.
 - New: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` in `Modal` (content and footer become a form) and `onConfirm` in `confirm()` (the dialog waits for the action and shows its error). `onClearAll` is optional in `FilterChips`.
+- New `HelpTip` (a "?" button with a short explanation) and `help` in the fields, which puts it next to the label. If you added a help icon inside `label`, `help` replaces it and keeps it out of the field name.
+- New `BottomNav` (sections fixed at the bottom on phones) and `linkComponent` in `BottomNav`, `Navbar`, `Sidebar` and `Breadcrumbs`: pass Next's `Link` and changing page no longer reloads.
+- `Table`: `mobileLayout="cards"` turns each row into a card on phones. The hover background of clickable rows has less specificity and reads `--farol-table-row-hover-bg`, so your own row background may now win.
+- `labelPosition="side"` in the fields and `variant="header"` in `Tabs`.
+- New `ConfirmDialog`, controlled with `open`, and `cancelLabel` in `confirm()` and `prompt()`. In `confirm()` the focus now starts on the cancel button instead of the close button; Enter still cancels.
 
 ### Upgrading to 0.21
 

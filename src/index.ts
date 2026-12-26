@@ -90,13 +90,20 @@ export type { StatCardProps } from "./components/StatCard/StatCard";
 export { Switch } from "./components/Switch/Switch";
 export type { SwitchProps } from "./components/Switch/Switch";
 
-export { TABLE_DENSITIES, Table } from "./components/Table/Table";
+export {
+  TABLE_DENSITIES,
+  TABLE_MOBILE_LAYOUTS,
+  Table,
+} from "./components/Table/Table";
 export type {
   TableColumn,
   TableDensity,
   TableFilterMode,
+  TableMobileLayout,
   TableProps,
 } from "./components/Table/Table";
+export { tableCellProps } from "./components/Table/tableCell";
+export type { TableCellProps } from "./components/Table/tableCell";
 export { clickableRowProps } from "./components/Table/clickableRow";
 export type { ClickableRowProps } from "./components/Table/clickableRow";
 export type { TableFilterType } from "./components/Table/filterTypes";
@@ -163,12 +170,30 @@ export type { ToastTone } from "./components/Toast/toastQueue";
 export { Card } from "./components/Card/Card";
 export type { CardHeadingLevel, CardProps } from "./components/Card/Card";
 
+export { ConfirmDialog } from "./components/ConfirmDialog/ConfirmDialog";
+export type {
+  ConfirmDialogProps,
+  ConfirmResult,
+} from "./components/ConfirmDialog/ConfirmDialog";
+
+export { HelpTip } from "./components/HelpTip/HelpTip";
+export type { HelpTipProps } from "./components/HelpTip/HelpTip";
+
+export { LABEL_POSITIONS } from "./components/Field/fieldProps";
+export type { LabelPosition } from "./components/Field/fieldProps";
+
+export { BottomNav } from "./components/BottomNav/BottomNav";
+export type {
+  BottomNavItem,
+  BottomNavProps,
+} from "./components/BottomNav/BottomNav";
+export type { LinkComponent, LinkComponentProps } from "./utils/linkComponent";
+
 export { DialogProvider, useDialog } from "./components/Dialog/Dialog";
+export type { DialogLabels } from "./components/Dialog/labels";
 export type {
   ConfirmOptions,
-  ConfirmResult,
   DialogApi,
-  DialogLabels,
   DialogProviderProps,
   PromptOptions,
 } from "./components/Dialog/Dialog";
@@ -277,8 +302,8 @@ export type {
   TimelineProps,
 } from "./components/Timeline/Timeline";
 
-export { Tabs } from "./components/Tabs/Tabs";
-export type { TabItem, TabsProps } from "./components/Tabs/Tabs";
+export { TAB_VARIANTS, Tabs } from "./components/Tabs/Tabs";
+export type { TabItem, TabVariant, TabsProps } from "./components/Tabs/Tabs";
 
 export { ThemeProvider, useTheme } from "./theme/ThemeProvider";
 export {

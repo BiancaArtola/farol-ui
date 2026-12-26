@@ -51,3 +51,38 @@ export const Overflowing: Story = {
     ),
   ],
 };
+
+const icon = (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" />
+  </svg>
+);
+
+// En el encabezado de la app: ocupan todo su alto y no suman otra línea.
+export const InHeader: Story = {
+  args: {
+    variant: "header",
+    items: ["Facturar", "Emisores", "Historial"].map((label) => ({
+      id: label,
+      label: (
+        <>
+          {icon}
+          {label}
+        </>
+      ),
+    })),
+  },
+  decorators: [
+    (Story) => (
+      <header
+        style={{
+          display: "flex",
+          height: "3.5rem",
+          borderBottom: "1px solid var(--farol-color-border)",
+        }}
+      >
+        <Story />
+      </header>
+    ),
+  ],
+};

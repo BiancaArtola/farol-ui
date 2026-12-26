@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { cx } from "../../utils/classNames";
 import { getDefaultCellContent } from "./cellValue";
 import { clickableRowProps } from "./clickableRow";
+import { tableCellProps } from "./tableCell";
 import { ColumnFilter } from "./ColumnFilter";
 import type { ColumnFilters } from "./filterRows";
 import { FILTER_TYPES, type TableFilterType } from "./filterTypes";
@@ -34,12 +35,20 @@ export interface TableColumn<Row> {
    * filtro es el texto de `serializeDateRange` y `filterRows` lo compara con la fecha de cada fila.
    */
   filterType?: TableFilterType;
+  /**
+   * Nombre de la columna en las tarjetas del celular (`mobileLayout="cards"`). Por defecto, la
+   * cabecera si es texto; `""` lo saca, por ejemplo en el dato que hace de título o en los botones.
+   */
+  cardLabel?: string;
 }
 
 export type TableFilterMode = "row" | "icon";
 
 export const TABLE_DENSITIES = ["normal", "compact"] as const;
 export type TableDensity = (typeof TABLE_DENSITIES)[number];
+
+export const TABLE_MOBILE_LAYOUTS = ["scroll", "cards"] as const;
+export type TableMobileLayout = (typeof TABLE_MOBILE_LAYOUTS)[number];
 
 export interface TableProps<Row> {
   columns: readonly TableColumn<Row>[];
@@ -66,6 +75,13 @@ export interface TableProps<Row> {
    * `Select`), para tablas con muchas filas o editables.
    */
   density?: TableDensity;
+  /**
+   * En pantallas angostas (menos de 40rem): "scroll" (por defecto) la desplaza de costado y
+   * "cards" muestra cada fila como una tarjeta, con el nombre de la columna junto a cada dato. El
+   * orden y los filtros siguen a mano arriba. Con `renderRow`, cada `<td>` lleva
+   * `{...tableCellProps(column)}`.
+   */
+  mobileLayout?: TableMobileLayout;
   className?: string;
   /** Clase extra de cada fila (estado, fila activa). */
   rowClassName?: (row: Row) => string | undefined;
@@ -143,7 +159,8 @@ const FilterRow = <Row,>({
     {columns.map((column) => (
       <td
         key={column.key}
-        className={cx(column.numeric && styles.numeric, column.className)}
+        {...tableCellProps(column)}
+        data-label={column.filterable ? filterLabelOf(column) : undefined}
       >
         {column.filterable &&
           // Un rango de fechas no se puede escribir en un campo de texto: usa el calendario.
@@ -212,6 +229,14 @@ const HeaderCell = <Row,>({
       scope="col"
       className={cx(column.numeric && styles.numeric, column.className)}
       aria-sort={isSortable ? ariaSort : undefined}
+      // En tarjetas, de la cabecera quedan a la vista solo las columnas que se pueden usar.
+      data-interactive={
+        isSortable ||
+        (onFilterChange && column.filterable) ||
+        typeof column.header !== "string"
+          ? ""
+          : undefined
+      }
     >
       {onFilterChange && column.filterable ? (
         <span className={styles.headerContent}>
@@ -242,6 +267,7 @@ export const Table = <Row,>({
   filterMode = "row",
   emptyMessage = "Sin datos",
   density = "normal",
+  mobileLayout = "scroll",
   className,
   rowClassName,
   isRowHighlighted,
@@ -251,7 +277,11 @@ export const Table = <Row,>({
 }: TableProps<Row>) => (
   <div className={cx(styles.wrapper, className)}>
     <table
-      className={cx(styles.table, density === "compact" && styles.compact)}
+      className={cx(
+        styles.table,
+        density === "compact" && styles.compact,
+        mobileLayout === "cards" && styles.cards,
+      )}
     >
       <caption className={styles.caption}>{caption}</caption>
       <thead>
@@ -304,13 +334,7 @@ export const Table = <Row,>({
                 {...(onRowClick && clickableRowProps(() => onRowClick(row)))}
               >
                 {columns.map((column) => (
-                  <td
-                    key={column.key}
-                    className={cx(
-                      column.numeric && styles.numeric,
-                      column.className,
-                    )}
-                  >
+                  <td key={column.key} {...tableCellProps(column)}>
                     {column.render
                       ? column.render(row)
                       : getDefaultCellContent(row, column.key)}
@@ -325,13 +349,7 @@ export const Table = <Row,>({
         <tfoot className={styles.footer}>
           <tr>
             {columns.map((column) => (
-              <td
-                key={column.key}
-                className={cx(
-                  column.numeric && styles.numeric,
-                  column.className,
-                )}
-              >
+              <td key={column.key} {...tableCellProps(column)}>
                 {footer[column.key]}
               </td>
             ))}

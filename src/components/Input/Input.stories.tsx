@@ -36,3 +36,13 @@ export const Disabled: Story = { args: { disabled: true } };
 export const HiddenLabel: Story = {
   args: { label: "Buscar", hideLabel: true, placeholder: "Buscar…" },
 };
+
+// En una barra o un pie, donde no hay alto para la etiqueta arriba.
+export const LabelOnTheSide: Story = {
+  args: {
+    label: "Aprobación",
+    labelPosition: "side",
+    help: "Quién revisa cada comprobante antes de emitirlo.",
+    error: "Elegir una opción",
+  },
+};

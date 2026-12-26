@@ -5,6 +5,28 @@
   gap: var(--farol-space-1);
 }
 
+/* Etiqueta al costado; la ayuda y el error quedan debajo del control. */
+.side {
+  display: grid;
+  grid-template-columns: var(--farol-field-label-width, auto) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--farol-space-2);
+}
+
+.side > * {
+  grid-column: 2;
+}
+
+.side > :first-child {
+  grid-column: 1;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--farol-space-2);
+}
+
 .label {
   font-size: var(--farol-font-size-sm);
   font-weight: var(--farol-font-weight-semibold);
