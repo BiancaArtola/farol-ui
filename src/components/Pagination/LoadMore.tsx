@@ -15,7 +15,7 @@ export interface LoadMoreProps {
 }
 
 const defaultSummary = (visible: number, total: number): string =>
-  `Showing ${visible} of ${total}`;
+  `Mostrando ${visible} de ${total}`;
 
 // Cierre de una lista paginada de a tandas ("Mostrando 100 de 250"). Si ya se ve todo, no
 // dibuja nada: no hay nada más que cargar.
@@ -23,7 +23,7 @@ export const LoadMore = ({
   visible,
   total,
   onLoadMore,
-  buttonLabel = "Show more",
+  buttonLabel = "Mostrar más",
   formatSummary = defaultSummary,
   className,
 }: LoadMoreProps) => {

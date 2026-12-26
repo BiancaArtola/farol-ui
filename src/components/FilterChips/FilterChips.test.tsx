@@ -63,6 +63,22 @@ describe("FilterChips", () => {
     ).not.toBeInTheDocument();
   });
 
+  // Caso real: una lista con un solo filtro posible tenía que pasar una función vacía.
+  it("sin onClearAll no ofrece limpiar todo", () => {
+    render(
+      <FilterChips
+        items={[
+          { id: "a", label: "A" },
+          { id: "b", label: "B" },
+        ]}
+        onRemove={() => undefined}
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Limpiar todo" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("sin filtros no dibuja nada", () => {
     const { container } = renderChips({ items: [] });
     expect(container).toBeEmptyDOMElement();

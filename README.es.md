@@ -95,6 +95,9 @@ import { getThemeInitScript } from "farol-ui";
 | `Avatar`                       | Iniciales con el nombre completo como nombre accesible.                                                                                                                                                    |
 | `StatCard`                     | Dato clave con ícono de color; si tiene `onClick` pasa a ser un botón y `isActive` marca el filtro aplicado.                                                                                               |
 | `ButtonLink`                   | Enlace (`<a>`) con el aspecto de un `Button`. Para el `Link` de Next, `className={buttonClassName()}`.                                                                                                     |
+| `TextLink`                     | Enlace de texto en el color primario. Para el `Link` de Next, `className={textLinkClassName()}`.                                                                                                           |
+| `ToggleChip`                   | Filtro que se prende y se apaga, con contador opcional ("Revisar 5").                                                                                                                                      |
+| `DateInput`                    | Fecha que se escribe dd/mm/aaaa, sin depender del idioma del navegador. El valor es ISO (`"2026-11-03"`).                                                                                                  |
 | `DialogProvider` / `useDialog` | Reemplazan `confirm()` y `prompt()`: `await confirm({ message })` resuelve un booleano y `await prompt({ message })` el texto o `null`.                                                                    |
 | `ToastProvider` / `useToast`   | Avisos temporales: `showToast({ message, tone })`. Los errores usan `role="alert"`, el resto `status`; se cierran solos.                                                                                   |
 | `Stack`                        | `<div>` con flex que ordena a sus hijos en columna o fila con `gap` de los tokens, `align`, `justify` e `isWrapped`.                                                                                       |
@@ -177,6 +180,15 @@ Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o 
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.22
+
+- Los textos por defecto de `Modal`, `Dialog`, `Toast`, `Table` y `LoadMore` ahora están en español, como el resto de la librería. Si tu app está en inglés, pasalos: `closeLabel` en `Modal`, `labels` en `DialogProvider`, `closeLabel` y `regionLabel` en `ToastProvider`, `emptyMessage` en `Table`, `buttonLabel` y `formatSummary` en `LoadMore`. Los tests que buscan "Close" o "Dismiss" necesitan el texto nuevo.
+- `Table` con `onRowClick`: las filas reciben el foco del teclado y se abren con Enter o Espacio, y muestran el cursor de mano y un fondo al pasar el mouse. Con `renderRow`, poné `clickableRowProps(onActivate)` en tu `<tr>`.
+- `Table`: en una columna numérica que ordena, la flecha va antes del título, que así queda alineado con los importes. Los estilos de las celdas ya no alcanzan a una tabla anidada en una celda. `density="compact"` es nueva.
+- `StatCard` alinea su contenido arriba y no al medio. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
+- `prompt()` deja el foco en el campo y no en el botón de cerrar.
+- Nuevo: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` en `Modal` (el contenido y el pie pasan a ser un formulario) y `onConfirm` en `confirm()` (el diálogo espera la acción y muestra su error). `onClearAll` es opcional en `FilterChips`.
 
 ### Actualizar a 0.21
 

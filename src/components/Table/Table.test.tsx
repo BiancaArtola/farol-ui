@@ -129,6 +129,32 @@ describe("Table (filas)", () => {
     expect(handleRowClick).toHaveBeenCalledWith(invoices[0]);
   });
 
+  // Caso real: el Facturador resolvía el teclado por su cuenta porque la fila solo abría con mouse.
+  it("con onRowClick la fila recibe el foco y abre con Enter", async () => {
+    const handleRowClick = vi.fn();
+    renderTable({ onRowClick: handleRowClick });
+    const row = screen.getAllByRole("row")[2];
+    row.focus();
+    expect(row).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(handleRowClick).toHaveBeenCalledExactlyOnceWith(invoices[1]);
+  });
+
+  it("sin onRowClick las filas no entran en el recorrido del teclado", () => {
+    renderTable();
+    for (const row of screen.getAllByRole("row")) {
+      expect(row).not.toHaveAttribute("tabindex");
+    }
+  });
+
+  it("compact marca la tabla y sin density queda como siempre", () => {
+    const { unmount } = renderTable();
+    const normalClass = screen.getByRole("table").className;
+    unmount();
+    renderTable({ density: "compact" });
+    expect(screen.getByRole("table").className).not.toBe(normalClass);
+  });
+
   it("con renderRow las columnas no necesitan render", () => {
     renderTable({
       columns: [{ key: "client", header: "Cliente" }],

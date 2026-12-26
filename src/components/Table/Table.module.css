@@ -17,28 +17,30 @@
   composes: visuallyHidden from "../../styles/a11y.module.css";
 }
 
-/* Por elemento y no por clase: con `renderRow` las celdas las dibuja quien usa la tabla. */
-.table th,
-.table td {
+/* Por elemento y no por clase: con `renderRow` las celdas las dibuja quien usa la tabla. Solo las
+   celdas propias (`>`): el calendario de un filtro es otra tabla dentro de la cabecera. `:where()`
+   no suma peso, así quien usa la tabla puede seguir pisando estos estilos. */
+.table > :where(thead, tbody, tfoot) > :where(tr) > th,
+.table > :where(thead, tbody, tfoot) > :where(tr) > td {
   padding: var(--farol-space-3) var(--farol-space-4);
   text-align: left;
   border-bottom: 1px solid var(--farol-color-border);
 }
 
-.table thead th {
+.table > thead > :where(tr) > th {
   background-color: var(--farol-color-surface);
   color: var(--farol-color-text-muted);
   font-weight: var(--farol-font-weight-semibold);
   white-space: nowrap;
 }
 
-.table tbody tr:last-child td {
+.table > tbody > tr:last-child > td {
   border-bottom: 0;
 }
 
 /* El pie cierra la tabla: la última fila del cuerpo recupera su borde y los totales van en
    negrita con una línea más marcada. */
-.table tbody:has(+ .footer) tr:last-child td {
+.table > tbody:has(+ .footer) > tr:last-child > td {
   border-bottom: 1px solid var(--farol-color-border);
 }
 
@@ -47,6 +49,16 @@
   border-bottom: 0;
   background-color: var(--farol-color-surface);
   font-weight: var(--farol-font-weight-semibold);
+}
+
+/* Los campos de las celdas toman el relleno de --farol-control-padding (ver Field.module.css). */
+.compact {
+  --farol-control-padding: var(--farol-space-1) var(--farol-space-2);
+}
+
+.compact > :where(thead, tbody, tfoot) > :where(tr) > th,
+.compact > :where(thead, tbody, tfoot) > :where(tr) > td {
+  padding: var(--farol-space-1) var(--farol-space-2);
 }
 
 /* `surface` y no un tinte de la marca: el contraste del texto sobre `surface` ya está validado,
@@ -60,9 +72,29 @@
   box-shadow: inset 3px 0 0 var(--farol-color-primary);
 }
 
+/* Filas que se abren con clic o teclado (`onRowClick` o `clickableRowProps`). El foco va hacia
+   adentro: el contenedor tiene overflow y recortaría un contorno por fuera. */
+.table tbody tr[tabindex="0"] {
+  cursor: pointer;
+}
+
+.table tbody tr[tabindex="0"]:hover td {
+  background-color: var(--farol-color-surface);
+}
+
+.table tbody tr[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: -2px;
+}
+
 .table .numeric {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* La flecha va antes del texto: así el título queda alineado con los importes. */
+.numeric .sortButton {
+  flex-direction: row-reverse;
 }
 
 .sortButton {
@@ -72,6 +104,9 @@
   padding: 0;
   font: inherit;
   font-family: var(--farol-font-family, inherit);
+  /* Un botón no hereda estos dos: sin esto, una cabecera en mayúsculas no alcanza al título. */
+  letter-spacing: inherit;
+  text-transform: inherit;
   color: inherit;
   background: transparent;
   border: 0;
@@ -192,7 +227,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--farol-space-3);
+  /* Vive dentro del <th>: no lleva las mayúsculas ni el espaciado que le den a la cabecera. */
   font-weight: var(--farol-font-weight-normal, 400);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
 }
 
 .filterPanel .filterInput {

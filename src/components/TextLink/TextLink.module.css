@@ -1,0 +1,27 @@
+.link {
+  font-weight: var(--farol-font-weight-semibold);
+  color: var(--farol-color-primary);
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  color: var(--farol-color-primary-hover);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--farol-radius-sm);
+}
+
+.always {
+  text-decoration: underline;
+}
+
+.hover {
+  text-decoration: none;
+}
+
+.hover:hover {
+  text-decoration: underline;
+}

@@ -76,6 +76,13 @@
   overflow-y: auto;
 }
 
+/* Ocupa el lugar del contenido sin cambiar el reparto: el cuerpo se desplaza y el pie queda fijo. */
+.form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .footer {
   display: flex;
   justify-content: flex-end;

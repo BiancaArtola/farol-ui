@@ -42,3 +42,49 @@
 .withIcon input {
   padding-left: calc(var(--farol-space-3) + 1.5rem);
 }
+
+/* Con etiquetas a la vista, los campos son más altos que el buscador: se alinean por abajo para
+   que los controles queden en una línea. */
+.toolbar:has([data-farol-field="labeled"]),
+.toolbar:has([data-farol-field="labeled"]) .filters {
+  align-items: flex-end;
+}
+
+.toolbar:has([data-farol-field="labeled"]) .summary {
+  padding-block: 0.625rem;
+}
+
+/* El error de un campo flota debajo: si ocupara lugar, correría ese campo hacia arriba. */
+@media (width >= 40rem) {
+  .filters [data-farol-field="labeled"] {
+    position: relative;
+  }
+
+  .filters [data-farol-field="labeled"] > [role="alert"] {
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+    width: max-content;
+    max-width: 20rem;
+    padding-inline: var(--farol-space-1);
+    background-color: var(--farol-color-bg);
+  }
+}
+
+/* En el celular, el buscador y los campos van uno debajo del otro a todo el ancho; los botones y
+   los chips siguen en fila. */
+@media (width < 40rem) {
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .filters {
+    flex: 1 1 100%;
+  }
+
+  .filters > [data-farol-field],
+  .filters > :has([data-farol-field]) {
+    flex: 1 1 100%;
+  }
+}

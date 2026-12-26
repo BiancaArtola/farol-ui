@@ -23,6 +23,21 @@ export const KpiRow: Story = {
   ),
 };
 
+// Textos de distinto largo: las etiquetas quedan a la misma altura.
+export const UnevenRow: Story = {
+  render: () => (
+    <div className="story-grid">
+      <StatCard label="Clientes" value={138} hint="en el estudio" />
+      <StatCard label="Exceden el tope" value={3} />
+      <StatCard
+        label="Cerca del tope"
+        value={12}
+        hint="Facturaron más del 85 % de su categoría en doce meses"
+      />
+    </div>
+  ),
+};
+
 export const WithHint: Story = { args: { hint: "Este mes" } };
 
 export const Clickable: Story = { args: { onClick: () => undefined } };

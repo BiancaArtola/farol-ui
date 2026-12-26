@@ -2,7 +2,9 @@
   font: inherit;
   font-family: var(--farol-font-family, inherit);
   display: flex;
-  align-items: center;
+  /* Arriba y no al medio: en una fila de tarjetas con textos de distinto largo, las etiquetas
+     quedan a la misma altura. */
+  align-items: flex-start;
   gap: var(--farol-space-3);
   padding: var(--farol-space-4);
   text-align: left;

@@ -18,8 +18,8 @@ export interface FilterChipsProps extends Omit<
 > {
   items: readonly FilterChip[];
   onRemove: (id: string) => void;
-  /** Quita todos de una vez. El botón aparece con dos o más filtros. */
-  onClearAll: () => void;
+  /** Quita todos de una vez. El botón aparece con dos o más filtros; sin esto, nunca. */
+  onClearAll?: () => void;
   /** Nombre accesible de la lista. */
   label?: string;
   clearAllLabel?: string;
@@ -50,7 +50,7 @@ export const FilterChips = ({
           />
         </li>
       ))}
-      {items.length > 1 && (
+      {onClearAll && items.length > 1 && (
         <li>
           <Button type="button" variant="ghost" size="sm" onClick={onClearAll}>
             {clearAllLabel}

@@ -8,9 +8,9 @@ import { LoadMore } from "./LoadMore";
 describe("LoadMore", () => {
   it("muestra el contador y el botón", () => {
     render(<LoadMore visible={100} total={250} onLoadMore={() => undefined} />);
-    expect(screen.getByText("Showing 100 of 250")).toBeInTheDocument();
+    expect(screen.getByText("Mostrando 100 de 250")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Show more" }),
+      screen.getByRole("button", { name: "Mostrar más" }),
     ).toBeInTheDocument();
   });
 

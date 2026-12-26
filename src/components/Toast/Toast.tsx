@@ -102,8 +102,8 @@ export interface ToastProviderProps {
 export const ToastProvider = ({
   children,
   maxToasts = DEFAULT_MAX_TOASTS,
-  closeLabel = "Dismiss",
-  regionLabel = "Notifications",
+  closeLabel = "Cerrar aviso",
+  regionLabel = "Avisos",
 }: ToastProviderProps) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);

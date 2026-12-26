@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Badge } from "../Badge/Badge";
-import { Table, type TableColumn } from "./Table";
+import { Input } from "../Input/Input";
+import { Table, type TableColumn, type TableProps } from "./Table";
 import { filterRows, setColumnFilter, type ColumnFilters } from "./filterRows";
 import { nextSort, sortRows, type TableSort } from "./sortRows";
 
@@ -69,6 +70,44 @@ export const SimpleColumns: Story = {
       { key: "status", header: "Estado" },
     ],
   },
+};
+
+// Tabla densa con campos editables: `density` también achica los campos.
+export const Compact: Story = {
+  args: {
+    density: "compact",
+    columns: [
+      {
+        key: "client",
+        header: "Cliente",
+        render: (row) => (
+          <Input
+            label={`Cliente ${row.id}`}
+            hideLabel
+            defaultValue={row.client}
+          />
+        ),
+      },
+      ...columns.slice(1),
+    ],
+    sort: { key: "total", direction: "desc" },
+    onSortChange: () => undefined,
+  },
+};
+
+// La fila se abre con clic y con Enter o Espacio.
+const ClickableTable = (props: TableProps<Invoice>) => {
+  const [opened, setOpened] = useState("ninguno");
+  return (
+    <>
+      <Table {...props} onRowClick={(row) => setOpened(row.client)} />
+      <p>Abierto: {opened}</p>
+    </>
+  );
+};
+
+export const ClickableRows: Story = {
+  render: (args) => <ClickableTable {...args} />,
 };
 
 // `footer` dibuja un <tfoot> con los totales, una entrada por `key` de columna.
