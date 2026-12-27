@@ -29,7 +29,9 @@ export const Default: Story = {};
 
 export const Row: Story = { args: { direction: "row", align: "center" } };
 
-export const WideGap: Story = { args: { direction: "row", gap: 6 } };
+export const WideGap: Story = {
+  args: { direction: "row", gap: 6, isWrapped: true },
+};
 
 export const SpaceBetween: Story = {
   args: { direction: "row", justify: "between", align: "center" },
