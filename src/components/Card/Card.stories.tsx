@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../Button/Button";
+import { Stack } from "../Stack/Stack";
 import { Card } from "./Card";
 
 const meta = {
@@ -35,4 +36,24 @@ export const WithIconAndDescription: Story = {
     iconTone: "warning",
     description: "Recarga la extensión si queda en un estado inesperado.",
   },
+};
+
+/** Descripciones de distinto largo, una al lado de la otra: los íconos quedan a la misma altura. */
+export const IconsInARow: Story = {
+  render: () => (
+    <Stack direction="row" gap={3} align="stretch">
+      {["Una línea.", "Una descripción que ocupa varios renglones."].map(
+        (description) => (
+          <Card
+            key={description}
+            title="Copia"
+            icon="⚙"
+            description={description}
+          >
+            Contenido
+          </Card>
+        ),
+      )}
+    </Stack>
+  ),
 };

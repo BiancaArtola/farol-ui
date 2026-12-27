@@ -23,7 +23,7 @@
 
 .header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--farol-space-3);
 }
 

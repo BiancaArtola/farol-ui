@@ -38,6 +38,30 @@ export const UnevenRow: Story = {
   ),
 };
 
+// En el celular entran de a tres por fila y la aclaración queda solo para lectores de pantalla.
+export const CompactOnMobile: Story = {
+  render: () => (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        gridTemplateColumns: "repeat(3, 1fr)",
+      }}
+    >
+      {["Clientes", "Exceden", "Cerca del tope"].map((label) => (
+        <StatCard
+          key={label}
+          label={label}
+          value={138}
+          hint="en el estudio"
+          mobileLayout="compact"
+          onClick={() => undefined}
+        />
+      ))}
+    </div>
+  ),
+};
+
 export const WithHint: Story = { args: { hint: "Este mes" } };
 
 export const Clickable: Story = { args: { onClick: () => undefined } };

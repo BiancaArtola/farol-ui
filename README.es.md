@@ -189,7 +189,7 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - Los textos por defecto de `Modal`, `Dialog`, `Toast`, `Table` y `LoadMore` ahora están en español, como el resto de la librería. Si tu app está en inglés, pasalos: `closeLabel` en `Modal`, `labels` en `DialogProvider`, `closeLabel` y `regionLabel` en `ToastProvider`, `emptyMessage` en `Table`, `buttonLabel` y `formatSummary` en `LoadMore`. Los tests que buscan "Close" o "Dismiss" necesitan el texto nuevo.
 - `Table` con `onRowClick`: las filas reciben el foco del teclado y se abren con Enter o Espacio, y muestran el cursor de mano y un fondo al pasar el mouse. Con `renderRow`, poné `clickableRowProps(onActivate)` en tu `<tr>`.
 - `Table`: en una columna numérica que ordena, la flecha va antes del título, que así queda alineado con los importes. Los estilos de las celdas ya no alcanzan a una tabla anidada en una celda. `density="compact"` es nueva.
-- `StatCard` alinea su contenido arriba y no al medio. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
+- `StatCard` alinea su contenido arriba y no al medio, y `Card` también su ícono. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
 - `TableToolbar`: lo que se escribe en el buscador antes de que termine de cargar una página armada en el servidor ahora llega a `onSearchChange` al montar.
 - `Modal`: en Safari, al cerrar, el foco vuelve al botón que lo abrió.
 - `prompt()` deja el foco en el campo y no en el botón de cerrar.
@@ -197,6 +197,7 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - Nuevo `HelpTip` (un botón "?" con una explicación breve) y `help` en los campos, que lo pone junto a la etiqueta. Si habías puesto un ícono de ayuda dentro de `label`, `help` lo reemplaza y queda fuera del nombre del campo.
 - Nuevo `BottomNav` (secciones fijas abajo en el celular) y `linkComponent` en `BottomNav`, `Navbar`, `Sidebar` y `Breadcrumbs`: pasá el `Link` de Next y cambiar de página ya no recarga.
 - `Table`: `mobileLayout="cards"` convierte cada fila en una tarjeta en el celular. El fondo al pasar el mouse de las filas que se abren pesa menos en la cascada y sale de `--farol-table-row-hover-bg`, así que ahora puede ganar el fondo que les hayas puesto.
+- `StatCard`: `mobileLayout="compact"` la achica en el celular y deja `hint` solo para lectores de pantalla, así entran varias por fila.
 - `labelPosition="side"` en los campos y `variant="header"` en `Tabs`.
 - Nuevo `ConfirmDialog`, que se controla con `open`, y `cancelLabel` en `confirm()` y `prompt()`. En `confirm()` el foco ahora empieza en el botón de cancelar y no en el de cerrar; Enter sigue cancelando.
 - `Tooltip`: Escape lo oculta sin cerrar el `Modal` que lo contiene. El bundler ahora descarta los componentes que no importás: usar solo `Button` pasa de unos 4,5 kB a 0,7 kB de JS (gzip). En `DateRangePicker`, los días del mes anterior y del siguiente se leen con buen contraste.
