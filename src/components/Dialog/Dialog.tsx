@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -14,6 +15,7 @@ import {
 } from "../ConfirmDialog/ConfirmDialog";
 import { Input } from "../Input/Input";
 import { Modal } from "../Modal/Modal";
+import { watchPressedControl } from "../../utils/pressedControl";
 import { DEFAULT_DIALOG_LABELS, type DialogLabels } from "./labels";
 
 export interface ConfirmOptions {
@@ -86,6 +88,8 @@ export const DialogProvider = ({ children, labels }: DialogProviderProps) => {
   // anterior si llega otra mientras hay un diálogo abierto.
   const requestRef = useRef<DialogRequest | null>(null);
   const lastId = useRef(0);
+  // Sus diálogos se montan recién al abrirse, después del clic que hay que recordar.
+  useEffect(watchPressedControl, []);
 
   // Única vía para cerrar: acepta o cancela la solicitud vigente, una sola vez.
   const finish = useCallback((isAccepted: boolean, text = "") => {

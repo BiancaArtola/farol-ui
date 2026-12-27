@@ -58,6 +58,8 @@ export default defineConfig({
     include: ["{src,lint}/**/*.test.{ts,tsx}"],
     exclude: [...configDefaults.exclude, ".claude/worktrees/**"],
     setupFiles: ["./src/test-setup.ts"],
+    // En orden al azar dentro de cada archivo: una prueba que depende de otra falla.
+    sequence: { shuffle: { tests: true } },
     css: { modules: { classNameStrategy: "non-scoped" } },
   },
 });

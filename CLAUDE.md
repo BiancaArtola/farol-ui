@@ -8,7 +8,8 @@ en @docs/DESIGN.md.
 - `npm run verificar`: lint, tipos, tests, build y comprobación de `dist`. Es lo mismo que exige publicar.
 - `npm run build-storybook && npm run historias`: abre todas las historias en un navegador (claro,
   oscuro y celular) y frena por errores de consola, accesibilidad, desborde o desalineaciones. Con
-  `-- table` revisa solo esas. El CI lo corre siempre.
+  `-- table` revisa solo esas. `NAVEGADOR=firefox` o `webkit` (el motor de
+  Safari) cambia el navegador. El CI corre los tres.
 - `npm run deuda`: código duplicado (jscpd, falla arriba del 3 %) y código sin usar (knip).
 - `npm run storybook`: galería en http://localhost:6006.
 - Para comprobar un cambio de principio a fin, usar la skill `verify`.

@@ -190,6 +190,8 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - `Table` con `onRowClick`: las filas reciben el foco del teclado y se abren con Enter o Espacio, y muestran el cursor de mano y un fondo al pasar el mouse. Con `renderRow`, poné `clickableRowProps(onActivate)` en tu `<tr>`.
 - `Table`: en una columna numérica que ordena, la flecha va antes del título, que así queda alineado con los importes. Los estilos de las celdas ya no alcanzan a una tabla anidada en una celda. `density="compact"` es nueva.
 - `StatCard` alinea su contenido arriba y no al medio. `TableToolbar` alinea los controles por abajo cuando un filtro muestra su etiqueta, y apila los campos en el celular. Si tenías CSS para algo de esto, lo podés borrar.
+- `TableToolbar`: lo que se escribe en el buscador antes de que termine de cargar una página armada en el servidor ahora llega a `onSearchChange` al montar.
+- `Modal`: en Safari, al cerrar, el foco vuelve al botón que lo abrió.
 - `prompt()` deja el foco en el campo y no en el botón de cerrar.
 - Nuevo: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` en `Modal` (el contenido y el pie pasan a ser un formulario) y `onConfirm` en `confirm()` (el diálogo espera la acción y muestra su error). `onClearAll` es opcional en `FilterChips`.
 - Nuevo `HelpTip` (un botón "?" con una explicación breve) y `help` en los campos, que lo pone junto a la etiqueta. Si habías puesto un ícono de ayuda dentro de `label`, `help` lo reemplaza y queda fuera del nombre del campo.

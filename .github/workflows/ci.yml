@@ -22,5 +22,12 @@ jobs:
       - run: npm run verificar
       - run: npm run deuda
       - run: npm run build-storybook
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run historias
+      - run: npm run historias
+        env:
+          NAVEGADOR: firefox
+      # El motor de Safari.
+      - run: npm run historias
+        env:
+          NAVEGADOR: webkit
