@@ -15,12 +15,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Dos trabajos: al publicar justo después de subir, GitHub a veces todavía no encuentra el archivo
+# ("No artifacts named github-pages"). Separados, además, se puede repetir solo la publicación.
 jobs:
-  publicar:
+  armar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,5 +31,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static
+
+  publicar:
+    needs: armar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5

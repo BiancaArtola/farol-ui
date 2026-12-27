@@ -44,7 +44,7 @@
   border-bottom: 1px solid var(--farol-color-border);
 }
 
-.table .footer td {
+.table > .footer > :where(tr) > td {
   border-top: 2px solid var(--farol-color-border);
   border-bottom: 0;
   background-color: var(--farol-color-surface);
@@ -64,17 +64,17 @@
 /* `surface` y no un tinte de la marca: el contraste del texto sobre `surface` ya está validado,
    también en paletas propias (ver neutrals.ts). La barra al inicio marca la fila también sin
    distinguir el color del fondo. */
-.table tbody .highlighted td {
+.table > tbody > .highlighted > td {
   background-color: var(--farol-color-surface);
 }
 
-.table tbody .highlighted td:first-child {
+.table > tbody > .highlighted > td:first-child {
   box-shadow: inset 3px 0 0 var(--farol-color-primary);
 }
 
 /* Filas que se abren con clic o teclado (`onRowClick` o `clickableRowProps`). El foco va hacia
    adentro: el contenedor tiene overflow y recortaría un contorno por fuera. */
-.table tbody tr[tabindex="0"] {
+.table > tbody > tr[tabindex="0"] {
   cursor: pointer;
 }
 
@@ -83,7 +83,7 @@
   background-color: var(--farol-table-row-hover-bg, var(--farol-color-surface));
 }
 
-.table tbody tr[tabindex="0"]:focus-visible {
+.table > tbody > tr[tabindex="0"]:focus-visible {
   outline: 2px solid var(--farol-color-focus);
   outline-offset: -2px;
 }
@@ -151,7 +151,7 @@
 }
 
 /* Segunda fila de la cabecera: un campo de búsqueda por columna filtrable. */
-.table thead .filterRow td {
+.table > thead > .filterRow > td {
   background-color: var(--farol-color-surface);
   font-weight: var(--farol-font-weight-normal, 400);
 }
@@ -159,6 +159,10 @@
 .filterInput {
   composes: control from "../Field/Field.module.css";
   min-width: 6rem;
+}
+
+/* Bajo `.table` para ganarle al control compartido, sin depender del orden del CSS empaquetado. */
+.table .filterInput {
   padding: var(--farol-space-1) var(--farol-space-2);
   font-size: var(--farol-font-size-sm);
 }

@@ -1,0 +1,21 @@
+name: Dependencias
+
+# Avisa cuando aparece una vulnerabilidad en una dependencia. Va aparte del CI a propósito: una
+# alerta nueva no tiene que ver con el PR que esté abierto y no debe frenarlo.
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm audit --audit-level=high

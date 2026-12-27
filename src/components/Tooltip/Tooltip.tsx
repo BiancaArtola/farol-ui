@@ -1,11 +1,12 @@
 import {
   cloneElement,
   useId,
+  useRef,
   useState,
-  type KeyboardEvent,
   type ReactElement,
 } from "react";
 import { cx } from "../../utils/classNames";
+import { useDismiss } from "../../utils/useDismiss";
 import styles from "./Tooltip.module.css";
 
 export const TOOLTIP_PLACEMENTS = ["top", "bottom", "left", "right"] as const;
@@ -31,6 +32,7 @@ export const Tooltip = ({
   className,
 }: TooltipProps) => {
   const tooltipId = useId();
+  const anchorRef = useRef<HTMLSpanElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   // Suma el tooltip a lo que el hijo ya tuviera (por ejemplo la ayuda de su campo).
   const describedBy =
@@ -38,22 +40,18 @@ export const Tooltip = ({
       .filter(Boolean)
       .join(" ") || undefined;
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
-    if (event.key === "Escape" && isOpen) {
-      setIsOpen(false);
-    }
-  };
+  // También si se abrió con el mouse, y sin cerrar el Modal que lo contenga.
+  useDismiss(isOpen, anchorRef, () => setIsOpen(false));
 
   return (
     // Los eventos son de ayuda visual sobre un hijo que ya es interactivo; no es un control.
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <span
+      ref={anchorRef}
       className={styles.anchor}
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
       onFocus={() => setIsOpen(true)}
       onBlur={() => setIsOpen(false)}
-      onKeyDown={handleKeyDown}
     >
       {cloneElement(children, { "aria-describedby": describedBy })}
       {isOpen && (

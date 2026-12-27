@@ -81,8 +81,8 @@
 }
 
 /* Las celdas llevan solo el botón del día: sin los bordes y rellenos de las demás tablas. */
-.grid th,
-.grid td {
+.grid > :where(thead, tbody) > :where(tr) > th,
+.grid > :where(thead, tbody) > :where(tr) > td {
   padding: 0;
   border: 0;
   background: transparent;
@@ -91,11 +91,14 @@
   letter-spacing: normal;
 }
 
-.grid th {
+.grid > :where(thead) > :where(tr) > th {
   padding-bottom: var(--farol-space-1);
   font-weight: var(--farol-font-weight-semibold);
   color: var(--farol-color-text-muted);
-  text-transform: capitalize;
+}
+
+.grid > :where(thead) > :where(tr) > th::first-letter {
+  text-transform: uppercase;
 }
 
 .day {
@@ -121,7 +124,6 @@
 
 .outside {
   color: var(--farol-color-text-muted);
-  opacity: 0.55;
 }
 
 .today {

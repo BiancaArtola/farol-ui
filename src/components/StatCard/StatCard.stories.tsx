@@ -26,7 +26,7 @@ export const KpiRow: Story = {
 // Textos de distinto largo: las etiquetas quedan a la misma altura.
 export const UnevenRow: Story = {
   render: () => (
-    <div className="story-grid">
+    <div className="story-grid story-grid-3">
       <StatCard label="Clientes" value={138} hint="en el estudio" />
       <StatCard label="Exceden el tope" value={3} />
       <StatCard

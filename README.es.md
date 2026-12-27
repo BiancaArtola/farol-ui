@@ -197,6 +197,7 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - `Table`: `mobileLayout="cards"` convierte cada fila en una tarjeta en el celular. El fondo al pasar el mouse de las filas que se abren pesa menos en la cascada y sale de `--farol-table-row-hover-bg`, así que ahora puede ganar el fondo que les hayas puesto.
 - `labelPosition="side"` en los campos y `variant="header"` en `Tabs`.
 - Nuevo `ConfirmDialog`, que se controla con `open`, y `cancelLabel` en `confirm()` y `prompt()`. En `confirm()` el foco ahora empieza en el botón de cancelar y no en el de cerrar; Enter sigue cancelando.
+- `Tooltip`: Escape lo oculta sin cerrar el `Modal` que lo contiene. El bundler ahora descarta los componentes que no importás: usar solo `Button` pasa de unos 4,5 kB a 0,7 kB de JS (gzip). En `DateRangePicker`, los días del mes anterior y del siguiente se leen con buen contraste.
 
 ### Actualizar a 0.21
 
@@ -221,6 +222,7 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 npm install
 npm run storybook   # galería de componentes con cambio claro/oscuro en http://localhost:6006 (también publicada en https://biancaartola.github.io/farol-ui/)
 npm run deuda       # código duplicado (jscpd, falla si pasa de 3 %) y código sin uso (knip)
+npm run build-storybook && npm run historias   # abre todas las historias en un navegador: errores de consola, accesibilidad y desborde (antes: npx playwright install chromium)
 npm run verificar   # lint, tipos, tests y build
 ```
 

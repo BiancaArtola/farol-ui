@@ -4,6 +4,7 @@
 }
 
 .tooltip {
+  /* stylelint-disable-next-line farol/panel-fijo -- pendiente: useFloatingPanel no ubica a los costados (left, right) y dentro de una tabla con scroll se recorta. */
   position: absolute;
   z-index: var(--farol-z-popover, 900);
   width: max-content;

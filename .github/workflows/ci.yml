@@ -6,8 +6,10 @@ on:
   pull_request:
 
 jobs:
+  # El nombre es el que exige la protección de main: si cambia, hay que cambiarlo allá también.
   verificar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -15,7 +17,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      # Lo mismo que se corre en local y que exige publicar. No repetir acá sus pasos: cuando
+      # estaban copiados, `comprobar-dist` se sumó a `verificar` y nunca llegó al CI.
+      - run: npm run verificar
+      - run: npm run deuda
+      - run: npm run build-storybook
+      - run: npx playwright install --with-deps chromium
+      - run: npm run historias

@@ -147,6 +147,19 @@ export const Sortable: Story = {
   render: (args) => <SortableTable {...args} />,
 };
 
+// La fila la dibuja la app (p. ej. un componente memoizado): las celdas toman igual los estilos.
+export const CustomRow: Story = {
+  args: {
+    renderRow: (row) => (
+      <tr key={row.id}>
+        <td>{row.client}</td>
+        <td>{row.total}</td>
+        <td>{row.status}</td>
+      </tr>
+    ),
+  },
+};
+
 const FilterableTable = (args: Story["args"]) => {
   const [filters, setFilters] = useState<ColumnFilters>({});
   const filterableColumns = columns.map((column) => ({

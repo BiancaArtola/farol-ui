@@ -42,9 +42,15 @@ export const UserMenu = ({
       <button type="button" className={styles.trigger} aria-label={name}>
         <Avatar name={name} size="sm" />
         {!hideName && <span className={styles.name}>{name}</span>}
-        <span className={styles.caret} aria-hidden="true">
-          ▾
-        </span>
+        <svg
+          className={styles.caret}
+          viewBox="0 0 10 6"
+          width="10"
+          height="6"
+          aria-hidden="true"
+        >
+          <path d="M0 0h10L5 6z" fill="currentColor" />
+        </svg>
       </button>
     }
   />

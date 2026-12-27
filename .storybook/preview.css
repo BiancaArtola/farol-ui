@@ -47,6 +47,13 @@
   max-width: 40rem;
 }
 
+/* Tarjetas lado a lado, como en una pantalla real; en el celular, una debajo de la otra. */
+@media (width >= 40rem) {
+  .story-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* Cada preset se aplica solo a su recuadro (con style), así se comparan lado a lado. */
 .story-presets {
   display: grid;
