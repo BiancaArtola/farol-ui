@@ -50,6 +50,15 @@ export const MEDIDAS = [
       ),
   },
   {
+    // 0.21: Card centraba el ícono con el texto y, según el largo de la descripción, cada uno quedaba a otra altura.
+    historia: "components-card--icons-in-a-row",
+    mensaje: "los íconos de las tarjetas no están a la misma altura",
+    medir: () =>
+      [...document.querySelectorAll('.story-frame [class*="_icon_"]')].map(
+        (icono) => icono.getBoundingClientRect().top,
+      ),
+  },
+  {
     // 0.4.0: Card atenuaba todo su contenido, también los formularios y tablas que llevara adentro.
     historia: "components-card--default",
     mensaje: "el contenido de la tarjeta no tiene el color del texto",
