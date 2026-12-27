@@ -11,7 +11,7 @@ description: Comprobar de principio a fin un cambio en farol-ui (verificación a
 
 Si cambió un componente o un estilo, también `npm run build-storybook && npm run historias` (pide
 una vez `npx playwright install chromium`, o `CHROMIUM_PATH` con uno ya instalado). Revisa consola,
-accesibilidad y desborde de todas las historias; no reemplaza mirar las afectadas.
+accesibilidad y desborde de todas las historias; no reemplaza mirar las afectadas. Con `NAVEGADOR=firefox` o `NAVEGADOR=webkit` usa esos motores.
 
 ## 2. Visual (si cambió algo que se ve o se usa)
 

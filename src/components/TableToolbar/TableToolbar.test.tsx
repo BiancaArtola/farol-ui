@@ -1,5 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { TableToolbar } from "./TableToolbar";
 
@@ -90,5 +92,43 @@ describe("TableToolbar sin buscador", () => {
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Todos" })).toBeInTheDocument();
     expect(screen.getByText("3 filas")).toBeInTheDocument();
+  });
+});
+
+// Caso real (Cota): en una conexión lenta se escribía en el buscador antes de que cargara la página;
+// el texto quedaba a la vista y la lista, sin filtrar.
+describe("TableToolbar armada en el servidor", () => {
+  const Page = ({ onSearch }: { onSearch: (value: string) => void }) => {
+    const [search, setSearch] = useState("");
+    return (
+      <TableToolbar
+        searchLabel="Buscar cliente"
+        searchValue={search}
+        onSearchChange={(value) => {
+          setSearch(value);
+          onSearch(value);
+        }}
+      />
+    );
+  };
+
+  const hydrate = (typed: string) => {
+    const onSearch = vi.fn();
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(<Page onSearch={onSearch} />);
+    container.querySelector("input")!.value = typed;
+    render(<Page onSearch={onSearch} />, { container, hydrate: true });
+    return { onSearch };
+  };
+
+  it("busca lo que se escribió antes de que cargara la página", () => {
+    const { onSearch } = hydrate("ana");
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith("ana");
+    expect(screen.getByRole("searchbox")).toHaveValue("ana");
+  });
+
+  it("si no se escribió nada, no avisa", () => {
+    expect(hydrate("").onSearch).not.toHaveBeenCalled();
   });
 });

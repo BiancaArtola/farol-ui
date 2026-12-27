@@ -64,4 +64,48 @@ export const MEDIDAS = [
           .reduce((suma, canal) => suma + canal, 0),
       ),
   },
+  {
+    // La flecha nativa del Select quedaba pegada al borde: se dibuja propia, con su espacio.
+    historia: "components-select--default",
+    mensaje: "la flecha del Select no es la propia o no tiene lugar",
+    medir: () => {
+      const estilo = getComputedStyle(document.querySelector("select"));
+      const esPropia =
+        estilo.appearance === "none" && estilo.backgroundImage !== "none";
+      const sobraLugar =
+        parseFloat(estilo.paddingRight) > parseFloat(estilo.paddingLeft) + 8;
+      return [Number(esPropia && sobraLugar) * 100, 100];
+    },
+  },
+  {
+    // El nombre del archivo salía dos veces: el del navegador, cortado, y el de la lista.
+    historia: "components-fileupload--default",
+    mensaje: "se ve el texto nativo del selector de archivos (tamaño de letra)",
+    medir: () => [
+      parseFloat(
+        getComputedStyle(document.querySelector('input[type="file"]')).fontSize,
+      ),
+      0,
+    ],
+  },
+  {
+    // `click()` no da el foco, igual que un clic en Safari: el diálogo no sabía a quién devolverlo.
+    historia: "components-modal--dialog",
+    mensaje: "al cerrar el diálogo, el foco no vuelve al botón que lo abrió",
+    medir: async () => {
+      const cuadro = () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+      const boton = document.querySelector(".story-frame button");
+      boton.click();
+      await cuadro();
+      const abrio = document.querySelector('[role="dialog"]') !== null;
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      await cuadro();
+      const volvio = document.activeElement === boton;
+      boton.blur();
+      return [Number(abrio && volvio) * 100, 100];
+    },
+  },
 ];
