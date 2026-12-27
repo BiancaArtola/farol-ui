@@ -154,3 +154,38 @@ describe("FileUpload: aspecto de zona de arrastre", () => {
     );
   });
 });
+
+// Caso real: al arrastrar un archivo hay que ver dónde soltarlo, y la marca no puede quedar puesta.
+describe("FileUpload al arrastrar", () => {
+  const renderZone = (disabled = false) => {
+    const onChange = vi.fn();
+    render(
+      <FileUpload label="Cobros" disabled={disabled} onChange={onChange} />,
+    );
+    const zone = screen.getByLabelText("Cobros").parentElement!;
+    return { onChange, zone };
+  };
+
+  it("marca la zona y la desmarca al salir o al soltar", () => {
+    const { onChange, zone } = renderZone();
+    fireEvent.dragOver(zone);
+    expect(zone.className).toMatch(/dragging/);
+    fireEvent.dragLeave(zone);
+    expect(zone.className).not.toMatch(/dragging/);
+    fireEvent.dragOver(zone);
+    fireEvent.drop(zone, { dataTransfer: { files: [pdf()] } });
+    expect(zone.className).not.toMatch(/dragging/);
+    expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it("deshabilitada no se marca ni recibe el archivo, y el navegador no lo abre", () => {
+    const { onChange, zone } = renderZone(true);
+    fireEvent.dragOver(zone);
+    expect(zone.className).not.toMatch(/dragging/);
+    // `fireEvent` devuelve false si se frenó lo que haría el navegador: abrir el archivo.
+    expect(fireEvent.drop(zone, { dataTransfer: { files: [pdf()] } })).toBe(
+      false,
+    );
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});

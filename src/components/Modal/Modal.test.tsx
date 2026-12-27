@@ -433,3 +433,34 @@ describe("Modal con onSubmit", () => {
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 });
+
+// Caso real: Safari no le da el foco a un botón al hacerle clic. Al cerrar, el foco se perdía y
+// quien sigue con el teclado volvía al principio de la página. `fireEvent.click` tampoco lo da.
+describe("Modal abierto desde un botón sin foco (Safari)", () => {
+  it("al cerrar, el foco va al botón que lo abrió", () => {
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "Abrir" });
+    fireEvent.click(opener);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(opener).toHaveFocus();
+  });
+
+  it("si ese botón ya no está, no falla", () => {
+    const { rerender } = render(
+      <>
+        <button>Abrir</button>
+        <Modal open={false} onClose={vi.fn()} title="Detalle">
+          Texto
+        </Modal>
+      </>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Abrir" }));
+    rerender(
+      <Modal open onClose={vi.fn()} title="Detalle">
+        Texto
+      </Modal>,
+    );
+    expect(() => rerender(<p>Listo</p>)).not.toThrow();
+  });
+});

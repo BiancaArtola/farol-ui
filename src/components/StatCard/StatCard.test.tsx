@@ -43,6 +43,22 @@ describe("StatCard", () => {
     expect(container.querySelector("[aria-pressed]")).toBeNull();
   });
 
+  // Caso real: en el celular la aclaración se oculta a la vista para que entren varias tarjetas
+  // por fila; tiene que seguir en el nombre del botón para quien usa un lector de pantalla.
+  it("compacta en el celular, la aclaración sigue en el nombre del botón", () => {
+    render(
+      <StatCard
+        label="Cerca del tope"
+        value={12}
+        hint="entre 85 % y 100 %"
+        mobileLayout="compact"
+        onClick={vi.fn()}
+      />,
+    );
+    const boton = screen.getByRole("button", { name: /entre 85 % y 100 %/ });
+    expect(boton.className).toContain("compact");
+  });
+
   // Caso real: el ícono de "Listos" va en verde y el de "Excluidos" en gris, no todos azules.
   it("el ícono toma el color del tono", () => {
     render(

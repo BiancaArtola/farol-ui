@@ -62,3 +62,27 @@
 .hint {
   composes: hint from "../../styles/text.module.css";
 }
+
+@media (width < 40rem) {
+  .compact {
+    padding: var(--farol-space-2);
+  }
+
+  .compact .value {
+    font-size: var(--farol-font-size-xl, 1.5rem);
+  }
+
+  /* Oculto a la vista, pero sigue en el nombre del botón. */
+  .compact .hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .compact .text {
+    position: relative;
+  }
+}

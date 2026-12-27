@@ -16,6 +16,11 @@ export interface StatCardProps {
   onClick?: () => void;
   /** Con `onClick`: marca el filtro puesto (resalta la tarjeta y se anuncia como presionada). */
   isActive?: boolean;
+  /**
+   * En el celular (menos de 40rem). `"compact"` achica el relleno y el número y deja `hint` solo
+   * para lectores de pantalla: así entran varias por fila antes de la lista que resumen.
+   */
+  mobileLayout?: "normal" | "compact";
   className?: string;
 }
 
@@ -27,6 +32,7 @@ export const StatCard = ({
   tone = "info",
   onClick,
   isActive = false,
+  mobileLayout = "normal",
   className,
 }: StatCardProps) => {
   const content = (
@@ -44,21 +50,24 @@ export const StatCard = ({
     </>
   );
 
+  const cardClassName = cx(
+    styles.card,
+    mobileLayout === "compact" && styles.compact,
+    onClick && styles.interactive,
+    onClick && isActive && styles.active,
+    className,
+  );
+
   return onClick ? (
     <button
       type="button"
-      className={cx(
-        styles.card,
-        styles.interactive,
-        isActive && styles.active,
-        className,
-      )}
+      className={cardClassName}
       aria-pressed={isActive}
       onClick={onClick}
     >
       {content}
     </button>
   ) : (
-    <div className={cx(styles.card, className)}>{content}</div>
+    <div className={cardClassName}>{content}</div>
   );
 };

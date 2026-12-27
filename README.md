@@ -190,11 +190,14 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - `Table` with `onRowClick`: rows take keyboard focus and open with Enter or Space, and show a pointer and a hover background. With `renderRow`, spread `clickableRowProps(onActivate)` on your `<tr>`.
 - `Table`: in a sortable numeric column the arrow goes before the title, so the title lines up with the amounts. Its cell styles no longer reach tables nested inside a cell. `density="compact"` is new.
 - `StatCard` aligns its content to the top, not the middle, and so does the icon of `Card`. `TableToolbar` lines up its controls at the bottom when a filter shows its label, and stacks the fields on phones. If you had CSS for any of this, you can delete it.
+- `TableToolbar`: text typed in the search box before a server-rendered page finishes loading now reaches `onSearchChange` on mount.
+- `Modal`: in Safari, closing it returns the focus to the button that opened it.
 - `prompt()` puts the focus on the field instead of the close button.
 - New: `TextLink`, `ToggleChip`, `DateInput`, `onSubmit` in `Modal` (content and footer become a form) and `onConfirm` in `confirm()` (the dialog waits for the action and shows its error). `onClearAll` is optional in `FilterChips`.
 - New `HelpTip` (a "?" button with a short explanation) and `help` in the fields, which puts it next to the label. If you added a help icon inside `label`, `help` replaces it and keeps it out of the field name.
 - New `BottomNav` (sections fixed at the bottom on phones) and `linkComponent` in `BottomNav`, `Navbar`, `Sidebar` and `Breadcrumbs`: pass Next's `Link` and changing page no longer reloads.
 - `Table`: `mobileLayout="cards"` turns each row into a card on phones. The hover background of clickable rows has less specificity and reads `--farol-table-row-hover-bg`, so your own row background may now win.
+- `StatCard`: `mobileLayout="compact"` makes it smaller on phones, with `hint` only for screen readers, so several fit in a row.
 - `labelPosition="side"` in the fields and `variant="header"` in `Tabs`.
 - New `ConfirmDialog`, controlled with `open`, and `cancelLabel` in `confirm()` and `prompt()`. In `confirm()` the focus now starts on the cancel button instead of the close button; Enter still cancels.
 - `Tooltip`: Escape hides it without closing the `Modal` that contains it. Components you do not import are now dropped by the bundler: importing only `Button` goes from about 4.5 kB to 0.7 kB of JS (gzip). In `DateRangePicker`, the days of the previous and next month have readable contrast.

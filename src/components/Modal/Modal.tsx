@@ -15,6 +15,7 @@ import { CloseButton } from "../CloseButton/CloseButton";
 import { getFocusableElements, trapTabKey } from "../../utils/focus";
 import { lockScroll } from "../../utils/scrollLock";
 import { focusTopModal, pushModal } from "../../utils/modalStack";
+import { findOpener, watchPressedControl } from "../../utils/pressedControl";
 import styles from "./Modal.module.css";
 
 // El Modal que contiene a otro: así la pila sabe que el de adentro va encima (ver modalStack).
@@ -85,6 +86,8 @@ export const Modal = ({
     onCloseRef.current = onClose;
   });
 
+  useEffect(watchPressedControl, []);
+
   // Al abrir: guarda quién tenía el foco, lo mueve adentro, bloquea el scroll de fondo (lockScroll) y
   // escucha Escape y Tab a nivel de documento (el diálogo no es un elemento interactivo). Con
   // varios abiertos, solo el de arriba de la pila responde (ver modalStack).
@@ -109,7 +112,7 @@ export const Modal = ({
       ).focus();
     const backdrop = dialog.parentElement as HTMLElement;
     const stackEntry = pushModal(stackToken, parentToken, {
-      opener: document.activeElement as HTMLElement | null,
+      opener: findOpener(),
       recoverFocus: () => {
         if (!dialog.contains(document.activeElement)) {
           focusInitialElement();

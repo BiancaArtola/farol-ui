@@ -7,15 +7,17 @@
 //
 // Se corre después de `npm run build-storybook`. Para revisar solo algunas: `npm run historias -- table`.
 // CHROMIUM_PATH usa un Chromium ya instalado en vez del de `npx playwright install chromium`.
+// NAVEGADOR elige el motor: chromium (por defecto), firefox o webkit, el de Safari.
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import * as navegadores from "playwright";
 import { MEDIDAS } from "./medidas.mjs";
 
 const CARPETA = join(import.meta.dirname, "..", "storybook-static");
 const PAGINAS_A_LA_VEZ = 4;
+const NAVEGADOR = process.env.NAVEGADOR || "chromium";
 const MARGEN_PX = 1;
 const ESPERA_MAXIMA_MS = 15_000;
 const ESCRITORIO = { width: 1280, height: 800 };
@@ -157,6 +159,9 @@ const AXE = await readFile(
   "utf8",
 );
 const filtro = process.argv[2] ?? "";
+if (!["chromium", "firefox", "webkit"].includes(NAVEGADOR)) {
+  throw new Error(`NAVEGADOR no reconocido: ${NAVEGADOR}`);
+}
 const indice = JSON.parse(await readFile(join(CARPETA, "index.json"), "utf8"));
 // Una medida cuya historia ya no existe dejaría de correr sin que nadie se entere.
 for (const { historia } of MEDIDAS) {
@@ -172,8 +177,9 @@ if (historias.length === 0) {
 }
 
 const servidor = await servir();
-const navegador = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
+const navegador = await navegadores[NAVEGADOR].launch({
+  executablePath:
+    (NAVEGADOR === "chromium" && process.env.CHROMIUM_PATH) || undefined,
 });
 const pendientes = [...historias];
 const problemas = [];
@@ -201,6 +207,6 @@ if (problemas.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `${historias.length} historias revisadas en ${VISTAS.length} vistas, sin problemas.`,
+    `${NAVEGADOR}: ${historias.length} historias revisadas en ${VISTAS.length} vistas, sin problemas.`,
   );
 }
