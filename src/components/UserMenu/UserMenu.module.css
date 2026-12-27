@@ -29,6 +29,6 @@
 }
 
 .caret {
-  font-size: 0.75em;
+  flex: none;
   color: var(--farol-color-text-muted);
 }

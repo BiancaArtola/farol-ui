@@ -6,6 +6,9 @@ en @docs/DESIGN.md.
 ## Comandos
 
 - `npm run verificar`: lint, tipos, tests, build y comprobación de `dist`. Es lo mismo que exige publicar.
+- `npm run build-storybook && npm run historias`: abre todas las historias en un navegador (claro,
+  oscuro y celular) y frena por errores de consola, accesibilidad, desborde o desalineaciones. Con
+  `-- table` revisa solo esas. El CI lo corre siempre.
 - `npm run deuda`: código duplicado (jscpd, falla arriba del 3 %) y código sin usar (knip).
 - `npm run storybook`: galería en http://localhost:6006.
 - Para comprobar un cambio de principio a fin, usar la skill `verify`.
@@ -19,6 +22,12 @@ en @docs/DESIGN.md.
   "Upgrading to X" en los README.
 - Componente nuevo: carpeta en `src/components/<Nombre>/` con `.tsx`, `.module.css`,
   `.test.tsx` y `.stories.tsx`.
+- Un error que llegó a publicarse se corrige junto con el chequeo que lo habría frenado, lo más
+  arriba posible de esta lista: tipo, regla de lint (`eslint.config.js`, `lint/stylelint-farol.js`,
+  con su caso en `lint/lint.test.ts`), test que recorra todos los componentes (`src/capas.test.tsx`,
+  `src/docs.test.ts`), paquete armado (`scripts/comprobar-dist.mjs`) o historia en el navegador
+  (`scripts/medidas.mjs`). Comprobar que falla con el error puesto de nuevo.
+- Una capa flotante nueva se suma a `CAPAS` en `src/capas.test.tsx`.
 - `typescript` es un alias de TypeScript 6 (para `typescript-eslint`) y `tsc` viene de
   TypeScript 7: es a propósito.
 - No publicar ni crear etiquetas `v*` sin pedido explícito: la etiqueta publica en npm.

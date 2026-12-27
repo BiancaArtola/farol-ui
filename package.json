@@ -46,7 +46,7 @@
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . --max-warnings 0 && stylelint \"**/*.css\" && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
     "deuda": "jscpd && knip",
@@ -54,7 +54,8 @@
     "verificar": "npm run lint && npm run typecheck && npm run test && npm run build && npm run comprobar-dist",
     "prepublishOnly": "npm run verificar",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "historias": "node scripts/revisar-historias.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -73,6 +74,7 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
     "eslint": "^10.15.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -80,10 +82,13 @@
     "jscpd": "^5.4.3",
     "jsdom": "^31.0.1",
     "knip": "^6.47.0",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.5",
+    "stylelint": "^18.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.3.8",

@@ -9,6 +9,10 @@ description: Comprobar de principio a fin un cambio en farol-ui (verificación a
 
 `npm run verificar`. Arreglar todo lo que falle, sea o no del cambio.
 
+Si cambió un componente o un estilo, también `npm run build-storybook && npm run historias` (pide
+una vez `npx playwright install chromium`, o `CHROMIUM_PATH` con uno ya instalado). Revisa consola,
+accesibilidad y desborde de todas las historias; no reemplaza mirar las afectadas.
+
 ## 2. Visual (si cambió algo que se ve o se usa)
 
 1. Levantar Storybook con `preview_start` y el nombre `storybook` (`.claude/launch.json`).

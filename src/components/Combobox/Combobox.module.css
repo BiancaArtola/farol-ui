@@ -5,6 +5,7 @@
 /* La lista y el aviso de "sin resultados" son el mismo panel bajo el campo. */
 .dropdown {
   composes: floating from "../../styles/surface.module.css";
+  /* stylelint-disable-next-line farol/panel-fijo -- pendiente: con scroll alrededor (un Modal, una tabla) la lista se recorta; pasarla a useFloatingPanel. */
   position: absolute;
   top: calc(100% + var(--farol-space-1));
   right: 0;

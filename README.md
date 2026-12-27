@@ -197,6 +197,7 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - `Table`: `mobileLayout="cards"` turns each row into a card on phones. The hover background of clickable rows has less specificity and reads `--farol-table-row-hover-bg`, so your own row background may now win.
 - `labelPosition="side"` in the fields and `variant="header"` in `Tabs`.
 - New `ConfirmDialog`, controlled with `open`, and `cancelLabel` in `confirm()` and `prompt()`. In `confirm()` the focus now starts on the cancel button instead of the close button; Enter still cancels.
+- `Tooltip`: Escape hides it without closing the `Modal` that contains it. Components you do not import are now dropped by the bundler: importing only `Button` goes from about 4.5 kB to 0.7 kB of JS (gzip). In `DateRangePicker`, the days of the previous and next month have readable contrast.
 
 ### Upgrading to 0.21
 
@@ -222,6 +223,7 @@ npm install
 npm run storybook   # component gallery with a light/dark switch at http://localhost:6006 (also published at https://biancaartola.github.io/farol-ui/)
 npm run verificar   # lint, typecheck, tests and build
 npm run deuda       # duplicated code (jscpd, fails above 3%) and unused code (knip)
+npm run build-storybook && npm run historias   # opens every story in a browser: console errors, accessibility and overflow (first: npx playwright install chromium)
 ```
 
 TypeScript is installed twice on purpose: `typescript` is an alias of TypeScript 6 (the one `typescript-eslint` supports) and `@typescript/native` is TypeScript 7, which provides the `tsc` binary. `eslint-plugin-jsx-a11y` does not declare ESLint 10 support yet, so `package.json` has an `overrides` entry; the tests and lint keep working with it. Remove both when the packages catch up.
