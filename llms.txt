@@ -29,6 +29,8 @@ Rules that apply to every component:
 - Presets: `farolTheme`, `tealTheme`, `violetTheme` (brand only) and `editorialTheme`, `softTheme`, `technicalTheme` (complete styles). Their fonts have system fallbacks; the app must load the web fonts itself.
 - A zone with another theme works on any element: `<section data-theme="light">` inside a dark page (previews, docs, an inverted card). The shipped CSS keeps native `light-dark()` (Chrome 123+, Firefox 120+, Safari 17.5+); if your own build lowers CSS for older browsers it may flatten it to `:root` and zones stop working.
 - `useTheme()` returns `{ preference, theme, setPreference, toggleTheme }` and only works inside `ThemeProvider`.
+- To avoid a flash of the wrong theme with server rendering, put `getThemeInitScript(storageKey?)` in a `<script>` inside `<head>`.
+- Other pure helpers: `normalizeSearchText(text)` (lowercase, no accents), `filterOptions(options, query)` (the `Combobox` filtering, over `{ label }` items), `getInitials(name)` (as in `Avatar`), `getPageItems(page, pageCount, siblings?)` (page numbers and ellipses, as in `Pagination`).
 
 ## Buttons and display
 

@@ -6,7 +6,7 @@ Accessible React components in blue, with light and dark mode. Small, typed and 
 
 - **Accessible by default:** labelled fields, keyboard navigation, focus management and visible focus. Color pairs are checked against WCAG AA contrast in both themes by the test suite.
 - **Light and dark from one source:** every color is declared once with CSS `light-dark()`. It follows the system theme, or you can force it.
-- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 23 kB of JS (minified) and 7.4 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
+- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 25 kB of JS (minified) and 8.8 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
 - **Peer dependencies only:** React 18 or newer.
 - **Ready for AI assistants:** the package ships `llms.txt` (`node_modules/farol-ui/llms.txt`), a compact catalog of components, props and common mistakes.
 
@@ -179,6 +179,15 @@ Colors, spacing, radii and font sizes are CSS variables prefixed with `--farol-`
 ```
 
 Force a theme on the whole page or on one container with `data-theme="light"` or `data-theme="dark"`.
+
+## Helpers
+
+The logic behind the components is exported as plain functions, with no DOM, so it also works in a Server Component (import it from `farol-ui`):
+
+- Tables: `sortRows`, `nextSort`, `filterRows`, `setColumnFilter`; `clickableRowProps` and `tableCellProps` for your own rows with `renderRow`.
+- Dates: `toIsoDate`, `parseIsoDate`, `isInRange`, `serializeDateRange`, `parseDateRange`; `formatDateText` and `parseDateText` convert between ISO and dd/mm/yyyy.
+- Files: `validateFiles`, `matchesAccept`, `formatFileSize`.
+- Search and text: `normalizeSearchText` (lowercase, no accents), `filterOptions`, `getInitials`, `getPageItems(page, pageCount)`.
 
 ## Browser support
 

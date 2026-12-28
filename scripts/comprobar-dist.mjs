@@ -8,6 +8,9 @@ import { build } from "vite";
 /** Lo que pesa importar solo `Button`, comprimido. Subirlo a propósito, no para que pase. */
 const MAXIMO_BUTTON_BYTES = 1_500;
 
+/** Cuánto pueden alejarse los pesos de los README de los reales antes de actualizarlos. */
+const MARGEN_PESO = 0.05;
+
 const ruta = (archivo) =>
   fileURLToPath(import.meta.resolve(`../dist/${archivo}`));
 const leer = (archivo) => readFileSync(ruta(archivo), "utf8");
@@ -49,35 +52,58 @@ exigir(
 
 // Una app se lleva solo lo que usa (hasta la 0.21.0 importar `Button` traía los seis temas, y hasta
 // la 0.21.1 todos los campos).
-const ENTRADA = "virtual:solo-button";
-const { output } = await build({
-  configFile: false,
-  logLevel: "silent",
-  plugins: [
-    {
-      name: "solo-button",
-      resolveId: (id) => (id === ENTRADA ? id : null),
-      load: (id) =>
-        id === ENTRADA
-          ? `export { Button } from ${JSON.stringify(ruta("farol-ui.js"))};`
-          : null,
+/** Lo que pesa una app que importa `que` de la librería, minificado y comprimido. */
+const pesoAlImportar = async (que) => {
+  const ENTRADA = "virtual:entrada";
+  const { output } = await build({
+    configFile: false,
+    logLevel: "silent",
+    plugins: [
+      {
+        name: "entrada",
+        resolveId: (id) => (id === ENTRADA ? id : null),
+        load: (id) =>
+          id === ENTRADA
+            ? `export ${que} from ${JSON.stringify(ruta("farol-ui.js"))};`
+            : null,
+      },
+    ],
+    build: {
+      write: false,
+      minify: true,
+      rollupOptions: {
+        input: ENTRADA,
+        preserveEntrySignatures: "strict",
+        external: [/^react/],
+      },
     },
-  ],
-  build: {
-    write: false,
-    minify: true,
-    rollupOptions: {
-      input: ENTRADA,
-      preserveEntrySignatures: "strict",
-      external: [/^react/],
-    },
-  },
-});
-const peso = gzipSync(output[0].code).length;
+  });
+  return gzipSync(output[0].code).length;
+};
+
+const peso = await pesoAlImportar("{ Button }");
 exigir(
   peso <= MAXIMO_BUTTON_BYTES,
   `Importar solo Button pesa ${peso} bytes (máximo ${MAXIMO_BUTTON_BYTES}): algo del módulo se ejecuta al importarse y el bundler no lo puede descartar. Suele faltar /* @__PURE__ */.`,
 );
+
+// El peso que anuncian los README (en la 0.22 decían 23 y 7,4 kB cuando ya eran 25 y 8,8).
+const reales = {
+  JS: (await pesoAlImportar("*")) / 1000,
+  CSS: gzipSync(css).length / 1000,
+};
+for (const archivo of ["README.md", "README.es.md"]) {
+  const texto = readFileSync(new URL(`../${archivo}`, import.meta.url), "utf8");
+  for (const [tipo, real] of Object.entries(reales)) {
+    const dicho = texto.match(
+      new RegExp(`([\\d.,]+) kB (?:of|de) ${tipo}\\b`),
+    )?.[1];
+    exigir(
+      Math.abs(Number(dicho?.replace(",", ".")) - real) <= real * MARGEN_PESO,
+      `${archivo} dice ${dicho} kB de ${tipo} y son ${real.toFixed(1)} kB (gzip).`,
+    );
+  }
+}
 
 if (errores.length > 0) throw new Error(errores.join("\n"));
 console.log(`dist en orden (solo Button: ${peso} bytes).`);
