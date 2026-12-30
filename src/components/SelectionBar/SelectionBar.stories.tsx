@@ -60,3 +60,19 @@ export const FijaAlRecorrerLaLista: Story = {
   args: { isSticky: true },
   render: (args) => <ListaConBarra {...args} />,
 };
+
+export const Angosta: Story = {
+  render: (args) => (
+    <div style={{ width: "23.5rem", maxWidth: "100%" }}>
+      <SelectionBar
+        {...args}
+        formatCount={(count) => `${count} clientes elegidos`}
+        clearLabel="Desmarcar"
+      >
+        <Button size="sm" variant="danger">
+          Borrar 3 clientes
+        </Button>
+      </SelectionBar>
+    </div>
+  ),
+};

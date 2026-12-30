@@ -11,6 +11,8 @@
 }
 
 .label {
+  /* Aunque la app deje cortar cualquier palabra, la etiqueta no baja de su palabra más larga. */
+  overflow-wrap: break-word;
   font-size: var(--farol-font-size-sm);
   color: var(--farol-color-text-muted);
 }
