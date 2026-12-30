@@ -1,0 +1,44 @@
+.announcement {
+  composes: visuallyHidden from "../../styles/a11y.module.css";
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--farol-space-2) var(--farol-space-3);
+  padding: var(--farol-space-2) var(--farol-space-3);
+  font-family: var(--farol-font-family, inherit);
+  color: var(--farol-color-text);
+  background-color: var(--farol-color-surface);
+  border: 1px solid var(--farol-color-primary);
+  border-radius: var(--farol-radius-md);
+}
+
+.sticky {
+  position: sticky;
+  bottom: calc(var(--farol-bottom-nav-height) + var(--farol-space-3));
+  /* Debajo de menús, diálogos y avisos. */
+  z-index: calc(var(--farol-z-popover, 900) - 100);
+  box-shadow: var(--farol-shadow-md);
+}
+
+.count {
+  font-size: var(--farol-font-size-sm);
+  font-weight: var(--farol-font-weight-semibold);
+  color: var(--farol-color-primary);
+}
+
+.actions {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--farol-space-2);
+}
+
+/* Al final de la fila, también cuando baja a la segunda en el celular. */
+.clear {
+  margin-left: auto;
+}

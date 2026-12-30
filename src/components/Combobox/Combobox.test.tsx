@@ -139,4 +139,60 @@ describe("Combobox", () => {
     await user.tab();
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
   });
+
+  it("un clic en el campo abre la lista", async () => {
+    render(<Controlled />);
+    await userEvent.click(screen.getByRole("combobox"));
+    expect(screen.getAllByRole("option")).toHaveLength(4);
+  });
+
+  it("al vaciar el texto avisa con `onClear` y Enter no elige otra", async () => {
+    const user = userEvent.setup();
+    const onClear = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <Combobox
+        label="Provincia"
+        options={options}
+        value="sl"
+        onChange={onChange}
+        onClear={onClear}
+      />,
+    );
+    await user.clear(screen.getByRole("combobox"));
+    expect(onClear).toHaveBeenCalledOnce();
+    await user.keyboard("{Enter}");
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("con `name` el formulario envía el valor, no el texto", () => {
+    render(
+      <form aria-label="Alta">
+        <Combobox
+          label="Provincia"
+          name="provincia"
+          options={options}
+          value="sl"
+          onChange={() => undefined}
+        />
+      </form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form");
+    expect([...new FormData(form)]).toEqual([["provincia", "sl"]]);
+  });
+
+  it("con `maxOptions` dibuja las primeras y avisa cuántas faltan", async () => {
+    render(
+      <Combobox
+        label="Provincia"
+        options={options}
+        value={null}
+        onChange={() => undefined}
+        maxOptions={3}
+      />,
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    expect(screen.getByText(/^1 más/)).toBeInTheDocument();
+  });
 });

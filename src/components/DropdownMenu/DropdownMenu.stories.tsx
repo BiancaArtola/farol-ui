@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Avatar } from "../Avatar/Avatar";
 import { Button } from "../Button/Button";
 import { DropdownMenu } from "./DropdownMenu";
 
@@ -34,5 +35,30 @@ export const Default: Story = {
 
 export const AlineadoALaDerecha: Story = {
   args: { placement: "bottom-end" },
+  decorators: Default.decorators,
+};
+
+export const ConIconoYDetalle: Story = {
+  args: {
+    label: "Emisor",
+    trigger: <Button variant="secondary">Juan Perez</Button>,
+    items: [
+      {
+        id: "juan",
+        label: "Juan Perez",
+        icon: <Avatar name="Juan Perez" size="sm" />,
+        description: "20-12345678-6",
+        isCurrent: true,
+        onSelect: noop,
+      },
+      {
+        id: "ana",
+        label: "Ana Gómez",
+        icon: <Avatar name="Ana Gómez" size="sm" />,
+        description: "Sin CUIT",
+        onSelect: noop,
+      },
+    ],
+  },
   decorators: Default.decorators,
 };

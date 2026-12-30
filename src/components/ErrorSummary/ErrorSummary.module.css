@@ -1,0 +1,9 @@
+.list {
+  margin: 0;
+  padding-left: var(--farol-space-5);
+}
+
+/* Dentro del aviso, el color de los enlaces no contrasta con el fondo rojo. */
+.list .link {
+  color: inherit;
+}

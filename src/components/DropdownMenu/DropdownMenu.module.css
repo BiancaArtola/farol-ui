@@ -6,6 +6,9 @@
 }
 
 .item {
+  display: flex;
+  align-items: center;
+  gap: var(--farol-space-2);
   width: 100%;
   padding: var(--farol-space-2) var(--farol-space-3);
   font: inherit;
@@ -16,6 +19,31 @@
   border: 0;
   border-radius: var(--farol-radius-sm);
   cursor: pointer;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+}
+
+.description {
+  composes: hint from "../../styles/text.module.css";
+  display: block;
+  font-weight: var(--farol-font-weight-normal, 400);
 }
 
 .item:hover:not(:disabled),

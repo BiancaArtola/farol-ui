@@ -10,6 +10,7 @@ import {
   HelpTip,
   Input,
   Modal,
+  MultiCombobox,
   Popover,
   Table,
   Tooltip,
@@ -39,8 +40,6 @@ interface Capa {
   elemento: ReactNode;
   /** Botón o campo que la abre, y al que vuelve el foco. */
   disparador: () => HTMLElement;
-  /** Tecla que la abre, si el clic en el disparador no alcanza. */
-  tecla?: string;
   /** Lo que se ve solo con la capa abierta. */
   contenido: () => HTMLElement | null;
 }
@@ -115,7 +114,19 @@ const CAPAS: Capa[] = [
       />
     ),
     disparador: () => screen.getByRole("combobox", { name: ABRIR }),
-    tecla: "{ArrowDown}",
+    contenido: texto("Contenido"),
+  },
+  {
+    nombre: "MultiCombobox",
+    elemento: (
+      <MultiCombobox
+        label={ABRIR}
+        options={[{ value: "uno", label: "Contenido" }]}
+        values={[]}
+        onChange={nada}
+      />
+    ),
+    disparador: () => screen.getByRole("combobox", { name: ABRIR }),
     contenido: texto("Contenido"),
   },
   {
@@ -191,7 +202,6 @@ const CAPAS: Capa[] = [
 const abrirDentroDeModal = async ({
   elemento,
   disparador,
-  tecla,
   contenido,
 }: Capa) => {
   const user = userEvent.setup();
@@ -202,9 +212,6 @@ const abrirDentroDeModal = async ({
     </Modal>,
   );
   await user.click(disparador());
-  if (tecla) {
-    await user.keyboard(tecla);
-  }
   expect(contenido()).toBeInTheDocument();
   return { user, onClose };
 };

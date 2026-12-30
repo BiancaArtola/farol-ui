@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { Modal } from "../Modal/Modal";
 import { Combobox, type ComboboxProps } from "./Combobox";
 
 const meta = {
@@ -46,4 +47,25 @@ export const ConValorInicial: Story = {
 export const ConError: Story = {
   args: { error: "Elegir una provincia" },
   render: (args) => <Interactive {...args} />,
+};
+
+export const ListaLarga: Story = {
+  args: {
+    label: "Actividad",
+    maxOptions: 50,
+    options: Array.from({ length: 900 }, (_, i) => ({
+      value: String(i),
+      label: `${100000 + i} · Actividad número ${i + 1}`,
+    })),
+  },
+  render: (args) => <Interactive {...args} />,
+};
+
+// La lista sobresale del diálogo: no se recorta ni le agrega scroll.
+export const DentroDeUnModal: Story = {
+  render: (args) => (
+    <Modal open onClose={() => undefined} title="Nuevo cliente">
+      <Interactive {...args} />
+    </Modal>
+  ),
 };

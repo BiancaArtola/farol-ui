@@ -73,4 +73,21 @@ describe("RadioGroup", () => {
       "Define el tipo de factura",
     );
   });
+
+  it("anuncia el error del grupo y lo suma a su descripción", () => {
+    render(
+      <RadioGroup
+        legend="Condición"
+        hint="Según ARCA"
+        error="Elegir una condición"
+        options={options}
+        value=""
+        onChange={() => undefined}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Elegir una condición");
+    expect(screen.getByRole("group")).toHaveAccessibleDescription(
+      "Según ARCA Elegir una condición",
+    );
+  });
 });

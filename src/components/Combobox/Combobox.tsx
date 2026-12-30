@@ -1,4 +1,10 @@
-import { useState, type ChangeEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from "react";
 import { cx } from "../../utils/classNames";
 import {
   getNextEnabledIndex,
@@ -6,6 +12,7 @@ import {
 } from "../../utils/listNavigation";
 import { Field, fieldControlClassName } from "../Field/Field";
 import type { FieldOwnProps } from "../Field/fieldProps";
+import { useFloatingPanel } from "../Popover/useFloatingPanel";
 import { filterOptions } from "./filterOptions";
 import styles from "./Combobox.module.css";
 
@@ -21,6 +28,14 @@ export interface ComboboxProps extends FieldOwnProps {
   /** Valor de la opción elegida, o null si no hay ninguna. */
   value: string | null;
   onChange: (value: string) => void;
+  /** Se llama al vaciar el texto con una opción elegida: sin esto, la elección no se puede quitar. */
+  onClear?: () => void;
+  /** Con `name`, el formulario envía el valor elegido (no el texto). */
+  name?: string;
+  /** Cuántas opciones dibujar como máximo; el resto aparece al seguir escribiendo. Para listas de cientos. */
+  maxOptions?: number;
+  /** Aviso al final de la lista cuando `maxOptions` deja opciones afuera. */
+  formatHiddenOptions?: (hidden: number) => string;
   placeholder?: string;
   disabled?: boolean;
   /** Texto cuando lo escrito no coincide con ninguna opción. */
@@ -29,14 +44,19 @@ export interface ComboboxProps extends FieldOwnProps {
 }
 
 /**
- * Campo de texto con lista de opciones filtrable (patrón ARIA "combobox" con lista). Se
- * escribe para filtrar, se navega con las flechas y se elige con Enter o con un clic; Escape
- * cierra la lista y vuelve al texto de la opción elegida.
+ * Campo de texto con lista de opciones filtrable (patrón ARIA "combobox" con lista). Se abre
+ * al tocarlo o con las flechas, se escribe para filtrar y se elige con Enter o con un clic;
+ * Escape cierra la lista y vuelve al texto de la opción elegida.
  */
 export const Combobox = ({
   options,
   value,
   onChange,
+  onClear,
+  name,
+  maxOptions,
+  formatHiddenOptions = (hidden) =>
+    `${hidden} más: seguir escribiendo para encontrarlas`,
   placeholder,
   disabled,
   emptyMessage = "Sin resultados",
@@ -49,11 +69,35 @@ export const Combobox = ({
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const selectedLabel = options.find((option) => option.value === value)?.label;
-  const filtered = filterOptions(options, query ?? "");
+  const matches = filterOptions(options, query ?? "");
+  const filtered = matches.slice(0, maxOptions);
+  const hiddenCount = matches.length - filtered.length;
   // Puede no existir (índice desfasado si cambian las opciones) o estar deshabilitada.
   const activeOption = filtered[activeIndex]?.disabled
     ? undefined
     : filtered[activeIndex];
+
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLLIElement>(null);
+  useFloatingPanel(isOpen, anchorRef, panelRef, "bottom-start", true);
+
+  // Con las flechas la opción activa puede quedar fuera de la parte visible de la lista. Se mueve
+  // solo la lista: `scrollIntoView` movería también la página.
+  useEffect(() => {
+    const option = activeRef.current;
+    const list = option?.parentElement;
+    if (!isOpen || !option || !list) {
+      return;
+    }
+    const bounds = option.getBoundingClientRect();
+    const view = list.getBoundingClientRect();
+    if (bounds.top < view.top) {
+      list.scrollTop -= view.top - bounds.top;
+    } else if (bounds.bottom > view.bottom) {
+      list.scrollTop += bounds.bottom - view.bottom;
+    }
+  }, [isOpen, activeIndex]);
 
   const closeList = () => {
     setIsOpen(false);
@@ -70,8 +114,14 @@ export const Combobox = ({
     const text = event.target.value;
     setQuery(text);
     setIsOpen(true);
+    if (text === "" && value !== null) {
+      onClear?.();
+    }
+    // Con el campo vacío no hay una opción marcada: Enter elegiría la primera sin querer.
     setActiveIndex(
-      getNextEnabledIndex(filterOptions(options, text), -1, "Home"),
+      text === ""
+        ? -1
+        : getNextEnabledIndex(filterOptions(options, text), -1, "Home"),
     );
   };
 
@@ -100,7 +150,15 @@ export const Combobox = ({
         const optionId = (index: number) =>
           `${accessibilityProps.id}-option-${index}`;
         return (
-          <div className={styles.anchor}>
+          <div ref={anchorRef}>
+            {name && (
+              <input
+                type="hidden"
+                name={name}
+                value={value ?? ""}
+                disabled={disabled}
+              />
+            )}
             <input
               {...accessibilityProps}
               type="text"
@@ -118,46 +176,65 @@ export const Combobox = ({
               className={cx(fieldControlClassName, className)}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
+              onClick={() => setIsOpen(true)}
               onBlur={closeList}
             />
-            {isOpen && filtered.length > 0 && (
-              // Mantener el foco en el campo: sin esto, hacer clic en una opción dispara
-              // el blur y cierra la lista antes de registrar el clic.
-              <ul
-                id={listId}
-                role="listbox"
-                className={styles.list}
+            {isOpen && (
+              // Mantener el foco en el campo: sin esto, hacer clic en una opción o en la barra de
+              // desplazamiento dispara el blur y cierra la lista antes de registrar el clic.
+              <div
+                ref={panelRef}
+                role="presentation"
+                className={styles.panel}
                 onMouseDown={(event) => event.preventDefault()}
               >
-                {filtered.map((option, index) => (
-                  // Las flechas y Enter se manejan en el campo (aria-activedescendant); el
-                  // clic es el equivalente con mouse.
-                  // eslint-disable-next-line jsx-a11y/click-events-have-key-events
-                  <li
-                    key={option.value}
-                    id={optionId(index)}
-                    role="option"
-                    aria-selected={option.value === value}
-                    aria-disabled={option.disabled || undefined}
-                    className={cx(
-                      styles.option,
-                      index === activeIndex && styles.active,
-                      option.disabled && styles.disabled,
-                    )}
-                    onMouseEnter={() =>
-                      !option.disabled && setActiveIndex(index)
+                {filtered.length > 0 ? (
+                  <ul
+                    id={listId}
+                    role="listbox"
+                    aria-label={
+                      typeof fieldProps.label === "string"
+                        ? fieldProps.label
+                        : undefined
                     }
-                    onClick={() => !option.disabled && select(option)}
+                    className={styles.list}
                   >
-                    {option.label}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {isOpen && filtered.length === 0 && (
-              <p className={styles.empty} role="status">
-                {emptyMessage}
-              </p>
+                    {filtered.map((option, index) => (
+                      // Las flechas y Enter se manejan en el campo (aria-activedescendant); el
+                      // clic es el equivalente con mouse.
+                      // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+                      <li
+                        key={option.value}
+                        ref={index === activeIndex ? activeRef : undefined}
+                        id={optionId(index)}
+                        role="option"
+                        aria-selected={option.value === value}
+                        aria-disabled={option.disabled || undefined}
+                        className={cx(
+                          styles.option,
+                          index === activeIndex && styles.active,
+                          option.disabled && styles.disabled,
+                        )}
+                        onMouseEnter={() =>
+                          !option.disabled && setActiveIndex(index)
+                        }
+                        onClick={() => !option.disabled && select(option)}
+                      >
+                        {option.label}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={styles.note} role="status">
+                    {emptyMessage}
+                  </p>
+                )}
+                {hiddenCount > 0 && (
+                  <p className={styles.note}>
+                    {formatHiddenOptions(hiddenCount)}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         );

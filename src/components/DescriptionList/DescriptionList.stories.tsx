@@ -1,0 +1,37 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Card } from "../Card/Card";
+import { DescriptionList } from "./DescriptionList";
+
+const meta = {
+  title: "Components/DescriptionList",
+  component: DescriptionList,
+  args: {
+    items: [
+      { id: "categoria", label: "Categoría", value: "C" },
+      {
+        id: "facturado",
+        label: "Facturado en 12 meses",
+        value: "$ 18.450.000,00",
+        hint: "92 % del tope",
+        tone: "warning",
+      },
+      { id: "cuota", label: "Cuota mensual", value: "$ 48.320,22" },
+      { id: "vence", label: "Vencimiento", value: "20/01/2027" },
+    ],
+  },
+} satisfies Meta<typeof DescriptionList>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const EnLinea: Story = { args: { layout: "inline" } };
+
+export const DentroDeUnaTarjeta: Story = {
+  render: (args) => (
+    <Card title="Categoría actual">
+      <DescriptionList {...args} />
+    </Card>
+  ),
+};
