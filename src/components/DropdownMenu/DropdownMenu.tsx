@@ -27,6 +27,10 @@ export interface DropdownMenuItem {
   id: string;
   /** Texto o contenido del ítem (por ejemplo un nombre con una segunda línea y un ícono). */
   label: ReactNode;
+  /** Ícono decorativo a la izquierda. */
+  icon?: ReactNode;
+  /** Segunda línea, más chica: por ejemplo el CUIT debajo del nombre. */
+  description?: ReactNode;
   onSelect: () => void;
   disabled?: boolean;
   /** Marca el ítem de la opción vigente (aria-current) y le da un fondo suave. */
@@ -68,6 +72,8 @@ export const DropdownMenu = ({
     renderTrigger,
   } = usePopover("menu", placement);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Las letras buscan en el nombre, no en el ícono ni en la segunda línea.
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   // Por dónde entra el foco al abrir: la flecha arriba en el botón abre en el último ítem.
   const entry = useRef<"first" | "last">("first");
   const search = useRef({ text: "", timer: undefined as number | undefined });
@@ -117,7 +123,7 @@ export const DropdownMenu = ({
     }, TYPEAHEAD_RESET_MS);
     const target = getTypeaheadIndex(
       items.map((item, index) => ({
-        text: itemRefs.current[index]?.textContent ?? "",
+        text: labelRefs.current[index]?.textContent ?? "",
         disabled: item.disabled,
       })),
       focusedIndex(),
@@ -192,7 +198,24 @@ export const DropdownMenu = ({
               )}
               onClick={() => select(item)}
             >
-              {item.label}
+              {item.icon && (
+                <span className={styles.icon} aria-hidden="true">
+                  {item.icon}
+                </span>
+              )}
+              <span className={styles.text}>
+                <span
+                  ref={(element) => {
+                    labelRefs.current[index] = element;
+                  }}
+                  className={styles.label}
+                >
+                  {item.label}
+                </span>
+                {item.description && (
+                  <span className={styles.description}>{item.description}</span>
+                )}
+              </span>
             </button>
           ))}
         </div>

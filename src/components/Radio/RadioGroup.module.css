@@ -27,3 +27,7 @@
 .hint {
   composes: hint from "../../styles/text.module.css";
 }
+
+.error {
+  composes: error from "../../styles/text.module.css";
+}

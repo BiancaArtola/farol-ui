@@ -6,7 +6,7 @@ Accessible React components in blue, with light and dark mode. Small, typed and 
 
 - **Accessible by default:** labelled fields, keyboard navigation, focus management and visible focus. Color pairs are checked against WCAG AA contrast in both themes by the test suite.
 - **Light and dark from one source:** every color is declared once with CSS `light-dark()`. It follows the system theme, or you can force it.
-- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 25 kB of JS (minified) and 8.8 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
+- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 26.5 kB of JS (minified) and 9.4 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
 - **Peer dependencies only:** React 18 or newer.
 - **Ready for AI assistants:** the package ships `llms.txt` (`node_modules/farol-ui/llms.txt`), a compact catalog of components, props and common mistakes.
 
@@ -122,7 +122,12 @@ import { getThemeInitScript } from "farol-ui";
 | `CommandPalette`               | Dialog with a search box to run actions by typing.                                                                                                                                             |
 | `Slider`                       | Native range input with label, hint, error and visible value.                                                                                                                                  |
 | `FileUpload`                   | File picker with a drop zone; validates type and size and explains rejections.                                                                                                                 |
-| `Combobox`                     | Text field with a filterable list (accent-insensitive). For dates use `<Input type="date">`.                                                                                                   |
+| `Combobox`                     | Text field with a filterable list (accent-insensitive) that is not clipped by a `Modal`. For dates use `<Input type="date">`.                                                                  |
+| `MultiCombobox`                | A `Combobox` to pick several: each choice becomes a chip that can be removed.                                                                                                                  |
+| `SelectionBar`                 | Actions for the rows checked in a list: count, buttons and "clear"; can stay in view at the bottom.                                                                                            |
+| `DescriptionList`              | Label and value pairs (native `<dl>`), one per line or several in a box.                                                                                                                       |
+| `Disclosure`                   | One collapsed detail (native `<details>`).                                                                                                                                                     |
+| `ErrorSummary`                 | The errors of a long form, with a link that focuses each field.                                                                                                                                |
 
 ## Theming
 
@@ -192,6 +197,14 @@ The logic behind the components is exported as plain functions, with no DOM, so 
 ## Browser support
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.23
+
+- `Combobox`: the list floats above everything, so a `Modal` or a scrolling table no longer clips it, and clicking the field opens it. With the arrows, the active option stays in view. With the text emptied, Enter no longer picks the first option. If you had CSS to make room for the list, you can delete it.
+- `Combobox`: new `name` (submits the value), `onClear` (lets people remove the choice by emptying the text) and `maxOptions` (for lists of hundreds).
+- `Input` with `type="date"`, `month`, `time` or `datetime-local` no longer overflows its column on iPhone, and its text lines up with the other fields. If you had CSS for that, you can delete it.
+- `RadioGroup`: `error` and `id`. `DropdownMenu`: `icon` and `description` in each item; the item is now a flex row, so CSS of yours that changed its layout may need a look.
+- New: `SelectionBar`, `MultiCombobox`, `DescriptionList`, `Disclosure` and `ErrorSummary`.
 
 ### Upgrading to 0.22
 

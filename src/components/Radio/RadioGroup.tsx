@@ -18,6 +18,10 @@ export interface RadioGroupProps {
   /** Nombre compartido de los radios; si no se pasa, se genera uno. */
   name?: string;
   hint?: string;
+  /** Mensaje de error del grupo, debajo de las opciones. */
+  error?: string;
+  /** `id` del grupo, por ejemplo para llegar desde `ErrorSummary`. */
+  id?: string;
   className?: string;
 }
 
@@ -30,14 +34,22 @@ export const RadioGroup = ({
   onChange,
   name,
   hint,
+  error,
+  id,
   className,
 }: RadioGroupProps) => {
   const generatedName = useId();
   const groupName = name ?? generatedName;
   const hintId = hint ? `${groupName}-hint` : undefined;
+  const errorId = error ? `${groupName}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <fieldset className={cx(styles.group, className)} aria-describedby={hintId}>
+    <fieldset
+      id={id}
+      className={cx(styles.group, className)}
+      aria-describedby={describedBy}
+    >
       <legend className={styles.legend}>{legend}</legend>
       {options.map((option) => (
         <ChoiceField
@@ -62,6 +74,11 @@ export const RadioGroup = ({
       {hint && (
         <p id={hintId} className={styles.hint}>
           {hint}
+        </p>
+      )}
+      {error && (
+        <p id={errorId} className={styles.error} role="alert">
+          {error}
         </p>
       )}
     </fieldset>

@@ -250,4 +250,21 @@ describe("DropdownMenu: teclado desde el botón y búsqueda por letra", () => {
     await user.keyboard("d");
     expect(screen.getByRole("menuitem", { name: "Editar" })).toHaveFocus();
   });
+
+  it("con ícono y segunda línea, las letras buscan solo en el nombre", async () => {
+    const user = userEvent.setup();
+    renderMenu([
+      {
+        id: "ana",
+        label: "Ana",
+        icon: "Z",
+        description: "Zona norte",
+        onSelect: vi.fn(),
+      },
+      { id: "zoe", label: "Zoe", icon: "A", onSelect: vi.fn() },
+    ]);
+    await user.click(screen.getByRole("button", { name: "Acciones" }));
+    await user.keyboard("z");
+    expect(screen.getByRole("menuitem", { name: "Zoe" })).toHaveFocus();
+  });
 });

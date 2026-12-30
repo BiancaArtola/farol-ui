@@ -41,9 +41,13 @@ function placePanel(
   anchor: HTMLElement,
   panel: HTMLElement,
   placement: PopoverPlacement,
+  matchWidth: boolean,
 ) {
   // Sin el límite de alto el panel pierde su desplazamiento interno: se guarda y se repone.
   const { scrollTop } = panel;
+  if (matchWidth) {
+    panel.style.width = `${anchor.offsetWidth}px`;
+  }
   // Se mide desde la esquina y sin recorte: si no, el ancho y el alto salen achicados.
   Object.assign(panel.style, {
     top: "0px",
@@ -68,13 +72,15 @@ function placePanel(
 
 /**
  * Ubica un panel `position: fixed` junto a su disparador y lo hace seguirlo. Al ser fijo no lo
- * recorta un contenedor con scroll (por ejemplo una tabla).
+ * recorta un contenedor con scroll (por ejemplo una tabla). Con `matchWidth` toma el ancho del
+ * disparador, como la lista de un campo.
  */
 export const useFloatingPanel = (
   isOpen: boolean,
   anchorRef: RefObject<HTMLElement | null>,
   panelRef: RefObject<HTMLElement | null>,
   placement: PopoverPlacement,
+  matchWidth = false,
 ) => {
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
@@ -82,7 +88,7 @@ export const useFloatingPanel = (
     if (!isOpen || !anchor || !panel) {
       return;
     }
-    placePanel(anchor, panel, placement);
+    placePanel(anchor, panel, placement, matchWidth);
 
     const handleMove = (event?: Event) => {
       // El scroll del propio panel no lo mueve.
@@ -93,7 +99,7 @@ export const useFloatingPanel = (
       const isHidden = isAnchorHidden(anchor);
       panel.style.visibility = isHidden ? "hidden" : "";
       if (!isHidden) {
-        placePanel(anchor, panel, placement);
+        placePanel(anchor, panel, placement, matchWidth);
       }
     };
     window.addEventListener("scroll", handleMove, true);
@@ -109,5 +115,5 @@ export const useFloatingPanel = (
       window.removeEventListener("resize", handleMove);
       observer?.disconnect();
     };
-  }, [isOpen, anchorRef, panelRef, placement]);
+  }, [isOpen, anchorRef, panelRef, placement, matchWidth]);
 };

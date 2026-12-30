@@ -6,7 +6,7 @@ Componentes React accesibles, en azul, con modo claro y oscuro. Chicos, tipados 
 
 - **Accesibles de entrada:** campos con etiqueta, navegación con teclado, manejo del foco y foco visible. Los tests verifican que cada par de colores cumpla el contraste AA de WCAG en los dos temas.
 - **Claro y oscuro desde una sola fuente:** cada color se declara una vez con `light-dark()` de CSS. Sigue al sistema, o se puede forzar.
-- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 25 kB de JS (minificado) y 8,8 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
+- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 26,5 kB de JS (minificado) y 9,4 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
 - **Solo dependencias peer:** React 18 o superior.
 - **Listos para asistentes de IA:** el paquete incluye `llms.txt` (`node_modules/farol-ui/llms.txt`), un catálogo compacto de componentes, props y errores comunes.
 
@@ -122,7 +122,12 @@ import { getThemeInitScript } from "farol-ui";
 | `CommandPalette`               | Diálogo con buscador para ejecutar acciones escribiendo.                                                                                                                                                   |
 | `Slider`                       | Control deslizante nativo con etiqueta, ayuda, error y valor visible.                                                                                                                                      |
 | `FileUpload`                   | Selector de archivos con zona para arrastrar; valida tipo y tamaño y explica los rechazos.                                                                                                                 |
-| `Combobox`                     | Campo de texto con lista filtrable (sin distinguir tildes). Para fechas, `<Input type="date">`.                                                                                                            |
+| `Combobox`                     | Campo de texto con lista filtrable (sin distinguir tildes) que un `Modal` no recorta. Para fechas, `<Input type="date">`.                                                                                  |
+| `MultiCombobox`                | Un `Combobox` para elegir varias: cada una pasa a ser un chip que se puede quitar.                                                                                                                         |
+| `SelectionBar`                 | Acciones para lo tildado en una lista: cantidad, botones y "Quitar selección"; puede quedar a la vista abajo.                                                                                              |
+| `DescriptionList`              | Pares de dato y valor (`<dl>` nativo), uno por fila o varios en un recuadro.                                                                                                                               |
+| `Disclosure`                   | Un detalle plegado (`<details>` nativo).                                                                                                                                                                   |
+| `ErrorSummary`                 | Los errores de un formulario largo, con un enlace que enfoca cada campo.                                                                                                                                   |
 
 ## Personalización
 
@@ -192,6 +197,14 @@ La lógica de los componentes se exporta como funciones puras, sin DOM, así que
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.23
+
+- `Combobox`: la lista flota por encima de todo, así que un `Modal` o una tabla con scroll ya no la recortan, y se abre al hacer clic en el campo. Con las flechas, la opción activa queda siempre a la vista. Con el texto vacío, Enter ya no elige la primera. Si tenías CSS para hacerle lugar a la lista, lo podés borrar.
+- `Combobox`: `name` (envía el valor), `onClear` (permite quitar la elección vaciando el texto) y `maxOptions` (para listas de cientos).
+- `Input` con `type="date"`, `month`, `time` o `datetime-local` ya no se sale de su columna en iPhone y su texto queda alineado con los demás campos. Si tenías CSS para eso, lo podés borrar.
+- `RadioGroup`: `error` e `id`. `DropdownMenu`: `icon` y `description` en cada ítem; el ítem ahora es una fila flex, así que conviene mirar el CSS propio que le cambiaba la disposición.
+- Nuevo: `SelectionBar`, `MultiCombobox`, `DescriptionList`, `Disclosure` y `ErrorSummary`.
 
 ### Actualizar a 0.22
 

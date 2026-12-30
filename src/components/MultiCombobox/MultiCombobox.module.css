@@ -1,0 +1,11 @@
+.group {
+  /* Contiene al anuncio, que va fuera del flujo. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--farol-space-2);
+}
+
+.announcement {
+  composes: visuallyHidden from "../../styles/a11y.module.css";
+}

@@ -33,3 +33,8 @@ export const WithHint: Story = {
   args: { hint: "Define el tipo de factura que se emite." },
   render: (args) => <ControlledGroup {...args} />,
 };
+
+export const ConError: Story = {
+  args: { value: "", error: "Elegir una condición" },
+  render: (args) => <ControlledGroup {...args} />,
+};

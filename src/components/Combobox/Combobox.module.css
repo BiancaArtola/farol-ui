@@ -1,23 +1,17 @@
-.anchor {
-  position: relative;
-}
-
-/* La lista y el aviso de "sin resultados" son el mismo panel bajo el campo. */
-.dropdown {
+/* Fijo y ubicado por `useFloatingPanel`: un Modal o una tabla con scroll no lo recortan. */
+.panel {
   composes: floating from "../../styles/surface.module.css";
-  /* stylelint-disable-next-line farol/panel-fijo -- pendiente: con scroll alrededor (un Modal, una tabla) la lista se recorta; pasarla a useFloatingPanel. */
-  position: absolute;
-  top: calc(100% + var(--farol-space-1));
-  right: 0;
-  left: 0;
-  margin: 0;
+  position: fixed;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .list {
-  composes: dropdown;
   max-height: 14rem;
+  margin: 0;
   padding: var(--farol-space-1);
   overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
 }
 
@@ -41,9 +35,13 @@
   cursor: not-allowed;
 }
 
-.empty {
-  composes: dropdown;
+.note {
+  margin: 0;
   padding: var(--farol-space-3);
   font-size: var(--farol-font-size-sm);
   color: var(--farol-color-text-muted);
+}
+
+.list + .note {
+  border-top: 1px solid var(--farol-color-border);
 }

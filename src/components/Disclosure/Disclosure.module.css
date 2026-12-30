@@ -1,0 +1,57 @@
+.disclosure {
+  font-family: var(--farol-font-family, inherit);
+  color: var(--farol-color-text);
+}
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--farol-space-2);
+  width: fit-content;
+  max-width: 100%;
+  padding-block: var(--farol-space-1);
+  list-style: none;
+  border-radius: var(--farol-radius-sm);
+  cursor: pointer;
+}
+
+/* Safari dibuja su propia flecha además de la de acá. */
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-inline: 0.125rem;
+  content: "";
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-0.125rem) rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.disclosure[open] > .summary::before {
+  transform: translateY(-0.125rem) rotate(45deg);
+}
+
+.summary:hover {
+  text-decoration: underline;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: 2px;
+}
+
+/* Alineado con el texto del resumen, después de la flecha. */
+.content {
+  padding: var(--farol-space-1) 0 var(--farol-space-2) 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary::before {
+    transition: none;
+  }
+}

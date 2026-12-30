@@ -369,3 +369,28 @@ export type {
   TextLinkProps,
   TextLinkUnderline,
 } from "./components/TextLink/TextLink";
+
+export { MultiCombobox } from "./components/MultiCombobox/MultiCombobox";
+export type { MultiComboboxProps } from "./components/MultiCombobox/MultiCombobox";
+
+export { SelectionBar } from "./components/SelectionBar/SelectionBar";
+export type { SelectionBarProps } from "./components/SelectionBar/SelectionBar";
+
+export {
+  DESCRIPTION_LIST_LAYOUTS,
+  DescriptionList,
+} from "./components/DescriptionList/DescriptionList";
+export type {
+  DescriptionItem,
+  DescriptionListLayout,
+  DescriptionListProps,
+} from "./components/DescriptionList/DescriptionList";
+
+export { Disclosure } from "./components/Disclosure/Disclosure";
+export type { DisclosureProps } from "./components/Disclosure/Disclosure";
+
+export { ErrorSummary } from "./components/ErrorSummary/ErrorSummary";
+export type {
+  ErrorSummaryProps,
+  FormError,
+} from "./components/ErrorSummary/ErrorSummary";
