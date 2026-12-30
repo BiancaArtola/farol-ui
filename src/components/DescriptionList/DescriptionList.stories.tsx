@@ -35,3 +35,23 @@ export const DentroDeUnaTarjeta: Story = {
     </Card>
   ),
 };
+
+// Angosta y dentro de una app que deja cortar cualquier palabra, como en el celular.
+export const Angosta: Story = {
+  render: (args) => (
+    <div style={{ width: "16rem", overflowWrap: "anywhere" }}>
+      <DescriptionList
+        {...args}
+        items={[
+          {
+            id: "actual",
+            label: "Actual",
+            value: "C",
+            hint: "Cuota $ 66.020,12 por mes (ARCA) · $ 95.280,12 con IIBB",
+          },
+          { id: "proxima", label: "Próxima", value: "D" },
+        ]}
+      />
+    </div>
+  ),
+};

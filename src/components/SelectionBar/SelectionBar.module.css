@@ -32,7 +32,8 @@
 
 .actions {
   display: flex;
-  flex: 1;
+  /* Parte de su ancho real: si no entra, baja "Quitar selección" y no se parten los botones. */
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--farol-space-2);

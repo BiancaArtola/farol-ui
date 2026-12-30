@@ -117,4 +117,22 @@ export const MEDIDAS = [
       return [Number(abrio && volvio) * 100, 100];
     },
   },
+  {
+    // 0.23.0: en el celular de Cota un detalle largo partía la etiqueta en dos ("Próxi/ma").
+    historia: "components-descriptionlist--angosta",
+    mensaje: "la etiqueta de un dato se parte en dos renglones",
+    medir: () =>
+      [...document.querySelectorAll(".story-frame dt")].map(
+        (etiqueta) => etiqueta.getBoundingClientRect().height,
+      ),
+  },
+  {
+    // 0.23.0: en el celular la acción se partía en dos renglones en vez de bajar "Quitar selección".
+    historia: "components-selectionbar--angosta",
+    mensaje: "un botón de la barra se parte en dos renglones",
+    medir: () =>
+      [...document.querySelectorAll(".story-frame button")].map(
+        (boton) => boton.getBoundingClientRect().height,
+      ),
+  },
 ];
