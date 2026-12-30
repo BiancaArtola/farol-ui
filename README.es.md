@@ -6,7 +6,7 @@ Componentes React accesibles, en azul, con modo claro y oscuro. Chicos, tipados 
 
 - **Accesibles de entrada:** campos con etiqueta, navegación con teclado, manejo del foco y foco visible. Los tests verifican que cada par de colores cumpla el contraste AA de WCAG en los dos temas.
 - **Claro y oscuro desde una sola fuente:** cada color se declara una vez con `light-dark()` de CSS. Sigue al sistema, o se puede forzar.
-- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 23 kB de JS (minificado) y 7,4 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
+- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 25 kB de JS (minificado) y 8,8 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
 - **Solo dependencias peer:** React 18 o superior.
 - **Listos para asistentes de IA:** el paquete incluye `llms.txt` (`node_modules/farol-ui/llms.txt`), un catálogo compacto de componentes, props y errores comunes.
 
@@ -179,6 +179,15 @@ Colores, espaciados, radios y tamaños de letra son variables CSS con el prefijo
 ```
 
 Forzá un tema en toda la página o en un contenedor con `data-theme="light"` o `data-theme="dark"`.
+
+## Funciones sueltas
+
+La lógica de los componentes se exporta como funciones puras, sin DOM, así que también sirve en un Server Component (importalas desde `farol-ui`):
+
+- Tablas: `sortRows`, `nextSort`, `filterRows`, `setColumnFilter`; `clickableRowProps` y `tableCellProps` para tus propias filas con `renderRow`.
+- Fechas: `toIsoDate`, `parseIsoDate`, `isInRange`, `serializeDateRange`, `parseDateRange`; `formatDateText` y `parseDateText` convierten entre ISO y dd/mm/aaaa.
+- Archivos: `validateFiles`, `matchesAccept`, `formatFileSize`.
+- Búsqueda y texto: `normalizeSearchText` (minúsculas y sin tildes), `filterOptions`, `getInitials`, `getPageItems(page, pageCount)`.
 
 ## Compatibilidad con navegadores
 

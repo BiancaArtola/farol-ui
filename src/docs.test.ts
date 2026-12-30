@@ -27,6 +27,13 @@ const componentes = Object.entries(principal)
   )
   .map(([nombre]) => nombre);
 
+// Funciones sueltas y hooks: empiezan en minúscula.
+const funciones = Object.entries(principal)
+  .filter(
+    ([nombre, valor]) => /^[a-z]/.test(nombre) && typeof valor === "function",
+  )
+  .map(([nombre]) => nombre);
+
 // Props que no son del componente: las explica la sección general o React.
 const PROPS_COMUNES = ["children", "className"];
 
@@ -96,6 +103,7 @@ describe("documentación del paquete", () => {
   it("encuentra los componentes y sus props", () => {
     expect(componentes.length).toBeGreaterThan(50);
     expect(propsPorComponente().length).toBeGreaterThan(150);
+    expect(funciones.length).toBeGreaterThan(20);
   });
 
   it.each(Object.entries(DOCUMENTOS))(
@@ -103,6 +111,17 @@ describe("documentación del paquete", () => {
     (_archivo, texto) => {
       const faltan = componentes.filter(
         (nombre) => !new RegExp(`\`${nombre}\\b`).test(texto),
+      );
+      expect(faltan).toEqual([]);
+    },
+  );
+
+  // Caso real: en la 0.22 faltaban en los README `validateFiles`, `filterRows` o `parseDateText`.
+  it.each(Object.entries(DOCUMENTOS))(
+    "%s nombra cada función exportada",
+    (_archivo, texto) => {
+      const faltan = funciones.filter(
+        (nombre) => !new RegExp(`\\b${nombre}\\b`).test(texto),
       );
       expect(faltan).toEqual([]);
     },
