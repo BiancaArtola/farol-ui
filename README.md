@@ -117,6 +117,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Sidebar`                      | Vertical navigation grouped in sections.                                                                                                                                                       |
 | `Tooltip`                      | Short help on hover or focus; Escape hides it.                                                                                                                                                 |
 | `HelpTip`                      | A "?" button with a short explanation, by hover, keyboard or tap. In a field, use its `help` prop.                                                                                             |
+| `Tour`                         | First-use guide: explains the elements of a screen one at a time, without blocking it. Can be skipped.                                                                                         |
 | `Popover`                      | Floating panel with free content, opened from a button. Escape or outside click closes it.                                                                                                     |
 | `DropdownMenu`                 | Action menu: ArrowDown or ArrowUp on the button open it; arrows, Home, End and typing a letter to move, Enter to choose, Escape to close.                                                      |
 | `CommandPalette`               | Dialog with a search box to run actions by typing.                                                                                                                                             |
@@ -197,6 +198,12 @@ The logic behind the components is exported as plain functions, with no DOM, so 
 ## Browser support
 
 The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120+ or Safari 17.5+ (May 2024). In older browsers the colors do not apply. In exchange, a `data-theme="light"` or `"dark"` on any element (not only `<html>`) gives that zone its own theme. If your build lowers CSS for older browsers, it may flatten `light-dark()` to `:root` and zones stop working.
+
+### Upgrading to 0.24
+
+- New: `Tour`, a first-use guide.
+- The open panels (`Popover`, `DropdownMenu`, `Combobox`, `HelpTip`) follow their button when something above them appears or goes away.
+- `DescriptionList` and `SelectionBar` no longer split their labels and buttons over two lines on phones (0.23.1).
 
 ### Upgrading to 0.23
 

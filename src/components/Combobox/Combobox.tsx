@@ -80,7 +80,9 @@ export const Combobox = ({
   const anchorRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLLIElement>(null);
-  useFloatingPanel(isOpen, anchorRef, panelRef, "bottom-start", true);
+  useFloatingPanel(isOpen, anchorRef, panelRef, "bottom-start", {
+    matchWidth: true,
+  });
 
   // Con las flechas la opción activa puede quedar fuera de la parte visible de la lista. Se mueve
   // solo la lista: `scrollIntoView` movería también la página.

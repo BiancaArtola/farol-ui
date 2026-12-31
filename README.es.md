@@ -117,6 +117,7 @@ import { getThemeInitScript } from "farol-ui";
 | `Sidebar`                      | Navegación vertical agrupada en secciones.                                                                                                                                                                 |
 | `Tooltip`                      | Ayuda breve al pasar el mouse o enfocar; Escape la oculta.                                                                                                                                                 |
 | `HelpTip`                      | Botón "?" con una explicación breve, con el mouse, el teclado o al tocarlo. En un campo, usar su prop `help`.                                                                                              |
+| `Tour`                         | Guía de primer uso: explica de a uno los elementos de una pantalla, sin bloquearla. Se puede saltear.                                                                                                      |
 | `Popover`                      | Panel flotante con contenido libre, abierto desde un botón. Escape o un clic afuera lo cierra.                                                                                                             |
 | `DropdownMenu`                 | Menú de acciones: la flecha abajo o arriba sobre el botón lo abre; flechas, Inicio, Fin y escribir una letra para moverse, Enter para elegir, Escape para cerrar.                                          |
 | `CommandPalette`               | Diálogo con buscador para ejecutar acciones escribiendo.                                                                                                                                                   |
@@ -197,6 +198,12 @@ La lógica de los componentes se exporta como funciones puras, sin DOM, así que
 ## Compatibilidad con navegadores
 
 El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firefox 120+ o Safari 17.5+ (mayo de 2024). En navegadores más viejos los colores no se aplican. A cambio, un `data-theme="light"` o `"dark"` en cualquier elemento (no solo en `<html>`) le da a esa zona su propio tema. Si tu build baja el CSS para navegadores viejos, puede aplanar `light-dark()` a `:root` y las zonas dejan de funcionar.
+
+### Actualizar a 0.24
+
+- Nuevo: `Tour`, una guía de primer uso.
+- Los paneles abiertos (`Popover`, `DropdownMenu`, `Combobox`, `HelpTip`) siguen a su botón cuando algo aparece o se va más arriba.
+- `DescriptionList` y `SelectionBar` ya no parten en dos renglones sus etiquetas y botones en el celular (0.23.1).
 
 ### Actualizar a 0.23
 
