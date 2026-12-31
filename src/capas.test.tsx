@@ -14,6 +14,7 @@ import {
   Popover,
   Table,
   Tooltip,
+  Tour,
   UserMenu,
 } from "./index";
 
@@ -179,6 +180,29 @@ const CAPAS: Capa[] = [
           >
             Contenido
           </ConfirmDialog>
+        )}
+      </ConBoton>
+    ),
+    disparador: boton(ABRIR),
+    contenido: texto("Contenido"),
+  },
+  {
+    nombre: "Tour",
+    elemento: (
+      <ConBoton>
+        {(open, cerrar) => (
+          <Tour
+            open={open}
+            onClose={cerrar}
+            steps={[
+              {
+                id: "uno",
+                target: "button",
+                title: "Paso",
+                content: "Contenido",
+              },
+            ]}
+          />
         )}
       </ConBoton>
     ),

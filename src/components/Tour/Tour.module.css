@@ -1,0 +1,54 @@
+.panel {
+  composes: floating from "../../styles/surface.module.css";
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--farol-space-2);
+  width: 20rem;
+  max-width: calc(100vw - 2 * var(--farol-space-2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--farol-space-4);
+}
+
+/* Recibe el foco en cada paso para que se lea; lo que se maneja con el teclado son sus botones. */
+.panel:focus {
+  outline: none;
+}
+
+.progress {
+  margin: 0;
+  font-size: var(--farol-font-size-sm);
+  color: var(--farol-color-text-muted);
+}
+
+.title {
+  margin: 0;
+  font-weight: var(--farol-font-weight-semibold);
+}
+
+.content {
+  font-size: var(--farol-font-size-sm);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--farol-space-2);
+  margin-top: var(--farol-space-2);
+}
+
+/* Lejos de "Siguiente", para no saltearla sin querer, y con su texto alineado al de arriba. */
+.actions .skip {
+  margin-right: auto;
+  margin-left: calc(-1 * var(--farol-space-3));
+}
+
+/* Un atributo y no una clase: React repone `className` cada vez que redibuja el elemento. */
+:global([data-farol-tour-target]) {
+  outline: 2px solid var(--farol-color-primary);
+  outline-offset: 2px;
+}

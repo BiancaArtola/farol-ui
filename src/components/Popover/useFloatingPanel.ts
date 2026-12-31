@@ -36,12 +36,19 @@ function isAnchorHidden(anchor: HTMLElement): boolean {
 const clips = (overflow: string) =>
   ["auto", "scroll", "hidden", "clip"].includes(overflow);
 
+interface FloatingPanelOptions {
+  /** Toma el ancho del disparador, como la lista de un campo. */
+  matchWidth?: boolean;
+  /** Separación con el disparador, en píxeles. */
+  gap?: number;
+}
+
 /** Mide el panel y lo ubica junto al disparador, en coordenadas de la ventana. */
 function placePanel(
   anchor: HTMLElement,
   panel: HTMLElement,
   placement: PopoverPlacement,
-  matchWidth: boolean,
+  { matchWidth, gap }: FloatingPanelOptions,
 ) {
   // Sin el límite de alto el panel pierde su desplazamiento interno: se guarda y se repone.
   const { scrollTop } = panel;
@@ -60,6 +67,7 @@ function placePanel(
     panel: { width: panel.offsetWidth, height: panel.offsetHeight },
     viewport: { width: window.innerWidth, height: window.innerHeight },
     placement,
+    gap,
   });
   Object.assign(panel.style, {
     top: toPixels(position.top),
@@ -72,15 +80,14 @@ function placePanel(
 
 /**
  * Ubica un panel `position: fixed` junto a su disparador y lo hace seguirlo. Al ser fijo no lo
- * recorta un contenedor con scroll (por ejemplo una tabla). Con `matchWidth` toma el ancho del
- * disparador, como la lista de un campo.
+ * recorta un contenedor con scroll (por ejemplo una tabla).
  */
 export const useFloatingPanel = (
   isOpen: boolean,
   anchorRef: RefObject<HTMLElement | null>,
   panelRef: RefObject<HTMLElement | null>,
   placement: PopoverPlacement,
-  matchWidth = false,
+  { matchWidth = false, gap }: FloatingPanelOptions = {},
 ) => {
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
@@ -88,7 +95,7 @@ export const useFloatingPanel = (
     if (!isOpen || !anchor || !panel) {
       return;
     }
-    placePanel(anchor, panel, placement, matchWidth);
+    placePanel(anchor, panel, placement, { matchWidth, gap });
 
     const handleMove = (event?: Event) => {
       // El scroll del propio panel no lo mueve.
@@ -99,7 +106,7 @@ export const useFloatingPanel = (
       const isHidden = isAnchorHidden(anchor);
       panel.style.visibility = isHidden ? "hidden" : "";
       if (!isHidden) {
-        placePanel(anchor, panel, placement, matchWidth);
+        placePanel(anchor, panel, placement, { matchWidth, gap });
       }
     };
     window.addEventListener("scroll", handleMove, true);
@@ -110,10 +117,12 @@ export const useFloatingPanel = (
         ? null
         : new ResizeObserver(() => handleMove());
     observer?.observe(panel);
+    // Y también la página: algo que aparece o se va más arriba corre al disparador.
+    observer?.observe(document.body);
     return () => {
       window.removeEventListener("scroll", handleMove, true);
       window.removeEventListener("resize", handleMove);
       observer?.disconnect();
     };
-  }, [isOpen, anchorRef, panelRef, placement, matchWidth]);
+  }, [isOpen, anchorRef, panelRef, placement, matchWidth, gap]);
 };

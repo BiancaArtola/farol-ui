@@ -2,7 +2,7 @@
 
 import type { PopoverPlacement } from "../components/Popover/usePopover";
 
-const GAP = 4;
+const DEFAULT_GAP = 4;
 const VIEWPORT_MARGIN = 8;
 
 /** Posición fija del panel. Anclado por `bottom` crece hacia arriba y no tapa el ícono. */
@@ -21,6 +21,8 @@ export interface PanelPositionInput {
   viewport: { width: number; height: number };
   /** Lado preferido; si ahí no entra se usa el otro. */
   placement?: PopoverPlacement;
+  /** Separación entre el ícono y el panel. */
+  gap?: number;
 }
 
 /** ¿El ícono sigue a la vista, aunque sea en parte? Si no, no hay de dónde colgar el panel. */
@@ -39,22 +41,23 @@ export const computePanelPosition = ({
   panel,
   viewport,
   placement = "bottom-start",
+  gap = DEFAULT_GAP,
 }: PanelPositionInput): PanelPosition => {
   const maxLeft = viewport.width - panel.width - VIEWPORT_MARGIN;
   const preferredLeft = placement.endsWith("-end")
     ? (anchor.right ?? anchor.left) - panel.width
     : anchor.left;
   const left = Math.max(VIEWPORT_MARGIN, Math.min(preferredLeft, maxLeft));
-  const spaceBelow = viewport.height - anchor.bottom - GAP - VIEWPORT_MARGIN;
-  const spaceAbove = anchor.top - GAP - VIEWPORT_MARGIN;
+  const spaceBelow = viewport.height - anchor.bottom - gap - VIEWPORT_MARGIN;
+  const spaceAbove = anchor.top - gap - VIEWPORT_MARGIN;
   const below =
     panel.height <= spaceBelow
-      ? { top: anchor.bottom + GAP, left, maxHeight: spaceBelow }
+      ? { top: anchor.bottom + gap, left, maxHeight: spaceBelow }
       : null;
   const above =
     panel.height <= spaceAbove
       ? {
-          bottom: viewport.height - anchor.top + GAP,
+          bottom: viewport.height - anchor.top + gap,
           left,
           maxHeight: spaceAbove,
         }

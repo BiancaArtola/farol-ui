@@ -394,3 +394,6 @@ export type {
   ErrorSummaryProps,
   FormError,
 } from "./components/ErrorSummary/ErrorSummary";
+
+export { Tour } from "./components/Tour/Tour";
+export type { TourProps, TourResult, TourStep } from "./components/Tour/Tour";
