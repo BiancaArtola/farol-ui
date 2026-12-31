@@ -56,6 +56,8 @@ export const CopyButton = ({
   onCopyError,
   variant = "secondary",
   iconOnly = false,
+  title,
+  "aria-label": ariaLabel,
   ...rest
 }: CopyButtonProps) => {
   // Con el valor al que corresponde: si cambia, el "Copiado" del anterior ya no vale.
@@ -86,13 +88,13 @@ export const CopyButton = ({
   const text = { idle: label, copied: copiedLabel, failed: errorLabel }[state];
 
   return (
-    <>
+    <span className={styles.anchor}>
       <Button
         {...rest}
         variant={variant}
         iconOnly={iconOnly}
-        aria-label={iconOnly ? label : undefined}
-        title={iconOnly ? text : undefined}
+        aria-label={ariaLabel ?? (iconOnly ? label : undefined)}
+        title={title ?? (iconOnly ? text : undefined)}
         onClick={() => void copy()}
       >
         <CopyIcon state={state} />
@@ -102,6 +104,6 @@ export const CopyButton = ({
       <span role="status" className={styles.status}>
         {state === "idle" ? "" : text}
       </span>
-    </>
+    </span>
   );
 };

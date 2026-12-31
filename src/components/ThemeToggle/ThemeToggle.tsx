@@ -24,6 +24,8 @@ export const ThemeToggle = ({
   toLightLabel = "Cambiar a modo claro",
   variant = "ghost",
   iconOnly = true,
+  title,
+  "aria-label": ariaLabel,
   ...rest
 }: ThemeToggleProps) => {
   const { theme, toggleTheme } = useTheme();
@@ -35,8 +37,8 @@ export const ThemeToggle = ({
       {...rest}
       variant={variant}
       iconOnly={iconOnly}
-      aria-label={iconOnly ? label : undefined}
-      title={iconOnly ? label : undefined}
+      aria-label={ariaLabel ?? (iconOnly ? label : undefined)}
+      title={title ?? (iconOnly ? label : undefined)}
       onClick={toggleTheme}
     >
       <svg

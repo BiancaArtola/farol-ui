@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
@@ -195,6 +196,25 @@ describe("Input con textos fijos", () => {
   it("un clic en el texto lleva el foco al campo", async () => {
     render(<Input label="Importe" startText="$" />);
     await userEvent.click(screen.getByText("$"));
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+
+  it("con un texto que aparece al escribir no pierde el foco ni lo tipeado", async () => {
+    const Distancia = () => {
+      const [valor, setValor] = useState("");
+      return (
+        <Input
+          label="Distancia"
+          value={valor}
+          endText={valor ? "km" : ""}
+          onChange={(event) => setValor(event.target.value)}
+        />
+      );
+    };
+    render(<Distancia />);
+    const campo = screen.getByRole("textbox");
+    await userEvent.type(campo, "120");
+    expect(screen.getByRole("textbox")).toHaveValue("120");
     expect(screen.getByRole("textbox")).toHaveFocus();
   });
 });

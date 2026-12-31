@@ -68,4 +68,11 @@ describe("CopyButton", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Copiado");
   });
+
+  it("respeta el nombre que le pasa la app, por ejemplo uno por fila", () => {
+    render(<CopyButton value="abc" aria-label="Copiar CUIT de Juan" />);
+    expect(
+      screen.getByRole("button", { name: "Copiar CUIT de Juan" }),
+    ).toBeInTheDocument();
+  });
 });

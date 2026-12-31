@@ -19,9 +19,12 @@ export interface InputProps
    * es de texto: no se combina con `type="number"`.
    */
   mask?: string;
-  /** Texto fijo adentro del campo, antes de lo que se escribe ("$"). No es parte del valor. */
+  /**
+   * Texto fijo adentro del campo, antes de lo que se escribe ("$"). No es parte del valor. Si
+   * aparece y se va mientras se escribe, pasar `""` y no `undefined`: así el campo no se rearma.
+   */
   startText?: string;
-  /** Texto fijo adentro del campo, al final ("%", "km"). No es parte del valor. */
+  /** Texto fijo adentro del campo, al final ("%", "km"). Igual que `startText`. */
   endText?: string;
 }
 
@@ -128,7 +131,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               className={cx(fieldControlClassName, className)}
             />
           );
-          return startText || endText ? (
+          return startText !== undefined || endText !== undefined ? (
             <Affixes id={id} startText={startText} endText={endText}>
               {input}
             </Affixes>

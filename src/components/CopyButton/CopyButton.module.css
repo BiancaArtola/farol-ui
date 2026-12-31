@@ -1,3 +1,10 @@
+/* Contiene al aviso oculto, que es absoluto: suelto, en una tabla ancha se iba fuera de la ventana
+   y le daba scroll de costado a toda la página. */
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
 .status {
   composes: visuallyHidden from "../../styles/a11y.module.css";
 }

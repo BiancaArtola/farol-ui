@@ -192,4 +192,18 @@ export const MEDIDAS = [
         return [Math.max(0, right - borde), 0];
       }),
   },
+  {
+    // El campo con "$" mostraba dos anillos de foco: el del recuadro y otro adentro.
+    historia: "components-input--with-texts",
+    mensaje: "el campo con texto fijo muestra dos anillos de foco",
+    medir: () => {
+      const campo = document.querySelector(".story-frame input");
+      campo.focus();
+      const anillo = (elemento) =>
+        Number(getComputedStyle(elemento).outlineStyle !== "none") * 100;
+      const medidas = [anillo(campo.parentElement), 100 - anillo(campo), 100];
+      campo.blur();
+      return medidas;
+    },
+  },
 ];

@@ -19,6 +19,11 @@
   outline: 0;
 }
 
+/* Con el peso suficiente para ganarle al foco de `.control`: si no, se ven dos anillos. */
+.group > input:focus-visible {
+  outline: 0;
+}
+
 .group > span {
   flex: none;
   color: var(--farol-color-text-muted);
