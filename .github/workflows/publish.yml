@@ -1,15 +1,69 @@
 name: Publicar en npm
 
-# Se dispara al subir una etiqueta de versión (por ejemplo v0.2.1):
-#   npm version patch   (sube la versión en package.json y crea la etiqueta)
-#   git push --follow-tags
+# Dos formas de publicar la versión que dice package.json:
+#   1. Con un botón, también desde el celular: Actions > "Publicar en npm" > Run workflow. La etiqueta
+#      vX.Y.Z se crea sola al terminar. Lo aprieta una persona, nunca Claude.
+#   2. Subiendo la etiqueta desde una computadora: git tag vX.Y.Z && git push origin vX.Y.Z
+# El nombre de este archivo es el que npm tiene autorizado (Trusted Publishing): no cambiarlo.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: Qué hacer
+        type: choice
+        options: [Revisar sin publicar, Publicar]
+        default: Revisar sin publicar
+
+permissions:
+  contents: read
+
+# Dos toques seguidos no publican a la vez.
+concurrency:
+  group: publicar-npm
+  cancel-in-progress: false
 
 jobs:
-  publicar:
+  revisar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Error típico al etiquetar sin haber subido la versión.
+      - name: Comprobar que la etiqueta coincide con package.json
+        if: github.event_name == 'push'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME no coincide con la versión $VERSION de package.json."
+            exit 1
+          fi
+
+      - name: Comprobar que es una versión nueva de main y que pasó las pruebas
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/revisar-publicacion.sh
+
+  publicar:
+    needs: revisar
+    if: github.event_name == 'push' || inputs.accion == 'Publicar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       # Trusted Publishing: npm confía en este workflow por OIDC, sin NPM_TOKEN guardado.
@@ -22,16 +76,22 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
-
-      # Evita publicar una versión que no coincide con la etiqueta (error típico al
-      # etiquetar sin haber subido la versión).
-      - name: Comprobar que la etiqueta coincide con package.json
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "La etiqueta $GITHUB_REF_NAME no coincide con la versión $VERSION de package.json."
-            exit 1
-          fi
-
       # prepublishOnly corre "npm run verificar" (lint, tipos, tests y build) antes de publicar.
       - run: npm publish --provenance --access public
+
+  # Aparte, para que el trabajo que publica no pueda escribir en el repo. La etiqueta creada con el token
+  # de Actions no vuelve a disparar este workflow. Si solo falla esto, alcanza con repetir este trabajo.
+  etiquetar:
+    needs: [revisar, publicar]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.revisar.outputs.version }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA" --silent
+          echo "Publicada la $VERSION: https://www.npmjs.com/package/farol-ui/v/$VERSION" >> "$GITHUB_STEP_SUMMARY"

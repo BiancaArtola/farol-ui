@@ -32,3 +32,6 @@ en @docs/DESIGN.md.
 - `typescript` es un alias de TypeScript 6 (para `typescript-eslint`) y `tsc` viene de
   TypeScript 7: es a propósito.
 - No publicar ni crear etiquetas `v*` sin pedido explícito: la etiqueta publica en npm.
+- La persona publica con un botón, también desde el celular: [Publicar en npm](https://github.com/BiancaArtola/farol-ui/actions/workflows/publish.yml)
+  > Run workflow > "Publicar" (`publish.yml`; sale la versión de `package.json` de `main`). Ese botón **no lo
+  > dispara Claude**, ni por la API.
