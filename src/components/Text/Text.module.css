@@ -63,3 +63,11 @@
 .danger {
   color: var(--farol-color-danger);
 }
+
+/* Los renglones los pone `maxLines` (es la forma estándar, aunque lleve el prefijo). */
+.clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}

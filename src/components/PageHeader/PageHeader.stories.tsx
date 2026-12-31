@@ -32,3 +32,19 @@ export const WithActions: Story = {
 export const OnlyTitle: Story = {
   args: { eyebrow: undefined, description: undefined, title: "Historial" },
 };
+
+/** Un nombre sin espacios, como los que traen algunos padrones. */
+export const PalabraLarga: Story = {
+  args: {
+    eyebrow: undefined,
+    title: "SERVICIOSINFORMATICOSINTEGRALESDELSURYCOMPAÑIA",
+    actions: <Button size="sm">Editar</Button>,
+  },
+  decorators: [
+    (Story) => (
+      <div className="story-angosta">
+        <Story />
+      </div>
+    ),
+  ],
+};

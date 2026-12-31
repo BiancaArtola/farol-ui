@@ -135,4 +135,51 @@ export const MEDIDAS = [
         (boton) => boton.getBoundingClientRect().height,
       ),
   },
+  {
+    // 0.23 y antes: el Tooltip se ubicaba sin mirar la ventana y una tabla con scroll lo recortaba.
+    historia: "components-tooltip--en-una-tabla",
+    mensaje: "la ayuda se sale de la ventana o la recorta la tabla",
+    medir: async () => {
+      const cuadro = () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+      const boton = document.querySelector(".story-frame button");
+      boton.focus();
+      await cuadro();
+      const globo = document.querySelector('[role="tooltip"]');
+      const caja = globo.getBoundingClientRect();
+      const entra =
+        caja.left >= 0 &&
+        caja.top >= 0 &&
+        caja.right <= window.innerWidth &&
+        caja.bottom <= window.innerHeight;
+      const suelto = getComputedStyle(globo).position === "fixed";
+      boton.blur();
+      await cuadro();
+      return [Number(entra && suelto) * 100, 100];
+    },
+  },
+  {
+    // 0.23 y antes: un nombre sin espacios ensanchaba la página en el celular (Cota lo partía con CSS propio).
+    historia: "components-pageheader--palabra-larga",
+    mensaje: "un título sin espacios se sale de su lugar",
+    medir: () => {
+      const titulo = document.querySelector(".story-frame h1");
+      return [titulo.scrollWidth, titulo.clientWidth];
+    },
+  },
+  {
+    // Un campo con "$" adentro tiene que medir lo mismo que uno común, para alinearse en una fila.
+    historia: "components-input--with-texts",
+    mensaje: "los campos con texto fijo no miden lo mismo que los demás",
+    medir: () =>
+      [...document.querySelectorAll(".story-frame input")].map(
+        (campo) =>
+          (campo.parentElement.dataset.farolField
+            ? campo
+            : campo.parentElement
+          ).getBoundingClientRect().height,
+      ),
+  },
 ];

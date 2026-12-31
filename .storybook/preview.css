@@ -78,3 +78,8 @@
   min-height: 14rem;
   padding-top: 5rem;
 }
+
+/* El ancho útil de un celular, en cualquier ventana. */
+.story-angosta {
+  max-width: 20rem;
+}

@@ -46,3 +46,22 @@ export const LabelOnTheSide: Story = {
     error: "Elegir una opción",
   },
 };
+
+/** Un signo o una unidad que no se escribe. */
+export const WithTexts: Story = {
+  render: (args) => (
+    <>
+      <Input {...args} label="Importe" startText="$" placeholder="0,00" />
+      <Input {...args} label="Descuento" endText="%" placeholder="0" />
+      <Input {...args} label="Sin textos" placeholder="0" />
+      <Input
+        {...args}
+        label="Total"
+        startText="$"
+        defaultValue="abc"
+        error="Escribir un importe"
+      />
+      <Input {...args} label="Saldo" startText="$" value="100" disabled />
+    </>
+  ),
+};

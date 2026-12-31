@@ -2,8 +2,8 @@ import { useLayoutEffect, type RefObject } from "react";
 import {
   computePanelPosition,
   isAnchorVisible,
+  type FloatingPlacement,
 } from "../../utils/panelPosition";
-import type { PopoverPlacement } from "./usePopover";
 
 const toPixels = (value: number | undefined) =>
   value === undefined ? "auto" : `${value}px`;
@@ -47,7 +47,7 @@ interface FloatingPanelOptions {
 function placePanel(
   anchor: HTMLElement,
   panel: HTMLElement,
-  placement: PopoverPlacement,
+  placement: FloatingPlacement,
   { matchWidth, gap }: FloatingPanelOptions,
 ) {
   // Sin el límite de alto el panel pierde su desplazamiento interno: se guarda y se repone.
@@ -86,7 +86,7 @@ export const useFloatingPanel = (
   isOpen: boolean,
   anchorRef: RefObject<HTMLElement | null>,
   panelRef: RefObject<HTMLElement | null>,
-  placement: PopoverPlacement,
+  placement: FloatingPlacement,
   { matchWidth = false, gap }: FloatingPanelOptions = {},
 ) => {
   useLayoutEffect(() => {

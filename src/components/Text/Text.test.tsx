@@ -52,4 +52,17 @@ describe("Text", () => {
     expect(texto).toHaveAttribute("id", "resumen");
     expect(texto).toHaveClass("extra");
   });
+
+  // Caso real: la descripción de un cobro ocupaba media tabla en el Facturador.
+  it("con maxLines limita los renglones y conserva el estilo propio", () => {
+    render(
+      <Text maxLines={3} style={{ opacity: 0.5 }}>
+        Descripción larga
+      </Text>,
+    );
+    const texto = screen.getByText("Descripción larga");
+    expect(texto.className).toContain("clamped");
+    expect(texto.style.webkitLineClamp).toBe("3");
+    expect(texto.style.opacity).toBe("0.5");
+  });
 });

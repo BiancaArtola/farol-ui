@@ -32,3 +32,16 @@ export const WithHint: Story = { args: { hint: "Se usa para los totales" } };
 export const WithError: Story = { args: { error: "Elegir una moneda" } };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+export const WithOptions: Story = {
+  args: {
+    label: "Estado",
+    children: undefined,
+    emptyLabel: "Todos",
+    options: [
+      { value: "listo", label: "Listo" },
+      { value: "revisar", label: "Revisar" },
+      { value: "emitido", label: "Emitido", disabled: true },
+    ],
+  },
+};

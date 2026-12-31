@@ -179,3 +179,22 @@ describe('labelPosition="side"', () => {
     expect(fieldOf(true)?.className).not.toMatch(/side/);
   });
 });
+
+// Caso real: el Facturador armaba con CSS propio el recuadro del importe con su "$" al lado.
+describe("Input con textos fijos", () => {
+  it("los dice como descripción, junto con la ayuda, y no los suma al valor", async () => {
+    render(
+      <Input label="Importe" startText="$" endText="ARS" hint="Sin puntos" />,
+    );
+    const campo = screen.getByRole("textbox", { name: "Importe" });
+    await userEvent.type(campo, "100");
+    expect(campo).toHaveValue("100");
+    expect(campo).toHaveAccessibleDescription("$ ARS Sin puntos");
+  });
+
+  it("un clic en el texto lleva el foco al campo", async () => {
+    render(<Input label="Importe" startText="$" />);
+    await userEvent.click(screen.getByText("$"));
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+});

@@ -6,7 +6,7 @@ Accessible React components in blue, with light and dark mode. Small, typed and 
 
 - **Accessible by default:** labelled fields, keyboard navigation, focus management and visible focus. Color pairs are checked against WCAG AA contrast in both themes by the test suite.
 - **Light and dark from one source:** every color is declared once with CSS `light-dark()`. It follows the system theme, or you can force it.
-- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 26.5 kB of JS (minified) and 9.4 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
+- **No runtime styling library:** CSS Modules and CSS variables. The whole library is about 28.8 kB of JS (minified) and 9.8 kB of CSS, gzipped; your bundler drops most of the JS you do not import.
 - **Peer dependencies only:** React 18 or newer.
 - **Ready for AI assistants:** the package ships `llms.txt` (`node_modules/farol-ui/llms.txt`), a compact catalog of components, props and common mistakes.
 
@@ -129,6 +129,9 @@ import { getThemeInitScript } from "farol-ui";
 | `DescriptionList`              | Label and value pairs (native `<dl>`), one per line or several in a box.                                                                                                                       |
 | `Disclosure`                   | One collapsed detail (native `<details>`).                                                                                                                                                     |
 | `ErrorSummary`                 | The errors of a long form, with a link that focuses each field.                                                                                                                                |
+| `CopyButton`                   | Copies a text to the clipboard and says whether it worked, also to screen readers.                                                                                                             |
+| `ThemeToggle`                  | Button that switches between light and dark, inside `ThemeProvider`.                                                                                                                           |
+| `Grid`                         | Equal columns that fit the width, for cards or fields; `mobileColumns` fixes how many on phones.                                                                                               |
 
 ## Theming
 
@@ -204,6 +207,10 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - New: `Tour`, a first-use guide.
 - The open panels (`Popover`, `DropdownMenu`, `Combobox`, `HelpTip`) follow their button when something above them appears or goes away.
 - `DescriptionList` and `SelectionBar` no longer split their labels and buttons over two lines on phones (0.23.1).
+- New: `CopyButton`, `ThemeToggle`, `Grid` and the `useDebouncedValue` hook.
+- `Tooltip` is no longer clipped by a scrolling table nor leaves the window: if the side you asked for does not fit, it uses another. It no longer inherits `nowrap` or uppercase from where it is. If you had CSS for any of this, you can delete it.
+- `Select`: `options` and `emptyLabel`. `Input`: `startText` and `endText` ("$", "%"). `Text`: `maxLines`. `Button`: `variant="danger-ghost"`.
+- `PageHeader` and `Modal` break a word wider than the screen instead of overflowing.
 
 ### Upgrading to 0.23
 

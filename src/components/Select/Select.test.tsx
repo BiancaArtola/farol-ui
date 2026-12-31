@@ -48,4 +48,26 @@ describe("Select", () => {
     renderSelect({ disabled: true });
     expect(screen.getByLabelText("Moneda")).toBeDisabled();
   });
+
+  // Caso real: Cota y el Facturador tenían cada uno su propio map de opciones con una vacía.
+  it("arma las opciones desde datos, con la vacía primero", async () => {
+    render(
+      <Select
+        label="Estado"
+        emptyLabel="Todos"
+        options={[
+          { value: "listo", label: "Listo" },
+          { value: "error", label: "Con error", disabled: true },
+        ]}
+      />,
+    );
+    const select = screen.getByLabelText("Estado");
+    expect(
+      screen.getAllByRole("option").map((opcion) => opcion.textContent),
+    ).toEqual(["Todos", "Listo", "Con error"]);
+    expect(select).toHaveValue("");
+    expect(screen.getByRole("option", { name: "Con error" })).toBeDisabled();
+    await userEvent.selectOptions(select, "listo");
+    expect(select).toHaveValue("listo");
+  });
 });

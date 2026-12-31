@@ -6,7 +6,7 @@ Componentes React accesibles, en azul, con modo claro y oscuro. Chicos, tipados 
 
 - **Accesibles de entrada:** campos con etiqueta, navegación con teclado, manejo del foco y foco visible. Los tests verifican que cada par de colores cumpla el contraste AA de WCAG en los dos temas.
 - **Claro y oscuro desde una sola fuente:** cada color se declara una vez con `light-dark()` de CSS. Sigue al sistema, o se puede forzar.
-- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 26,5 kB de JS (minificado) y 9,4 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
+- **Sin librería de estilos en ejecución:** CSS Modules y variables CSS. La librería entera son unos 28,8 kB de JS (minificado) y 9,8 kB de CSS, comprimidos con gzip; tu bundler descarta casi todo el JS que no importás.
 - **Solo dependencias peer:** React 18 o superior.
 - **Listos para asistentes de IA:** el paquete incluye `llms.txt` (`node_modules/farol-ui/llms.txt`), un catálogo compacto de componentes, props y errores comunes.
 
@@ -129,6 +129,9 @@ import { getThemeInitScript } from "farol-ui";
 | `DescriptionList`              | Pares de dato y valor (`<dl>` nativo), uno por fila o varios en un recuadro.                                                                                                                               |
 | `Disclosure`                   | Un detalle plegado (`<details>` nativo).                                                                                                                                                                   |
 | `ErrorSummary`                 | Los errores de un formulario largo, con un enlace que enfoca cada campo.                                                                                                                                   |
+| `CopyButton`                   | Copia un texto al portapapeles y avisa si se pudo, también a los lectores de pantalla.                                                                                                                     |
+| `ThemeToggle`                  | Botón que alterna entre claro y oscuro, dentro de `ThemeProvider`.                                                                                                                                         |
+| `Grid`                         | Columnas parejas según el ancho, para tarjetas o campos; `mobileColumns` fija cuántas en el celular.                                                                                                       |
 
 ## Personalización
 
@@ -204,6 +207,10 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - Nuevo: `Tour`, una guía de primer uso.
 - Los paneles abiertos (`Popover`, `DropdownMenu`, `Combobox`, `HelpTip`) siguen a su botón cuando algo aparece o se va más arriba.
 - `DescriptionList` y `SelectionBar` ya no parten en dos renglones sus etiquetas y botones en el celular (0.23.1).
+- Nuevo: `CopyButton`, `ThemeToggle`, `Grid` y el hook `useDebouncedValue`.
+- `Tooltip`: una tabla con scroll ya no lo recorta y no se sale de la ventana: si del lado pedido no entra, usa otro. Tampoco hereda el `nowrap` ni las mayúsculas de donde está. Si tenías CSS para esto, lo podés borrar.
+- `Select`: `options` y `emptyLabel`. `Input`: `startText` y `endText` ("$", "%"). `Text`: `maxLines`. `Button`: `variant="danger-ghost"`.
+- `PageHeader` y `Modal` parten una palabra más ancha que la pantalla en vez de desbordar.
 
 ### Actualizar a 0.23
 

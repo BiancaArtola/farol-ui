@@ -6,6 +6,7 @@ import {
 import { cx } from "../../utils/classNames";
 import styles from "./Button.module.css";
 
+// "danger-ghost": borrar algo de una fila o de una lista, sin el peso de un botón rojo entero.
 // "link": una acción que se lee como enlace dentro de un texto ("Ir a Emisores"). Sigue siendo un
 // <button> (ejecuta algo); para navegar está ButtonLink.
 export const BUTTON_VARIANTS = [
@@ -13,6 +14,7 @@ export const BUTTON_VARIANTS = [
   "secondary",
   "ghost",
   "danger",
+  "danger-ghost",
   "link",
 ] as const;
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];

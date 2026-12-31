@@ -44,3 +44,13 @@ export const Tones: Story = {
 export const LevelAndSizeApart: Story = {
   args: { variant: "h4", as: "h2", children: "Un h2 que se ve como h4" },
 };
+
+/** Una descripción larga en una celda o una tarjeta. */
+export const MaxLines: Story = {
+  args: {
+    maxLines: 2,
+    className: "story-column",
+    children:
+      "Servicio de mantenimiento mensual de equipos, con visita semanal, repuestos menores incluidos y atención telefónica fuera del horario habitual.",
+  },
+};

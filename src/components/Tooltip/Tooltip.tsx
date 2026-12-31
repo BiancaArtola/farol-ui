@@ -7,6 +7,7 @@ import {
 } from "react";
 import { cx } from "../../utils/classNames";
 import { useDismiss } from "../../utils/useDismiss";
+import { useFloatingPanel } from "../Popover/useFloatingPanel";
 import styles from "./Tooltip.module.css";
 
 export const TOOLTIP_PLACEMENTS = ["top", "bottom", "left", "right"] as const;
@@ -17,6 +18,7 @@ export interface TooltipProps {
   content: string;
   /** El elemento que lo dispara, normalmente un botón o un ícono con foco. */
   children: ReactElement<{ "aria-describedby"?: string }>;
+  /** Lado preferido; si ahí no entra se usa otro. */
   placement?: TooltipPlacement;
   className?: string;
 }
@@ -33,6 +35,7 @@ export const Tooltip = ({
 }: TooltipProps) => {
   const tooltipId = useId();
   const anchorRef = useRef<HTMLSpanElement>(null);
+  const tooltipRef = useRef<HTMLSpanElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   // Suma el tooltip a lo que el hijo ya tuviera (por ejemplo la ayuda de su campo).
   const describedBy =
@@ -42,6 +45,7 @@ export const Tooltip = ({
 
   // También si se abrió con el mouse, y sin cerrar el Modal que lo contenga.
   useDismiss(isOpen, anchorRef, () => setIsOpen(false));
+  useFloatingPanel(isOpen, anchorRef, tooltipRef, placement);
 
   return (
     // Los eventos son de ayuda visual sobre un hijo que ya es interactivo; no es un control.
@@ -58,7 +62,8 @@ export const Tooltip = ({
         <span
           id={tooltipId}
           role="tooltip"
-          className={cx(styles.tooltip, styles[placement], className)}
+          ref={tooltipRef}
+          className={cx(styles.tooltip, className)}
         >
           {content}
         </span>
