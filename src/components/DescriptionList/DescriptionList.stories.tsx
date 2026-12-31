@@ -68,7 +68,7 @@ export const EtiquetaLarga: Story = {
           items={[
             {
               id: "correo",
-              label: "administracion.general@estudio-ejemplo.com",
+              label: "SERVICIOSINFORMATICOSINTEGRALESDELSUR",
               value: "Activo",
             },
           ]}
