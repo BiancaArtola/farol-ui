@@ -1,0 +1,15 @@
+/* `min(100%, …)`: en un contenedor más angosto que la columna, esta no se sale. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--grid-min)), 1fr)
+  );
+  gap: var(--grid-gap);
+}
+
+@media (width < 40rem) {
+  .fixedOnMobile {
+    grid-template-columns: repeat(var(--grid-mobile-columns), minmax(0, 1fr));
+  }
+}

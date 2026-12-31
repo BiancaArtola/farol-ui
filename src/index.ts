@@ -215,7 +215,7 @@ export { CloseButton } from "./components/CloseButton/CloseButton";
 export type { CloseButtonProps } from "./components/CloseButton/CloseButton";
 
 export { Select } from "./components/Select/Select";
-export type { SelectProps } from "./components/Select/Select";
+export type { SelectOption, SelectProps } from "./components/Select/Select";
 
 export { Breadcrumbs } from "./components/Breadcrumbs/Breadcrumbs";
 export type {
@@ -397,3 +397,14 @@ export type {
 
 export { Tour } from "./components/Tour/Tour";
 export type { TourProps, TourResult, TourStep } from "./components/Tour/Tour";
+
+export { CopyButton } from "./components/CopyButton/CopyButton";
+export type { CopyButtonProps } from "./components/CopyButton/CopyButton";
+
+export { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+export type { ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
+
+export { Grid } from "./components/Grid/Grid";
+export type { GridProps } from "./components/Grid/Grid";
+
+export { useDebouncedValue } from "./utils/useDebouncedValue";

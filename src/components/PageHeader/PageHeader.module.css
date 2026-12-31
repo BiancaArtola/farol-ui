@@ -9,6 +9,13 @@
   color: var(--farol-color-text);
 }
 
+/* Un nombre sin espacios más ancho que la pantalla se parte en vez de ensanchar la página. */
+.pageHeader > div {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 .eyebrow {
   margin: 0 0 var(--farol-space-1);
   font-size: 0.6875rem;

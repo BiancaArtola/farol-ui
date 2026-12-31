@@ -2,6 +2,10 @@
 
 import type { PopoverPlacement } from "../components/Popover/usePopover";
 
+/** Además de las de un panel, las de un `Tooltip`: centrado arriba o abajo, o a un costado. */
+export type FloatingPlacement =
+  PopoverPlacement | "top" | "bottom" | "left" | "right";
+
 const DEFAULT_GAP = 4;
 const VIEWPORT_MARGIN = 8;
 
@@ -15,12 +19,12 @@ export interface PanelPosition {
 
 export interface PanelPositionInput {
   /** Bordes del ícono que abre el panel, relativos a la ventana. */
-  /** `right` solo hace falta para las ubicaciones que terminan en "-end". */
+  /** `right` hace falta para todas las ubicaciones menos las que terminan en "-start". */
   anchor: { top: number; bottom: number; left: number; right?: number };
   panel: { width: number; height: number };
   viewport: { width: number; height: number };
   /** Lado preferido; si ahí no entra se usa el otro. */
-  placement?: PopoverPlacement;
+  placement?: FloatingPlacement;
   /** Separación entre el ícono y el panel. */
   gap?: number;
 }
@@ -31,23 +35,82 @@ export const isAnchorVisible = (
   viewport: { height: number },
 ): boolean => anchor.bottom >= 0 && anchor.top <= viewport.height;
 
+/** Dónde empieza el panel en un eje sin salirse de la ventana. */
+const clampStart = (start: number, size: number, viewportSize: number) =>
+  Math.max(
+    VIEWPORT_MARGIN,
+    Math.min(start, viewportSize - size - VIEWPORT_MARGIN),
+  );
+
+const preferredLeft = (
+  { left, right = left }: PanelPositionInput["anchor"],
+  width: number,
+  placement: FloatingPlacement,
+): number => {
+  if (placement.endsWith("-start")) {
+    return left;
+  }
+  return placement.endsWith("-end")
+    ? right - width
+    : (left + right - width) / 2;
+};
+
+/** Al costado, a media altura del disparador; `null` si no entra de ninguno de los dos lados. */
+const computeSidePosition = (
+  { anchor, panel, viewport }: PanelPositionInput,
+  placement: "left" | "right",
+  gap: number,
+): PanelPosition | null => {
+  const { left: anchorLeft, right: anchorRight = anchorLeft } = anchor;
+  const toLeft = anchorLeft - gap - panel.width;
+  const toRight = anchorRight + gap;
+  const fits = (left: number) =>
+    left >= VIEWPORT_MARGIN &&
+    left + panel.width <= viewport.width - VIEWPORT_MARGIN;
+  const left = (
+    placement === "left" ? [toLeft, toRight] : [toRight, toLeft]
+  ).find(fits);
+  if (left === undefined) {
+    return null;
+  }
+  return {
+    top: clampStart(
+      (anchor.top + anchor.bottom - panel.height) / 2,
+      panel.height,
+      viewport.height,
+    ),
+    left,
+    maxHeight: viewport.height - 2 * VIEWPORT_MARGIN,
+  };
+};
+
 /**
  * Del lado pedido si entra (por defecto debajo del ícono); si no, del otro; y si no entra en ningún lado, ocupa la
  * ventana (tapando el ícono) y el resto se recorre con el scroll del propio panel. Desplazar la
  * página no sirve para llegar a lo cortado, porque el panel es fijo y sigue al ícono.
  */
-export const computePanelPosition = ({
-  anchor,
-  panel,
-  viewport,
-  placement = "bottom-start",
-  gap = DEFAULT_GAP,
-}: PanelPositionInput): PanelPosition => {
-  const maxLeft = viewport.width - panel.width - VIEWPORT_MARGIN;
-  const preferredLeft = placement.endsWith("-end")
-    ? (anchor.right ?? anchor.left) - panel.width
-    : anchor.left;
-  const left = Math.max(VIEWPORT_MARGIN, Math.min(preferredLeft, maxLeft));
+export const computePanelPosition = (
+  input: PanelPositionInput,
+): PanelPosition => {
+  const {
+    anchor,
+    panel,
+    viewport,
+    placement = "bottom-start",
+    gap = DEFAULT_GAP,
+  } = input;
+  if (placement === "left" || placement === "right") {
+    // En un celular no suele haber lugar al costado: va arriba o abajo, centrado.
+    return (
+      computeSidePosition(input, placement, gap) ??
+      computePanelPosition({ ...input, placement: "top" })
+    );
+  }
+  const left = clampStart(
+    preferredLeft(anchor, panel.width, placement),
+    panel.width,
+    viewport.width,
+  );
   const spaceBelow = viewport.height - anchor.bottom - gap - VIEWPORT_MARGIN;
   const spaceAbove = anchor.top - gap - VIEWPORT_MARGIN;
   const below =

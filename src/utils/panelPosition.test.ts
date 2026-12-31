@@ -95,3 +95,55 @@ describe("computePanelPosition con ubicación pedida", () => {
     ).toMatchObject({ bottom: 404, left: 600 });
   });
 });
+
+// Caso real: el Tooltip se dibujaba al costado sin mirar si entraba y se salía de la pantalla.
+describe("computePanelPosition al costado y centrado", () => {
+  const panel = { width: 200, height: 40 };
+  const viewport = { width: 1000, height: 600 };
+  const anchor = { top: 100, bottom: 120, left: 400, right: 440 };
+
+  it.each([
+    ["top", { bottom: 504, left: 320, maxHeight: 88 }],
+    ["bottom", { top: 124, left: 320, maxHeight: 468 }],
+    ["left", { top: 90, left: 196, maxHeight: 584 }],
+    ["right", { top: 90, left: 444, maxHeight: 584 }],
+  ] as const)("%s", (placement, esperado) => {
+    expect(
+      computePanelPosition({ anchor, panel, viewport, placement }),
+    ).toEqual(esperado);
+  });
+
+  it("pasa al otro costado si en el pedido no entra", () => {
+    const enElBorde = { ...anchor, left: 20, right: 60 };
+    expect(
+      computePanelPosition({
+        anchor: enElBorde,
+        panel,
+        viewport,
+        placement: "left",
+      }).left,
+    ).toBe(64);
+  });
+
+  it("en una ventana angosta, sin lugar a los costados, va arriba", () => {
+    expect(
+      computePanelPosition({
+        anchor: { top: 100, bottom: 120, left: 150, right: 190 },
+        panel,
+        viewport: { width: 360, height: 600 },
+        placement: "right",
+      }),
+    ).toEqual({ bottom: 504, left: 70, maxHeight: 88 });
+  });
+
+  it("al costado no se sale por arriba", () => {
+    expect(
+      computePanelPosition({
+        anchor: { ...anchor, top: 0, bottom: 20 },
+        panel,
+        viewport,
+        placement: "left",
+      }).top,
+    ).toBe(8);
+  });
+});

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { Tooltip } from "./Tooltip";
+import { TOOLTIP_PLACEMENTS, Tooltip } from "./Tooltip";
 
 const renderTooltip = () =>
   render(
@@ -76,14 +76,17 @@ describe("Tooltip", () => {
     expect(screen.getByRole("button")).toHaveFocus();
   });
 
-  it("aplica la clase de la ubicación elegida", async () => {
+  // Caso real: en la tabla de cobros del Facturador la ayuda quedaba recortada por el scroll.
+  it.each(TOOLTIP_PLACEMENTS)("se ubica en la ventana (%s)", async (lado) => {
     const user = userEvent.setup();
     render(
-      <Tooltip content="Ayuda" placement="bottom">
+      <Tooltip content="Ayuda" placement={lado}>
         <button>Ayuda</button>
       </Tooltip>,
     );
     await user.hover(screen.getByRole("button"));
-    expect(screen.getByRole("tooltip")).toHaveClass("bottom");
+    const { left, maxHeight } = screen.getByRole("tooltip").style;
+    expect(left).toMatch(/^\d+px$/);
+    expect(maxHeight).toMatch(/^\d+px$/);
   });
 });

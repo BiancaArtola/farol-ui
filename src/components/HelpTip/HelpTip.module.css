@@ -41,27 +41,11 @@
   outline-offset: 2px;
 }
 
-/* Fijo, para que no lo recorte una tabla o un panel con scroll. Puede vivir dentro de un <th> o de
-   una etiqueta: no hereda sus mayúsculas, su peso ni su `nowrap`. */
 .panel {
-  position: fixed;
-  z-index: var(--farol-z-popover, 900);
-  box-sizing: border-box;
-  width: max-content;
+  composes: bubble from "../../styles/surface.module.css";
   max-width: min(18rem, calc(100vw - 1rem));
   overflow-y: auto;
   padding: var(--farol-space-2) var(--farol-space-3);
-  font-family: var(--farol-font-family, inherit);
-  font-size: var(--farol-font-size-sm);
-  font-weight: var(--farol-font-weight-normal, 400);
-  line-height: 1.4;
-  letter-spacing: normal;
-  text-align: left;
-  text-transform: none;
-  white-space: normal;
-  color: var(--farol-color-bg);
-  background-color: var(--farol-color-text);
-  border-radius: var(--farol-radius-sm);
 }
 
 .panel[hidden] {

@@ -3,11 +3,13 @@ import {
   type ChangeEvent,
   type InputHTMLAttributes,
   type KeyboardEvent,
+  type ReactNode,
 } from "react";
 import { cx } from "../../utils/classNames";
 import { applyMask, caretAfterDigits, countDigits } from "../../utils/mask";
 import { Field, fieldControlClassName } from "../Field/Field";
 import { splitFieldProps, type FieldOwnProps } from "../Field/fieldProps";
+import styles from "./Input.module.css";
 
 export interface InputProps
   extends InputHTMLAttributes<HTMLInputElement>, FieldOwnProps {
@@ -17,7 +19,39 @@ export interface InputProps
    * es de texto: no se combina con `type="number"`.
    */
   mask?: string;
+  /**
+   * Texto fijo adentro del campo, antes de lo que se escribe ("$"). No es parte del valor. Si
+   * aparece y se va mientras se escribe, pasar `""` y no `undefined`: así el campo no se rearma.
+   */
+  startText?: string;
+  /** Texto fijo adentro del campo, al final ("%", "km"). Igual que `startText`. */
+  endText?: string;
 }
+
+interface AffixesProps {
+  id: string;
+  startText?: string;
+  endText?: string;
+  children: ReactNode;
+}
+
+/** El recuadro del campo con sus textos fijos. Un clic en ellos lleva el foco al campo. */
+const Affixes = ({ id, startText, endText, children }: AffixesProps) => (
+  <div
+    // El teclado ya llega al campo con Tab: esto es solo una comodidad del mouse.
+    role="presentation"
+    className={styles.group}
+    onMouseDown={(event) => {
+      if (event.target instanceof HTMLInputElement) return;
+      event.preventDefault();
+      event.currentTarget.querySelector("input")?.focus();
+    }}
+  >
+    {startText && <span id={`${id}-start`}>{startText}</span>}
+    {children}
+    {endText && <span id={`${id}-end`}>{endText}</span>}
+  </div>
+);
 
 /** Reescribe el valor del input con la máscara sin mover el cursor de su lugar. */
 function formatInPlace(input: HTMLInputElement, mask: string) {
@@ -46,6 +80,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const {
       className,
       mask,
+      startText,
+      endText,
       value,
       defaultValue,
       onChange,
@@ -71,19 +107,38 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <Field {...fieldProps}>
-        {(accessibilityProps) => (
-          <input
-            inputMode={mask ? "numeric" : undefined}
-            {...rest}
-            {...accessibilityProps}
-            value={format(value)}
-            defaultValue={format(defaultValue)}
-            onChange={mask || onChange ? handleChange : undefined}
-            onKeyDown={mask || onKeyDown ? handleKeyDown : undefined}
-            ref={ref}
-            className={cx(fieldControlClassName, className)}
-          />
-        )}
+        {(accessibilityProps) => {
+          const { id } = accessibilityProps;
+          // "$" o "%" cambian lo que hay que escribir: el lector de pantalla también los dice.
+          const describedBy = [
+            startText && `${id}-start`,
+            endText && `${id}-end`,
+            accessibilityProps["aria-describedby"],
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const input = (
+            <input
+              inputMode={mask ? "numeric" : undefined}
+              {...rest}
+              {...accessibilityProps}
+              aria-describedby={describedBy || undefined}
+              value={format(value)}
+              defaultValue={format(defaultValue)}
+              onChange={mask || onChange ? handleChange : undefined}
+              onKeyDown={mask || onKeyDown ? handleKeyDown : undefined}
+              ref={ref}
+              className={cx(fieldControlClassName, className)}
+            />
+          );
+          return startText !== undefined || endText !== undefined ? (
+            <Affixes id={id} startText={startText} endText={endText}>
+              {input}
+            </Affixes>
+          ) : (
+            input
+          );
+        }}
       </Field>
     );
   },

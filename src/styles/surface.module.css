@@ -1,3 +1,24 @@
+/* Globo de ayuda (Tooltip, HelpTip). Fijo, para que no lo recorte una tabla o un panel con scroll.
+   Puede vivir dentro de un <th> o de una etiqueta: no hereda sus mayúsculas, su peso ni su `nowrap`. */
+.bubble {
+  position: fixed;
+  z-index: var(--farol-z-popover, 900);
+  box-sizing: border-box;
+  width: max-content;
+  overflow-wrap: break-word;
+  font-family: var(--farol-font-family, inherit);
+  font-size: var(--farol-font-size-sm);
+  font-weight: var(--farol-font-weight-normal, 400);
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  color: var(--farol-color-bg);
+  background-color: var(--farol-color-text);
+  border-radius: var(--farol-radius-sm);
+}
+
 /* Aspecto común de lo que flota sobre la página: Popover, DropdownMenu, Combobox y filtros. */
 .floating {
   z-index: var(--farol-z-popover, 900);

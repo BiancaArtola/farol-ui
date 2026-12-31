@@ -55,3 +55,25 @@ export const Angosta: Story = {
     </div>
   ),
 };
+
+// Una etiqueta sin espacios más ancha que la lista: se parte en vez de salirse.
+export const EtiquetaLarga: Story = {
+  render: (args) => (
+    <div style={{ width: "16rem" }}>
+      {(["rows", "inline"] as const).map((layout) => (
+        <DescriptionList
+          key={layout}
+          {...args}
+          layout={layout}
+          items={[
+            {
+              id: "correo",
+              label: "SERVICIOSINFORMATICOSINTEGRALESDELSUR",
+              value: "Activo",
+            },
+          ]}
+        />
+      ))}
+    </div>
+  ),
+};

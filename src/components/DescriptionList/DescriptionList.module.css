@@ -13,6 +13,8 @@
 .label {
   /* Aunque la app deje cortar cualquier palabra, la etiqueta no baja de su palabra más larga. */
   overflow-wrap: break-word;
+  /* Salvo que esa palabra no entre ni sola en el renglón (un email, un código). */
+  max-width: 100%;
   font-size: var(--farol-font-size-sm);
   color: var(--farol-color-text-muted);
 }
@@ -67,6 +69,8 @@
 
 .inline .item {
   flex: 1 1 9rem;
+  box-sizing: border-box;
+  max-width: calc(100% + 1px);
   flex-direction: column;
   margin: -1px 0 0 -1px;
   padding: var(--farol-space-2) var(--farol-space-4);

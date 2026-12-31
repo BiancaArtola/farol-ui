@@ -49,6 +49,8 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   as?: TextElement;
   /** Color del texto. Sin tono, el de la variante. */
   tone?: TextTone;
+  /** Corta el texto con "…" a partir de esa cantidad de renglones. Lo que se corta tiene que poder leerse en otro lado. */
+  maxLines?: number;
 }
 
 /**
@@ -59,6 +61,8 @@ export const Text = ({
   variant = "body",
   as,
   tone,
+  maxLines,
+  style,
   className,
   ...rest
 }: TextProps) => {
@@ -67,10 +71,12 @@ export const Text = ({
   return (
     <Element
       {...rest}
+      style={maxLines ? { ...style, WebkitLineClamp: maxLines } : style}
       className={cx(
         styles.text,
         styles[variant],
         tone && styles[tone],
+        maxLines !== undefined && styles.clamped,
         className,
       )}
     />

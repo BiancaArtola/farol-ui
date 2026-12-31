@@ -1,0 +1,64 @@
+/* El recuadro pasa del campo al grupo: borde, fondo y foco abarcan también los textos fijos. */
+.group {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--farol-color-text);
+  background-color: var(--farol-color-bg);
+  border: 1px solid var(--farol-color-border-strong);
+  border-radius: var(--farol-radius-md);
+  cursor: text;
+}
+
+.group > input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+/* Con el peso suficiente para ganarle al foco de `.control`: si no, se ven dos anillos. */
+.group > input:focus-visible {
+  outline: 0;
+}
+
+.group > span {
+  flex: none;
+  color: var(--farol-color-text-muted);
+}
+
+.group > span:first-child {
+  padding-left: var(--farol-space-3);
+}
+
+.group > span:last-child {
+  padding-right: var(--farol-space-3);
+}
+
+.group > span + input {
+  padding-left: var(--farol-space-2);
+}
+
+.group > input:not(:last-child) {
+  padding-right: var(--farol-space-2);
+}
+
+.group:has(> input:focus-visible) {
+  outline: 2px solid var(--farol-color-focus);
+  outline-offset: 1px;
+}
+
+.group:has(> input[aria-invalid="true"]) {
+  border-color: var(--farol-color-danger);
+}
+
+.group:has(> input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.group > input:disabled {
+  opacity: 1;
+}

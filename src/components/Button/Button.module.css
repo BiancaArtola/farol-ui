@@ -97,6 +97,15 @@
   filter: brightness(1.1);
 }
 
+.danger-ghost {
+  background-color: transparent;
+  color: var(--farol-color-danger);
+}
+
+.danger-ghost:hover:not(:disabled) {
+  background-color: var(--farol-color-danger-bg);
+}
+
 /* Va después de los tamaños: sin relleno ni borde, se alinea con el texto que lo rodea. */
 .link {
   padding: 0;
