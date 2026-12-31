@@ -182,4 +182,14 @@ export const MEDIDAS = [
           ).getBoundingClientRect().height,
       ),
   },
+  {
+    historia: "components-descriptionlist--etiqueta-larga",
+    mensaje: "una etiqueta sin espacios se sale de la lista",
+    medir: () =>
+      [...document.querySelectorAll(".story-frame dt")].flatMap((etiqueta) => {
+        const borde = etiqueta.closest("dl").getBoundingClientRect().right;
+        const { right } = etiqueta.getBoundingClientRect();
+        return [Math.max(0, right - borde), 0];
+      }),
+  },
 ];
