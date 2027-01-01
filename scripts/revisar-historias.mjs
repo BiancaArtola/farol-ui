@@ -1,6 +1,7 @@
 // Abre cada historia de Storybook en un navegador real y frena si alguna:
 //  - escribe un error o una advertencia en la consola;
 //  - tiene un problema de accesibilidad (axe: contraste, nombres, roles...);
+//  - tiene un campo cuyo borde o texto de ejemplo no contrasta, que axe no mira (contraste.mjs);
 //  - ensancha la página en un celular (scroll horizontal);
 //  - pierde una alineación que ya se había roto antes (medidas.mjs).
 // jsdom no calcula estilos ni posiciones: esto cubre lo que los tests no pueden ver.
@@ -13,6 +14,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as navegadores from "playwright";
+import { instalarContraste } from "./contraste.mjs";
 import { MEDIDAS } from "./medidas.mjs";
 
 const CARPETA = join(import.meta.dirname, "..", "storybook-static");
@@ -88,6 +90,7 @@ const medir = async ({ tema, reglasApagadas, excluir }) => {
     violaciones: resultado.violations.map(
       ({ id, help, nodes }) => `${id}: ${help} (${nodes[0].target.join(" ")})`,
     ),
+    campos: window.contraste.campos(),
     sobra: raiz.scrollWidth - raiz.clientWidth,
   };
 };
@@ -117,13 +120,17 @@ const revisar = async (navegador, base, historia) => {
       timeout: ESPERA_MAXIMA_MS,
     });
     await pagina.addScriptTag({ content: AXE });
+    await pagina.evaluate(instalarContraste);
     // Sin transiciones: axe mediría un color a mitad de camino al cambiar de tema.
     await pagina.addStyleTag({
       content: "* { transition: none !important; animation: none !important; }",
     });
-    for (const { medir: medida, mensaje } of MEDIDAS.filter(
+    for (const { medir: medida, mensaje, mouseEncima } of MEDIDAS.filter(
       (candidata) => candidata.historia === historia.id,
     )) {
+      if (mouseEncima) {
+        await pagina.hover(mouseEncima);
+      }
       const valores = await pagina.evaluate(medida);
       // Con un solo valor no hay nada que comparar: la historia o el selector cambiaron.
       if (
@@ -136,12 +143,13 @@ const revisar = async (navegador, base, historia) => {
     for (const vista of VISTAS) {
       vistaActual = vista;
       await pagina.setViewportSize(vista.viewport);
-      const { violaciones, sobra } = await pagina.evaluate(medir, {
+      const { violaciones, campos, sobra } = await pagina.evaluate(medir, {
         tema: vista.tema,
         reglasApagadas: REGLAS_APAGADAS,
         excluir: TEXTO_DESHABILITADO,
       });
       violaciones.forEach(anotar);
+      campos.forEach(anotar);
       if (sobra > 0) {
         anotar(`la página se ensancha ${sobra} px`);
       }

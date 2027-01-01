@@ -211,6 +211,7 @@ El CSS publicado usa `light-dark()` nativo, así que necesita Chrome 123+, Firef
 - `Tooltip`: una tabla con scroll ya no lo recorta y no se sale de la ventana: si del lado pedido no entra, usa otro. Tampoco hereda el `nowrap` ni las mayúsculas de donde está. Si tenías CSS para esto, lo podés borrar.
 - `Select`: `options` y `emptyLabel`. `Input`: `startText` y `endText` ("$", "%"). `Text`: `maxLines`. `Button`: `variant="danger-ghost"`.
 - `PageHeader` y `Modal` parten una palabra más ancha que la pantalla en vez de desbordar.
+- Arreglos de contraste (0.24.1): el texto de ejemplo de los campos usa el color del texto secundario, sus bordes (`--farol-color-border-strong`) son un poco más marcados, y el anillo de foco se ve sobre el día elegido del calendario y sobre la pestaña activa `block`, que además conserva su color al pasar el mouse. Si tenías un color para `::placeholder`, lo podés borrar.
 
 ### Actualizar a 0.23
 

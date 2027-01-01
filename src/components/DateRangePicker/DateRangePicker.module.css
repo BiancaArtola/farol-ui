@@ -141,6 +141,13 @@
   background-color: var(--farol-color-primary);
 }
 
+/* El color de foco es casi el del fondo del día elegido: va en el del texto, y más adentro para
+   que quede rodeado de ese fondo (al ras se confunde con la página). */
+.edge:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--farol-color-primary-contrast);
+}
+
 .footer {
   display: flex;
   justify-content: flex-end;

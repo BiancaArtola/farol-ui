@@ -39,7 +39,8 @@
   cursor: pointer;
 }
 
-.tab:hover:not(:disabled) {
+/* La activa conserva su color: con fondo de marca (pestañas `block`), el del texto común no se lee. */
+.tab:hover:not(:disabled, .active) {
   color: var(--farol-color-text);
 }
 
@@ -57,6 +58,13 @@
   color: var(--farol-tab-active-color, var(--farol-color-primary));
   background: var(--farol-tab-active-bg, transparent);
   border-bottom-color: var(--farol-color-primary);
+}
+
+/* Sobre un fondo de marca el color de foco no se distingue: va en el del texto, y más adentro
+   para que quede rodeado de ese fondo (al ras se confunde con la página). */
+.active:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--farol-tab-active-color, var(--farol-color-focus));
 }
 
 .panel {

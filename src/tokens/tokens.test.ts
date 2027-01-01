@@ -56,6 +56,7 @@ describe("tokens de color", () => {
       ["primary", "bg"],
       ["focus", "bg"],
       ["border-strong", "bg"],
+      ["border-strong", "surface"],
     ])(
       "%s sobre %s cumple AA para componentes de interfaz",
       (foreground, background) => {
