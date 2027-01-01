@@ -3,6 +3,8 @@
 // margen). Corren dentro del navegador: no pueden usar nada de afuera de su función.
 //
 // Para sumar una: una historia que muestre el caso y una función que lea lo que se desalineó.
+// `mouseEncima` (un selector) deja el mouse ahí antes de medir; `window.contraste` viene de
+// contraste.mjs.
 
 export const MEDIDAS = [
   {
@@ -204,6 +206,55 @@ export const MEDIDAS = [
       const medidas = [anillo(campo.parentElement), 100 - anillo(campo), 100];
       campo.blur();
       return medidas;
+    },
+  },
+  {
+    // 0.24 y antes: el anillo de foco era del mismo color que el día elegido y no se veía.
+    historia: "components-daterangepicker--default",
+    mensaje: "el foco no se ve sobre el día elegido",
+    medir: async () => {
+      const dia = document.querySelector('.story-frame [class*="_day_"]');
+      dia.click();
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      dia.focus();
+      const seVe = ["light", "dark"].every((tema) => {
+        document.documentElement.setAttribute("data-theme", tema);
+        return window.contraste.anilloInterior(dia) >= 3;
+      });
+      const elegido = dia.className.includes("_edge_");
+      dia.blur();
+      return [Number(seVe && elegido) * 100, 100];
+    },
+  },
+  {
+    // 0.24 y antes: con pestañas `block` el anillo de foco era del color del fondo de la activa.
+    historia: "theme-presets--presets",
+    mensaje: "el foco no se ve sobre la pestaña activa",
+    medir: () => {
+      const activas = [
+        ...document.querySelectorAll(
+          '.story-frame [role="tab"][aria-selected="true"]',
+        ),
+      ];
+      const seVen = activas.map((pestana) => {
+        pestana.focus();
+        const razon = window.contraste.anilloInterior(pestana);
+        pestana.blur();
+        return Number(razon >= 3) * 100;
+      });
+      return [...seVen, 100];
+    },
+  },
+  {
+    // 0.24 y antes: al pasar el mouse, la pestaña activa `block` tomaba el color del texto común.
+    historia: "theme-presets--presets",
+    mensaje: "la pestaña activa no se lee con el mouse encima",
+    mouseEncima: '[role="tab"][aria-selected="true"] >> nth=-1',
+    medir: () => {
+      const pestana = document.querySelector('[role="tab"]:hover');
+      return [Number(window.contraste.texto(pestana) >= 4.5) * 100, 100];
     },
   },
 ];

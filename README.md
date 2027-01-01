@@ -211,6 +211,7 @@ The shipped CSS uses native `light-dark()`, so it needs Chrome 123+, Firefox 120
 - `Tooltip` is no longer clipped by a scrolling table nor leaves the window: if the side you asked for does not fit, it uses another. It no longer inherits `nowrap` or uppercase from where it is. If you had CSS for any of this, you can delete it.
 - `Select`: `options` and `emptyLabel`. `Input`: `startText` and `endText` ("$", "%"). `Text`: `maxLines`. `Button`: `variant="danger-ghost"`.
 - `PageHeader` and `Modal` break a word wider than the screen instead of overflowing.
+- Contrast fixes (0.24.1): placeholders use the secondary text color, field borders (`--farol-color-border-strong`) are slightly stronger, and the focus ring shows on the selected calendar day and on the active `block` tab, which also keeps its color on hover. If you had a `::placeholder` color, you can delete it.
 
 ### Upgrading to 0.23
 

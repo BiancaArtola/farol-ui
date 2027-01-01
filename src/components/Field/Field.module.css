@@ -75,6 +75,13 @@
   text-align: left;
 }
 
+/* Sin esto cada navegador (o Tailwind) elige su gris, que no llega al contraste mínimo.
+   `opacity` es por Firefox, que lo atenúa. */
+.control::placeholder {
+  color: var(--farol-color-text-muted);
+  opacity: 1;
+}
+
 .control:focus-visible {
   outline: 2px solid var(--farol-color-focus);
   outline-offset: 1px;
